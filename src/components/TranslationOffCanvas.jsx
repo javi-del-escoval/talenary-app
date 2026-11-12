@@ -1,0 +1,40 @@
+import Offcanvas from 'react-bootstrap/Offcanvas';
+import Button from 'react-bootstrap/Button';
+import { getTranslation } from '../hooks/translationController';
+import { useIsMobile } from '../hooks/useIsMobile';
+
+export default function TranslationOffCanvas({show, setVisible, word, context, origin, target}) {
+	
+	const isMobile = useIsMobile();
+	
+	const {translation, category, synonyms, source} = getTranslation(word, origin, target);
+
+	const listen = () => {
+		//read the word outloud???
+	}
+
+	const handleClose = () => setVisible(false);
+
+	return (
+		<Offcanvas className='translation-panel' show={show} onHide={handleClose} scroll={true} backdrop={false} placement={isMobile?'bottom':'end'}>
+			<Offcanvas.Header className="d-flex justify-content-between align-items-center" closeButton>
+				<div>
+					<Offcanvas.Title className="inline fw-bolder" style={{display: 'inline-block', color:'#fbbf24'}}>{word}</Offcanvas.Title>
+					<Button className='mx-2' variant="listen" onClick={listen}>🔊</Button>
+				</div>
+			</Offcanvas.Header>
+			<Offcanvas.Body className="text-start">
+				<p>
+					<span className="fw-bold">{translation}</span><br/>
+					<span className="flag rounded-pill">{category}</span><br/>
+					<span className="">{synonyms}</span><br/><br/>
+					<span className="fst-italic grey-400">"{context}"</span><br/><br/>
+					<span className="d-flex justify-content-between">
+						<span className="fw-light me-5">{source}</span>
+						<Button className="mw-5" variant="primary">Guardar</Button>
+					</span>
+				</p>
+			</Offcanvas.Body>
+		</Offcanvas>
+	);
+}

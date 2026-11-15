@@ -85,22 +85,26 @@ function App() {
 
   return (
     <>
-      {canInstall && (
-        <Button
-          variant="primary"
-          fixed="bottom"
-          sticky="bottom"
-          onClick={install}
-        >
-          Install App
-        </Button>
-      )}
 
       <Container
         fluid
         ref={containerRef}
         className="view-container overflow-y-scroll no-scrollbar"
       >
+        
+      {canInstall && (
+        <div className="install-banner p-2">
+        Añade nuestra App web a tu pantalla de inicio para acceder sin conexión.&emsp;
+        <Button
+          variant="warning"
+          fixed="top"
+          sticky="top"
+          onClick={install}
+        >
+          Instalar App
+        </Button>
+        </div>
+      )}
         <Routes>
           <Route index element={<Explorer />} />
           <Route path="/reader" element={<Reader />} />

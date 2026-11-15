@@ -1,6 +1,14 @@
+.install-banner{
+  background-color: #202020;
+  color: #fff;
+}
+
 .view-container{
   height: 90vh;
   margin: 0 auto;
+}
+.view-container.container-fluid{
+  padding: 0;
 }
 /* For overscroll shadow */
 .view-container::after {
@@ -34,6 +42,8 @@
 
 /* Floating menu buttongroup and buttons */
 .floating-menu.btn-group{
+  bottom: 3;
+  position: sticky;
   width: 75vw;
   max-width: 75vw;
   margin: 0 auto;

@@ -16,7 +16,7 @@ export default function TranslationOffCanvas({show, setVisible, word, context, o
 	const handleClose = () => setVisible(false);
 
 	return (
-		<Offcanvas className='translation-panel' show={show} onHide={handleClose} scroll={true} backdrop={false} placement={isMobile?'bottom':'end'}>
+		<Offcanvas className='translation-panel h-auto' show={show} onHide={handleClose} scroll={true} backdrop={false} placement={isMobile?'bottom':'end'}>
 			<Offcanvas.Header className="d-flex justify-content-between align-items-center" closeButton>
 				<div>
 					<Offcanvas.Title className="inline fw-bolder" style={{display: 'inline-block', color:'#fbbf24'}}>{word}</Offcanvas.Title>
@@ -26,7 +26,7 @@ export default function TranslationOffCanvas({show, setVisible, word, context, o
 			<Offcanvas.Body className="text-start">
 				<p>
 					<span className="fw-bold">{translation}</span><br/>
-					<span className="flag rounded-pill">{category}</span><br/>
+					<code className="rounded-pill">{category}</code><br/>
 					<span className="">{synonyms}</span><br/><br/>
 					<span className="fst-italic grey-400">"{context}"</span><br/><br/>
 					<span className="d-flex justify-content-between">

@@ -1,6 +1,6 @@
 {
-	"name": "SinarApp Learn Languages by Reading",
-	"short_name": "SinarApp",
+	"name": "Sinar App: Learn Languages by Reading",
+	"short_name": "Sinar App",
 	"description": "Learn languages by reading. A free, locally focused reading app that makes learning languages through books easier with integrated dictionaries, translations, and book discovery.",
 	"start_url": "/",
 	"display": "standalone",

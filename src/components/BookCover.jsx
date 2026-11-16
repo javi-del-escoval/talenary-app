@@ -6,7 +6,8 @@ function BookCover({coverImage, bookTitle, level, progress=0}) {
 	<Card className='book-cover flex-shrink-0'>
     <Card.Img src={coverImage} alt={bookTitle} />
     <Card.ImgOverlay className='book-cover d-flex flex-column overflow-hidden p-2'>
-      <Card.Header className="align-items-end">
+      <Card.Header className="d-flex justify-content-between align-items-end">
+        <span></span>
         <code className='flag'>{level}</code>
       </Card.Header>
       <Card.Text className='overflow-y-hidden flex-grow-1'>

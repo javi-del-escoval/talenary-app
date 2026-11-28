@@ -4,10 +4,12 @@ import TranslationOffCanvas from '../components/TranslationOffCanvas';
 import ButtonGroup from 'react-bootstrap/ButtonGroup';
 import Button from 'react-bootstrap/Button';
 import Dropdown from 'react-bootstrap/Dropdown';
+import useVocabulary from '../hooks/useVocabulary';
 
 function Reader() {
 	const [translationPanel, setTranslationPanelVisible] = useState(false);
 	const [selectedWord, setSelectedWord] = useState("");
+	const { vocabulary, isSaved } = useVocabulary();
 
 	const chapter_title = "Chapter 1";
 	const page_content = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. In viverra nulla in lacinia pellentesque. Cras tortor nisl, commodo ut nisl nec, finibus convallis eros. Nunc a justo sollicitudin, tempor sapien vel, venenatis elit. Nam consectetur, eros ac semper luctus, risus arcu imperdiet ligula, vitae maximus lorem libero at nisl. Cras tristique massa non dapibus pharetra. Curabitur eleifend risus in convallis mattis. Praesent euismod consequat orci eu egestas. Maecenas rhoncus dolor nec tortor tristique blandit. Ut id suscipit lectus, a dignissim lacus. Vestibulum pharetra justo nec aliquet feugiat. Sed imperdiet, magna non rhoncus euismod, diam nisi consequat urna, quis vulputate ipsum lorem sit amet purus. Nullam consectetur a tortor in blandit. Suspendisse potenti. Proin sed ultrices mi. Nam pharetra, magna ut volutpat elementum, libero est congue lacus, et finibus lorem ex eget sem. Ut sit amet mi ligula. Fusce mattis augue ac felis rutrum, et viverra leo egestas. Praesent risus dolor, facilisis vitae varius ut, viverra vel nulla.Lorem ipsum dolor sit amet, consectetur adipiscing elit. In viverra nulla in lacinia pellentesque. Cras tortor nisl, commodo ut nisl nec, finibus convallis eros. Nunc a justo sollicitudin, tempor sapien vel, venenatis elit. Nam consectetur, eros ac semper luctus, risus arcu imperdiet ligula, vitae maximus lorem libero at nisl. Cras tristique massa non dapibus pharetra. Curabitur eleifend risus in convallis mattis. Praesent euismod consequat orci eu egestas. Maecenas rhoncus dolor nec tortor tristique blandit. Ut id suscipit lectus, a dignissim lacus. Vestibulum pharetra justo nec aliquet feugiat. Sed imperdiet, magna non rhoncus euismod, diam nisi consequat urna, quis vulputate ipsum lorem sit amet purus. Nullam consectetur a tortor in blandit. Suspendisse potenti. Proin sed ultrices mi. Nam pharetra, magna ut volutpat elementum, libero est congue lacus, et finibus lorem ex eget sem. Ut sit amet mi ligula. Fusce mattis augue ac felis rutrum, et viverra leo egestas. Praesent risus dolor, facilisis vitae varius ut, viverra vel nulla.";
@@ -44,7 +46,7 @@ function Reader() {
 			</Dropdown>
 			<Button variant='chapter'>{">"}</Button>
 		</ButtonGroup>
-		<TranslationOffCanvas word={selectedWord} context="Lorem ipsum dolor sit amet, consectetur adipiscing elit." show={translationPanel} setVisible={setTranslationPanelVisible}/>
+		<TranslationOffCanvas word={selectedWord} context="Lorem ipsum dolor sit amet, consectetur adipiscing elit." book='Lorem ipsum' show={translationPanel} setVisible={setTranslationPanelVisible}/>
     </>
   )
 }

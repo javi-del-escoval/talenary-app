@@ -1,5 +1,5 @@
 
-export function getTranslation(word, origin, target)
+export default function getTranslation(word, origin, target)
 {
 	/*
 	word:	the word to translate

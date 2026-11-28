@@ -62,6 +62,10 @@
   background-color: var(--accent);
   color: #000;
 }
+.clickable-word.saved-word
+{
+  background-color: var(--border);
+}
 .translation-panel
 {
   border-color: var(--border);

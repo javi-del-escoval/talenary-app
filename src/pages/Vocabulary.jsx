@@ -3,34 +3,11 @@ import { useState, useEffect } from 'react';
 import Button from 'react-bootstrap/Button';
 import Card from 'react-bootstrap/Card';
 import Container from 'react-bootstrap/Container';
+import useVocabulary from '../hooks/useVocabulary';
 
 function Vocabulary() {
-  // 1. Initialize state from localStorage on first render
-  const [vocabulary, setVocabulary] = useState(() => {
-    try {
-      const saved = localStorage.getItem('vocabulary');
-      return saved ? JSON.parse(saved) : [];
-    } catch (error) {
-      console.error('Failed to parse localStorage array:', error);
-      return [];
-    }
-  });
+  const { vocabulary, removeWord } = useVocabulary();
   
-  // 2. Update localStorage whenever 'vocabulary' changes
-  useEffect(() => {
-    localStorage.setItem('vocabulary', JSON.stringify(vocabulary));
-  }, [vocabulary]);
-
-  // 3. Modify the array immutably
-  const addWord = (newItem) => {
-    setVocabulary((prevItems) => [...prevItems, newItem]);
-  };
-
-  const removeWord = (indexToRemove) => {
-    setVocabulary((prevItems) => prevItems.filter((_, index) => index !== indexToRemove));
-  };
-
-  // 4. Render
   return (
 	<div>
     <h4 className='my-5'>Vocabulary</h4>
@@ -43,7 +20,7 @@ function Vocabulary() {
                 <span><b>{word.original}</b><span>{word.type}</span></span>
                 <Button
                   variant='outline-explorer'
-                  onClick={() => { removeWord(index); }}
+                  onClick={() => removeWord(word.original)}
                   className='mx-2'
                 >Eliminar</Button>
               </span>

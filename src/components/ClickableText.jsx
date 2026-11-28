@@ -1,6 +1,4 @@
-import React from 'react';
-
-export default function ClickableText({ text, onWordClick }) {
+export default function ClickableText({ text, onWordClick, isSaved }) {
   const words = text.split(/(\s+)/);
 
   return (
@@ -12,15 +10,26 @@ export default function ClickableText({ text, onWordClick }) {
         }
 
         // Render actual words as interactive elements
+        const cleanedWord = word.replace(
+          /^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$/g, ''
+        );
+
         return (
-          <span key={index} onClick={() => onWordClick(word.trim())}
+          <span
+            key={index}
+            onClick={() => onWordClick(word.trim())}
+            role="button"
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
                 onWordClick(word.trim());
               }
             }}
-            role="button" tabIndex={0} className="clickable-word px-1">
+            tabIndex={0}
+            className={`clickable-word px-1 ${
+              isSaved(cleanedWord) ? 'saved-word' : ''
+            }`}
+          >
             {word}
           </span>
         );

@@ -10,6 +10,7 @@ import NotFound from "./pages/NotFound";
 import Explorer from "./pages/Explorer";
 import Vocabulary from "./pages/Vocabulary";
 import Reader from "./pages/Reader";
+import TextFileUploader from "./pages/TextFileUploader";
 import Menu from "./components/Menu";
 
 function App() {

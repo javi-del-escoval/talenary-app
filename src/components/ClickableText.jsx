@@ -2,7 +2,7 @@ export default function ClickableText({ text, onWordClick, isSaved }) {
   const words = text.split(/(\s+)/);
 
   return (
-    <p className="d-flex flex-wrap reader-text">
+    <p className="reader-text text-start">
       {words.map((word, index) => {
         // If it's just whitespace, render it normally without click handlers
         if (/^\s+$/.test(word)) {

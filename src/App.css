@@ -38,6 +38,7 @@
 {
   line-height: 1.5em;
   margin: 5vh 0;
+  white-space: pre-line;
 }
 .reader-container
 {

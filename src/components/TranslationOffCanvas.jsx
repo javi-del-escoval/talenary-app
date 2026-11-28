@@ -11,7 +11,9 @@ export default function TranslationOffCanvas({show, setVisible, isSaved, addWord
 	const {translation, category, synonyms, source} = getTranslation(word, origin, target);
 
 	const listen = () => {
-		//read the word outloud???
+		let utterance = new SpeechSynthesisUtterance(word);
+		utterance.lang = target
+		window.speechSynthesis.speak(utterance);
 	}
 
 	const handleClose = () => setVisible(false);

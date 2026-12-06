@@ -40,7 +40,7 @@ export default function TranslationOffCanvas({show, setVisible, isSaved, addWord
 						}}>
 							Eliminar
 						</Button>
-						: <Button className="mw-5" variant="primary" onClick={()=>
+						: <Button className="mw-5" variant="dark" onClick={()=>
 						{
 							addWord({
 								original:word,

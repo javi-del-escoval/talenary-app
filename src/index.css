@@ -1,54 +1,79 @@
-:root, body, :root body{
-  --text: #000;
-  --bg: #fafaf8;
-  --border: #dbeafe;
-  --code-bg: #dbeafe;
-  --accent: #fbbf24;
+:root {
+  --text: #1d3435;
+  --muted: #275152;
+  --bg: #faf3e9;
+  --border: #E9DFD0;
+  --code-bg: #E9DFD0;
+  --accent: #f7b45f;
   --shadow: rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
+  --bs-primary-rgb: var(--accent);
+  --bs-secondary-rgb: var(--muted);
+  --bs-primary-color: var(--accent);
+  --bs-secondary-color: var(--muted);
+  --bs-body-color: var(--text);
+  --bs-body-bg: var(--bg);
+  --bs-border-color: var(--border);
+
+  color-scheme: light;
+
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;
-  color-scheme: light dark;
   color: var(--text);
   background: var(--bg);
+
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
 
-  @media (max-width: 1024px) {
+body {
+  color: var(--text);
+  background: var(--bg);
+  margin: 0;
+}
+
+@media (max-width: 1024px) {
+  :root {
     font-size: 16px;
   }
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --text: #fff;
-    --bg: #1f2937;
-    --border: #0b102b;
-    --code-bg: #0b102b;
-    --accent: #fbbf24;
+    --text: #faf3e9;
+    --muted: #CCBFAD;
+    --bg: #1d3435;
+    --border: #275152;
+    --code-bg: #275152;
+    --accent: #f7b45f;
     --shadow: rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
+    --bs-primary-color: var(--accent);
+    --bs-secondary-color: var(--border);
+    --bs-primary-rgb: var(--accent);
+    --bs-secondary-rgb: var(--border);
+    --bs-body-color: var(--text);
+    --bs-body-bg: var(--bg);
+    --bs-border-color: var(--border);
 
-body {
-  margin: 0;
+    color-scheme: dark;
+  }
 }
 
 #root {
+  color: var(--text);
+  background: var(--bg);
   width: 100%;
   max-width: 100%;
   margin: 0 auto;
   text-align: center;
+  min-height: 100vh;
   min-height: 100svh;
   display: flex;
   flex-direction: column;

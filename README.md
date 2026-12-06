@@ -12,6 +12,7 @@ Aimed at self-directed, casual language learners who want to improve through rea
 # 2. Features
 <!--What can users do? What are its main capabilities?-->
 
+<!-- https://shields.io/badges for making badges-->
 ![Static Badge](https://img.shields.io/badge/Disclaimer-gold?style=for-the-badge)
 This are the planned features for the first version almost none of them are implemented yet.
 

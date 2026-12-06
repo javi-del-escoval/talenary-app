@@ -1,18 +1,21 @@
 .install-banner{
-  background-color: #202020;
-  color: #fff;
+  color: var(--bg);
+  background: var(--text);
 }
 
 .view-container{
   height: 90vh;
   margin: 0 auto;
+  color: var(--text);
+  background-color: var(--bg);
 }
 .view-container.container-fluid{
   padding: 0;
 }
 
 /* Floating menu buttongroup and buttons */
-.floating-menu.btn-group{
+.floating-menu.btn-group
+{
   bottom: 3;
   position: sticky;
   width: 75vw;
@@ -21,15 +24,59 @@
   border: 3pt solid var(--border);
   border-radius: 15pt;
 }
-.btn.btn-menu{
+.btn.btn-menu
+{
   background-color: var(--bg);
   color: var(--text);
   border: 0;
   --bs-btn-active-color: var(--accent);
   border-radius: 15pt;
 }
-.btn.btn-menu:hover, .btn.btn-menu:active, .btn.btn-menu:focus{
+.btn.btn-menu:hover, .btn.btn-menu:active, .btn.btn-menu:focus
+{
   color: var(--accent);
+}
+
+/* LANDING */
+.features{
+  color: var(--bg);
+  background-color: var(--text);
+  bottom: 0;
+}
+.wave-container {
+  position: relative;
+  background: var(--bg);
+  height: 5vh;
+}
+
+.wave {
+  position: absolute;
+  height: 4vh;
+  width: 100%;
+  background: var(--bg);
+  bottom: 0;
+}
+
+.wave::before, .wave::after {
+  content: "";
+  display: block;
+  position: absolute;
+  border-radius: 100% 50%;
+}
+
+.wave::before {
+  width: 55%;
+  height: 109%;
+  background-color: var(--text);
+  right: -1.5%;
+  top: 60%;
+}
+.wave::after {
+  width: 55%;
+  height: 100%;
+  background-color: var(--bg);
+  left: -1.5%;
+  top: 40%;
 }
 
 /* READER */
@@ -67,9 +114,10 @@
 {
   background-color: var(--border);
 }
-.translation-panel
+.translation-panel.offcanvas
 {
-  border-color: var(--border);
+  color: var(--text);
+  border: 3% solid var(--border);
   background-color: var(--bg);
   position: fixed;
   bottom: 0;
@@ -83,6 +131,13 @@
   margin: 0 auto;
   border: 2pt solid var(--border);
 }
+div.chapter-navigation.btn-group .dropdown-menu,
+div.chapter-navigation.btn-group .dropdown-item
+{
+  border-color: var(--border);
+  background-color: var(--bg);
+  color: var(--text);
+}
 
 .btn.btn-chapter{
   background-color: var(--bg);
@@ -91,7 +146,7 @@
 }
 
 .btn.btn-chapter:hover, .btn.btn-chapter:active, .btn.btn-chapter:focus{
-  background-color: var(--accent);
+  background-color: var(--border);
 }
 
 /* EXPLORER */
@@ -107,6 +162,7 @@
   width: 100%;
 }
 .book-cover .card-text{
+  color: var(--text);
   -webkit-text-stroke: 0.35em var(--border);
   paint-order: stroke fill;
 }
@@ -178,6 +234,15 @@
 .container.vocabulary
 {
   width: 100%;
+}
+.vocabulary-card.card
+{
+  color: var(--text);
+  background: var(--bg);
+}
+.muted-text, .vocabulary-card .card-footer .muted-text
+{
+  color: var(--muted);
 }
 
 

@@ -5,7 +5,7 @@ import Card from 'react-bootstrap/Card';
 import Container from 'react-bootstrap/Container';
 import useVocabulary from '../hooks/useVocabulary';
 
-function Vocabulary() {
+export default function Vocabulary() {
   const { vocabulary, removeWord } = useVocabulary();
   
   return (
@@ -14,12 +14,12 @@ function Vocabulary() {
     <Container className='vocabulary'>
       {vocabulary.map((word, index) => {
         return (
-          <Card key={index} className='text-start'>
+          <Card key={index} className='vocabulary-card text-start'>
             <Card.Body>
               <span className="d-flex justify-content-between align-items-center">
                 <span><b>{word.original}</b><span>{word.type}</span></span>
                 <Button
-                  variant='outline-explorer'
+                  variant='chapter'
                   onClick={() => removeWord(word.original)}
                   className='mx-2'
                 >Eliminar</Button>
@@ -28,7 +28,7 @@ function Vocabulary() {
               <span className='fst-italic'>"{word.sentence}"</span>
             </Card.Body>
             <Card.Footer>
-              <span className='fw-light text-muted'>{word.book} - {word.dictionary}</span>
+              <span className='fw-light muted-text'>{word.book} - {word.dictionary}</span>
             </Card.Footer>
           </Card>
         );
@@ -37,5 +37,3 @@ function Vocabulary() {
   </div>
   )
 }
-
-export default Vocabulary

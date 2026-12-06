@@ -22,7 +22,7 @@ const BookRow = ({ title, items }) => {
   };
 
   return (
-    <Container fluid className='book-row-container position-relative my-4 px-4'>
+    <Container fluid className='book-row-container position-relative m-4 px-4'>
       <h5 className="text-start fw-bold">{title}</h5>
 
       {/* Left Navigation Arrow */}

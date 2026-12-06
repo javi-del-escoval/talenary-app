@@ -1,0 +1,59 @@
+.install-banner{
+  color: var(--bg);
+  background: var(--text);
+}
+
+.view-container{
+  height: 90vh;
+  margin: 0 auto;
+  color: var(--text);
+  background-color: var(--bg);
+}
+.view-container.container-fluid{
+  padding: 0;
+}
+
+/* Floating menu buttongroup and buttons */
+.floating-menu.btn-group
+{
+  bottom: 3;
+  position: sticky;
+  width: 75vw;
+  max-width: 75vw;
+  margin: 0 auto;
+  border: 3pt solid var(--border);
+  border-radius: 15pt;
+}
+.btn.btn-menu
+{
+  background-color: var(--bg);
+  color: var(--text);
+  border: 0;
+  --bs-btn-active-color: var(--accent);
+  border-radius: 15pt;
+}
+.btn.btn-menu:hover, .btn.btn-menu:active, .btn.btn-menu:focus
+{
+  color: var(--accent);
+}
+
+
+/* Small devices (portrait tablets and large phones, 600px and up) */
+@media only screen and (min-width: 600px) {
+
+  .floating-menu.btn-group
+  {
+    width: 25vw;
+    max-width: 25vw;
+  }
+}
+
+/* Medium devices (landscape tablets, 768px and up) */
+@media only screen and (min-width: 768px) {
+
+  .floating-menu.btn-group
+  {
+    width: 25vw;
+    max-width: 25vw;
+  }
+}

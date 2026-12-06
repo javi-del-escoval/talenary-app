@@ -13,14 +13,14 @@ Word
 export default function useVocabulary() {
 	const [vocabulary, setVocabulary] = useState(() => {
 		try {
-			return JSON.parse(localStorage.getItem('vocabulary')) || [];
+			return JSON.parse(localStorage.getItem('talenary-vocabulary')) || [];
 		} catch {
 			return [];
 		}
 	});
 
 	useEffect(() => {
-		localStorage.setItem('vocabulary', JSON.stringify(vocabulary));
+		localStorage.setItem('talenary-vocabulary', JSON.stringify(vocabulary));
 	}, [vocabulary]);
 
 	const addWord = (word) => {

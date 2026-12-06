@@ -1,6 +1,6 @@
 import { Routes, Route } from "react-router";
-import "./index.css";
-import "./App.css";
+import "./css/index.css";
+import "./css/App.css";
 import NotFound from "./pages/NotFound";
 import LandingPage from "./pages/LandingPage";
 import Explorer from "./pages/Explorer";

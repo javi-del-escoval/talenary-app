@@ -12,14 +12,14 @@ Book
 export default function useBookStorage() {
   const [books, setBooks] = useState(() => {
 	try {
-	  return JSON.parse(localStorage.getItem('books')) || [];
+	  return JSON.parse(localStorage.getItem('talenary-books')) || [];
 	} catch {
 	  return [];
 	}
   });
 
   useEffect(() => {
-	localStorage.setItem('books', JSON.stringify(books));
+	localStorage.setItem('talenary-books', JSON.stringify(books));
   }, [books]);
 
   const addBook = (book) => {

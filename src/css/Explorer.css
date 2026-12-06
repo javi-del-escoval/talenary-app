@@ -1,0 +1,82 @@
+/* Book Cover */
+.book-cover{
+  background-color: rgba(8,8,8, 0.25);
+  max-height: 35vh;
+  height: 35vh;
+  aspect-ratio: 160/256;
+}
+.book-cover.card-image-overlay{
+  width: 100%;
+}
+.book-cover .card-text{
+  color: var(--text);
+  -webkit-text-stroke: 0.35em var(--border);
+  paint-order: stroke fill;
+}
+.book-cover .card-header{
+  margin: 0;
+  padding: 0 0 1rem 0;
+}
+.book-cover .progress{
+  background-color: var(--bg);
+}
+.book-cover .bg-book{
+  background-color: var(--accent);
+}
+
+/* Card */
+.explorer-card, .explorer-card.card{
+  width: 75%;
+  background-color: var(--border);
+  color: var(--text);
+  border: 2px solid var(--bg);
+}
+
+/* Buttons */
+.slider-arrow {
+  position: absolute;
+  top: 55%;
+  transform: translateY(-50%);
+  z-index: 20;
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+}
+.book-row-container:hover .slider-arrow {
+  opacity: 1;
+  transition: opacity 0.75s ease;
+}
+.left-arrow {
+  left: 0;
+}
+.right-arrow {
+  right: 0;
+}
+
+.btn.btn-explorer{
+  background-color: var(--border);
+  color: var(--text);
+  border: 1pt solid var(--bg);
+}
+
+.btn.btn-explorer:hover, .btn.btn-explorer:active, .btn.btn-explorer:focus{
+  background-color: var(--bg);
+}
+
+/* Small devices (portrait tablets and large phones, 600px and up) */
+@media only screen and (min-width: 600px) {
+  .explorer-card, .explorer-card.card
+  {
+    width: 75%;
+  }
+}
+
+/* Medium devices (landscape tablets, 768px and up) */
+@media only screen and (min-width: 768px) {
+  .explorer-card, .explorer-card.card
+  {
+    width: 50%;
+  }
+}

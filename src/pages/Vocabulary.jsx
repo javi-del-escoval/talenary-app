@@ -1,8 +1,11 @@
 import React from 'react'
 import { useState, useEffect } from 'react';
+import '../css/Vocabulary.css'
+
 import Button from 'react-bootstrap/Button';
 import Card from 'react-bootstrap/Card';
 import Container from 'react-bootstrap/Container';
+
 import useVocabulary from '../hooks/useVocabulary';
 
 export default function Vocabulary() {

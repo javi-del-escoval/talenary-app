@@ -1,35 +1,45 @@
 import { useState } from 'react';
+import "../css/Explorer.css";
 import BookRow from '../components/BookRow';
+
 import Button from 'react-bootstrap/Button';
+import Card from 'react-bootstrap/Card';
 import ToggleButton from 'react-bootstrap/ToggleButton';
+
+import useSettingsStorage from '../hooks/useSettingsStorage'
+
+import { Flag } from '@blade-flags/react'
+import { circleFlags } from '@blade-flags/core/flags/circle'
 
 /* TEST DATA */
 const SAMPLE_ITEMS = [
   { id: 1, title: 'Stranger Things', level: 'A1', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToDwb4jtLdYX4RQqi-WVv149NFMdyCMBcWAZ82XILCLA&s=10' , progress:15},
   { id: 2, title: 'Dark', level: 'A2', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToDwb4jtLdYX4RQqi-WVv149NFMdyCMBcWAZ82XILCLA&s=10' , progress:15},
   { id: 3, title: 'The Witcher', level: 'Int', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToDwb4jtLdYX4RQqi-WVv149NFMdyCMBcWAZ82XILCLA&s=10' , progress:15},
-  { id: 4, title: 'Cyberpunk: Edgerunners', level: 'Str', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToDwb4jtLdYX4RQqi-WVv149NFMdyCMBcWAZ82XILCLA&s=10' , progress:15},
-  { id: 5, title: 'Black Mirror', level: 'Begn', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToDwb4jtLdYX4RQqi-WVv149NFMdyCMBcWAZ82XILCLA&s=10' , progress:15},
-  { id: 6, title: 'Severance', level: 'Elem', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToDwb4jtLdYX4RQqi-WVv149NFMdyCMBcWAZ82XILCLA&s=10' , progress:15},
-  { id: 7, title: 'Stranger Things', level: 'A1', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToDwb4jtLdYX4RQqi-WVv149NFMdyCMBcWAZ82XILCLA&s=10' , progress:15},
-  { id: 8, title: 'Dark', level: 'A2', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToDwb4jtLdYX4RQqi-WVv149NFMdyCMBcWAZ82XILCLA&s=10' , progress:15},
-  { id: 9, title: 'The Witcher', level: 'Int', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToDwb4jtLdYX4RQqi-WVv149NFMdyCMBcWAZ82XILCLA&s=10' , progress:15},
-  { id: 10, title: 'Cyberpunk: Edgerunners', level: 'Str', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToDwb4jtLdYX4RQqi-WVv149NFMdyCMBcWAZ82XILCLA&s=10' , progress:15},
-  { id: 11, title: 'Black Mirror', level: 'Begn', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToDwb4jtLdYX4RQqi-WVv149NFMdyCMBcWAZ82XILCLA&s=10' , progress:15},
-  { id: 12, title: 'Severance', level: 'Elem', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToDwb4jtLdYX4RQqi-WVv149NFMdyCMBcWAZ82XILCLA&s=10' , progress:15},
 ];
 const GENRES = [ 'Fantasia', 'Romance', 'Ciencia Ficción', 'Misterio', 'Historico', 'YA']
 const LEVELS = [ 'Beginner', 'Elementary', 'Intermediate', 'Upper Intermediate', 'Advanced']
 /* END OF TEST DATA */
 
-function Explorer() {
+export default function Explorer() {
 	const [selectedGenre, selectGenre] = useState(false);
-	const [selectedLevel, selectLevel] = useState(false);
-	const [checked, setChecked] = useState(false);
+	const {settings} = useSettingsStorage();
+
+	const displayNames = new Intl.DisplayNames([settings['language'].original], { type: 'language' });
+
+	let text = displayNames.of(settings['language'].original);
+	let str = text ? text.trim().split(/\s+/)[0] : '';
+	const original_display = str.charAt(0).toUpperCase() + str.slice(1);
+
+	text = displayNames.of(settings['language'].target);
+	str = text ? text.trim().split(/\s+/)[0] : '';
+	const target_display = str.charAt(0).toUpperCase() + str.slice(1);
 	
+
   	return (
 	<>
-	<div className='d-flex'>
+		<h4>Explora Libros</h4>
+		{/* Genre Selector
 		<div className='d-flex gap-2 overflow-auto p-2 m-auto'>
 			{GENRES.map((genre) => {
 				return (
@@ -37,36 +47,31 @@ function Explorer() {
 				);
 			})}
 		</div>
-		<div className='d-flex gap-2 overflow-auto p-2 m-auto'>
-			{LEVELS.map((lvl) => {
-				return (
-					/*<ToggleButton key={lvl} value={lvl} type='checkbox' variant='warning' className='rounded-pill' onClick={() => {selectLevel(lvl);}} >{lvl}</ToggleButton>*/
-					<ToggleButton key={lvl}
-						className="mb-2"
-						id="toggle-check"
-						type="checkbox"
-						variant="outline-explorer"
-						checked={checked}
-						value="1"
-						onChange={(e) => setChecked(e.currentTarget.checked)}
-					>
-						Checked
-					</ToggleButton>
-				);
-			})}
-		</div>
-	</div>
-		
+		*/}
+		<Card className='m-auto d-flex align-items-center pt-3 explorer-card'>
+			Estas aprendiendo {target_display}
+			<Button
+				className='d-flex align-items-center gap-2'
+				variant='explorer'
+			>
+				<Flag style={{width:"24px"}} code={settings['language'].original} type='language' flags={circleFlags} /> {'-->'}
+				<Flag style={{width:"24px"}} code={settings['language'].target.toLowerCase()} type="language" flags={circleFlags} />
+			</Button>
+			<Button size='sm' variant="explorer" className='rounded-pill my-1'>{LEVELS[settings['language'].level]}</Button>
+			<p style={{fontSize:'0.7rem'}} className='muted-text pb-0'>Cambia el idioma y/o nivel.</p>
+			
+		</Card>
+		{/* Keep Reading */}
 		<BookRow
 		title="Continua Leyendo"
 		items={SAMPLE_ITEMS}
 		/>
+		{/* 
 		{selectedGenre && (<BookRow
 		title={selectedGenre}
 		items={SAMPLE_ITEMS}
 		/>)}
+		*/}
 	</>
   )
 }
-
-export default Explorer

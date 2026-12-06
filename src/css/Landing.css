@@ -1,0 +1,55 @@
+.brand {
+    display: flex;
+    align-items: center;
+}
+
+.brand-logo {
+    display: block;
+    width: 170px;
+    height: auto;
+    margin: auto;
+    max-height: 10vh;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.features{
+  color: var(--bg);
+  background-color: var(--text);
+  bottom: 0;
+}
+.wave-container {
+  position: relative;
+  background: var(--bg);
+  height: 10vh;
+}
+
+.wave {
+  position: absolute;
+  height: 6vh;
+  width: 100%;
+  background: var(--bg);
+  bottom: 0;
+}
+
+.wave::before, .wave::after {
+  content: "";
+  display: block;
+  position: absolute;
+  border-radius: 100% 50%;
+}
+
+.wave::before {
+  width: 55%;
+  height: 109%;
+  background-color: var(--text);
+  right: -1.5%;
+  top: 60%;
+}
+.wave::after {
+  width: 55%;
+  height: 100%;
+  background-color: var(--bg);
+  left: -1.5%;
+  top: 40%;
+}

@@ -1,4 +1,5 @@
 import { useInstallPWA } from "../hooks/useInstallPWA";
+import '../css/Landing.css'
 import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
@@ -11,22 +12,39 @@ export default function LandingPage() {
 		<Container className="hero">
 			<Row className="align-items-center py-5">
 				<Col md={7} lg={6}>
-					<h5 className="mb-5">Talenary</h5>
+					<div className="brand mb-5">
+						<picture>
+							<source
+								srcSet="./images/logo_dark_text_side.png"
+								media="(prefers-color-scheme: dark)"
+							/>
+							<img
+								src="./images/logo_text_side.png"
+								alt="Talenary"
+								className="brand-logo"
+							/>
+						</picture>
+					</div>
 					<p className="text-uppercase small fw-semibold muted-text mb-2">Una forma diferente de aprender</p>
 					<h1 className="display-3 fw-bold mb-3">Lee en otro idioma.</h1>
 					<h4 className="fw-normal mb-4">Entiende más. Aprende de forma natural.</h4>
 
-					<p className="lead mb-4">Descubre libros, busca palabras desconocidas y amplía tu vocabulario mientras lees.</p>
+					<p className="lead mb-4">Descubre libros, busca palabras que no conozcas y amplía tu vocabulario mientras lees.</p>
 
-						{canInstall && (
-						<Button
-							variant="warning"
-							fixed="top"
-							sticky="top"
-							onClick={install}
-						>
-							Instalar aplicación
-						</Button>
+						{canInstall ? (
+							<Button
+								variant="warning"
+								onClick={install}
+							>
+								Instala la App
+							</Button>
+						): (
+							<Button
+								variant="warning"
+								href="/explore"
+							>
+								Explorar
+							</Button>
 						)}
 
 					<p className="small muted-text mt-3">
@@ -46,7 +64,7 @@ export default function LandingPage() {
 		<section className="features py-5">
 			<Container>
 				<h2 className="text-center mb-5">
-					Aprender a través de la lectura
+					Aprende leyendo
 				</h2>
 
 				<Row className="g-4 text-center">
@@ -54,7 +72,7 @@ export default function LandingPage() {
 						<svg width="40px" height="40px" viewBox="0 0 24 24" id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg"><circle stroke="currentColor" strokeWidth="1.5pt" fill="none" cx="9.14" cy="9.14" r="7.64"/><line stroke="currentColor" strokeWidth="1.5pt" fill="none" x1="22.5" y1="22.5" x2="14.39" y2="14.39"/></svg>
 						
 						<h3>Descubre</h3>
-						<p>Encuentra libros a tu nivel.</p>
+						<p>Encuentra libros adaptados a tu nivel.</p>
 					</Col>
 
 					<Col md={4}>
@@ -71,7 +89,7 @@ export default function LandingPage() {
 				</Row>
 
 				<p className="text-center mt-5 mb-0">
-					Sin rachas. Sin presión. Solo lectura.
+					Sin rachas. Sin presión. Solo leer.
 				</p>
 			</Container>
 		</section>

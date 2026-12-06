@@ -4,7 +4,7 @@
 	"description": "Learn languages by reading. A free, locally focused reading app that makes learning languages through books easier with integrated dictionaries, translations, and book discovery.",
 	"start_url": "/",
 	"display": "standalone",
-	"background_color": "1d3435",
+	"background_color": "#1d3435",
 	"theme_color": "#1d3435",
 	"icons": [
     {

@@ -17,7 +17,7 @@ export default function ClickableText({ text, onWordClick, isSaved }) {
         return (
           <span
             key={index}
-            onClick={() => onWordClick(word.trim())}
+            onClick={() => onWordClick(word.trim(),index)}
             role="button"
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {

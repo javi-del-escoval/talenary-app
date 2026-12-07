@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 
 /*
 Word
-	+original
+	+term
 	+type
 	+translation
 	+sentence
@@ -26,24 +26,24 @@ export default function useVocabulary() {
 	const addWord = (word) => {
 		setVocabulary(prev => {
 			const exists = prev.some(
-			item => item.original.toLowerCase() === word.original.toLowerCase()
+			item => item.term.toLowerCase() === word.term.toLowerCase()
 			);
 
 			return exists ? prev : [...prev, word];
 		});
 	};
 
-	const removeWord = (original) => {
+	const removeWord = (term) => {
 		setVocabulary(prev =>
 			prev.filter(
-				word => word.original.toLowerCase() !== original.toLowerCase()
+				word => word.term.toLowerCase() !== term.toLowerCase()
 			)
 		);
 	};
 
 	const isSaved = (word) => {
 		return vocabulary.some(
-			item => item.original.toLowerCase() === word.toLowerCase()
+			item => item.term.toLowerCase() === word.toLowerCase()
 		);
 	};
 

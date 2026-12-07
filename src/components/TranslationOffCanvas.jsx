@@ -4,16 +4,16 @@ import Button from 'react-bootstrap/Button';
 import useTranslation from '../hooks/useTranslation';
 import useIsMobile from '../hooks/useIsMobile';
 
-export default function TranslationOffCanvas({show, setVisible, isSaved, addWord, removeWord, word, context, book, origin, target}) {
+export default function TranslationOffCanvas({show, setVisible, isSaved, addWord, removeWord, word, context, book, from, to}) {
 	
 	const isMobile = useIsMobile();
 
-	const { result, loading } = useTranslation(word, origin, target);
+	const { result, loading } = useTranslation(word, from, to);
 	const { translation, category, synonyms = [], source } = result ?? {};
 
 	const listen = () => {
 		let utterance = new SpeechSynthesisUtterance(word);
-		utterance.lang = target
+		utterance.lang = from
 		window.speechSynthesis.speak(utterance);
 	}
 
@@ -44,7 +44,7 @@ export default function TranslationOffCanvas({show, setVisible, isSaved, addWord
 						: <Button className="mw-5" variant="dark" disabled={!result} onClick={()=>
 						{
 							addWord({
-								original:word,
+								term:word,
 								translation:translation,
 								sentence:context,
 								book:book,

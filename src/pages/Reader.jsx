@@ -9,6 +9,7 @@ import Button from 'react-bootstrap/Button';
 import Dropdown from 'react-bootstrap/Dropdown';
 
 import useVocabulary from '../hooks/useVocabulary';
+import useSettingsStorage from '../hooks/useSettingsStorage';
 
 import page_content from '../assets/The Camping Trip.txt?raw';
 
@@ -17,6 +18,8 @@ function Reader() {
 	const [selectedWord, setSelectedWord] = useState("");
 	const [selectedWordSentence, setSelectedWordSentence] = useState("");
 	const { vocabulary, addWord, removeWord, isSaved } = useVocabulary();
+	const { settings } = useSettingsStorage();
+	const { native, learning } = settings.language;
 
 	const chapter_title = "The Camping Trip";
 	//const page_content = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. In viverra nulla in lacinia pellentesque. Cras tortor nisl, commodo ut nisl nec, finibus convallis eros. Nunc a justo sollicitudin, tempor sapien vel, venenatis elit. Nam consectetur, eros ac semper luctus, risus arcu imperdiet ligula, vitae maximus lorem libero at nisl. Cras tristique massa non dapibus pharetra. Curabitur eleifend risus in convallis mattis. Praesent euismod consequat orci eu egestas. Maecenas rhoncus dolor nec tortor tristique blandit. Ut id suscipit lectus, a dignissim lacus. Vestibulum pharetra justo nec aliquet feugiat. Sed imperdiet, magna non rhoncus euismod, diam nisi consequat urna, quis vulputate ipsum lorem sit amet purus. Nullam consectetur a tortor in blandit. Suspendisse potenti. Proin sed ultrices mi. Nam pharetra, magna ut volutpat elementum, libero est congue lacus, et finibus lorem ex eget sem. Ut sit amet mi ligula. Fusce mattis augue ac felis rutrum, et viverra leo egestas. Praesent risus dolor, facilisis vitae varius ut, viverra vel nulla.Lorem ipsum dolor sit amet, consectetur adipiscing elit. In viverra nulla in lacinia pellentesque. Cras tortor nisl, commodo ut nisl nec, finibus convallis eros. Nunc a justo sollicitudin, tempor sapien vel, venenatis elit. Nam consectetur, eros ac semper luctus, risus arcu imperdiet ligula, vitae maximus lorem libero at nisl. Cras tristique massa non dapibus pharetra. Curabitur eleifend risus in convallis mattis. Praesent euismod consequat orci eu egestas. Maecenas rhoncus dolor nec tortor tristique blandit. Ut id suscipit lectus, a dignissim lacus. Vestibulum pharetra justo nec aliquet feugiat. Sed imperdiet, magna non rhoncus euismod, diam nisi consequat urna, quis vulputate ipsum lorem sit amet purus. Nullam consectetur a tortor in blandit. Suspendisse potenti. Proin sed ultrices mi. Nam pharetra, magna ut volutpat elementum, libero est congue lacus, et finibus lorem ex eget sem. Ut sit amet mi ligula. Fusce mattis augue ac felis rutrum, et viverra leo egestas. Praesent risus dolor, facilisis vitae varius ut, viverra vel nulla.";
@@ -53,7 +56,7 @@ function Reader() {
 			setSelectedWord(cleanedWord);
 			setTranslationPanelVisible(true);
 			//find sentence context
-			setSelectedWordSentence(getSentenceFromTokenIndex(wordIndex));
+			setSelectedWordSentence(getSentenceFromTokenIndex(wordIndex, page_content, learning));
 		}
 	};
   return (
@@ -80,8 +83,7 @@ function Reader() {
 			word={selectedWord}
 			context={selectedWordSentence}
 			book='The Camping Trip'
-			origin='es-LA'
-			target='en-US'
+			from={learning} to={native}
 			show={translationPanel} setVisible={setTranslationPanelVisible}
 			isSaved={isSaved} addWord={addWord} removeWord={removeWord}/>
     </>

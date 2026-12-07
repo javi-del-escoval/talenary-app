@@ -4,21 +4,13 @@ export default function useSettingsStorage() {
 	const [settings, setSettings] = useState(() => {
 		try {
 			return JSON.parse(localStorage.getItem('talenary-settings')) || {
-				language: {
-					original: 'es',
-					target: 'en',
-					level: 0
-				},
+				language: { native: 'es', learning: 'en', level: 0 },
 				genres: [],
 				user_name: ''
 			};
 		} catch {
 			return {
-				language: {
-					original: 'es',
-					target: 'en',
-					level: 0
-				},
+				language: { native: 'es', learning: 'en', level: 0 },
 				genres: [],
 				user_name: ''
 			};

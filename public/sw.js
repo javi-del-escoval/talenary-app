@@ -1,5 +1,5 @@
-const APP_CACHE = "sinar-app-v1"; 
-const DICT_CACHE = "sinar-dict-v1";
+const APP_CACHE = "talenary-app-v1"; 
+const DICT_CACHE = "talenary-dict-v1";
 const KEEP = [APP_CACHE, DICT_CACHE];
 
 self.addEventListener("install", (e) => {

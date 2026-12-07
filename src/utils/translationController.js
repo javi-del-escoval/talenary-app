@@ -1,7 +1,7 @@
 const dictCache = {};
 
-async function loadDict(origin, target) {
-  const key = `${target}-${origin}`;
+async function loadDict(from, to) {
+  const key = `${from}-${to}`;
   if (!(key in dictCache)) {
     try {
       const res = await fetch(`/dict/${key}.json`);
@@ -30,9 +30,9 @@ function writeCache(cache) {
   } catch { /* storage full or blocked: skip caching */ }
 }
 
-export default async function getTranslation(word, origin, target) {
+export default async function getTranslation(word, from, to) {
   // 1. Offline dictionary
-  const dict = await loadDict(origin, target);
+  const dict = await loadDict(from, to);
   const key = word.toLowerCase();
   const entries = dict && Object.hasOwn(dict, key) ? dict[key] : null;
   if (entries?.length) {
@@ -47,13 +47,13 @@ export default async function getTranslation(word, origin, target) {
   }
 
   // 2. Free API fallback (MyMemory), with a local cache
-  const cacheId = `${origin}|${target}|${word.toLowerCase()}`;
+  const cacheId = `${from}|${to}|${word.toLowerCase()}`;
   const cache = readCache();
   if (cache[cacheId]) return { ...cache[cacheId], source: "MyMemory (cached)" };
 
   try {
     const res = await fetch(
-      `https://api.mymemory.translated.net/get?q=${encodeURIComponent(word)}&langpair=${origin}|${target}`
+      `https://api.mymemory.translated.net/get?q=${encodeURIComponent(word)}&langpair=${from}|${to}`
     );
     const data = await res.json();
     const text = data.responseData?.translatedText ?? "";

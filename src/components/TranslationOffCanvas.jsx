@@ -1,14 +1,15 @@
 import { useState, useEffect } from 'react';
 import Offcanvas from 'react-bootstrap/Offcanvas';
 import Button from 'react-bootstrap/Button';
-import getTranslation from '../hooks/translationController';
+import useTranslation from '../hooks/useTranslation';
 import useIsMobile from '../hooks/useIsMobile';
 
 export default function TranslationOffCanvas({show, setVisible, isSaved, addWord, removeWord, word, context, book, origin, target}) {
 	
 	const isMobile = useIsMobile();
-	
-	const {translation, category, synonyms, source} = getTranslation(word, origin, target);
+
+	const { result, loading } = useTranslation(word, origin, target);
+	const { translation, category, synonyms = [], source } = result ?? {};
 
 	const listen = () => {
 		let utterance = new SpeechSynthesisUtterance(word);
@@ -28,9 +29,9 @@ export default function TranslationOffCanvas({show, setVisible, isSaved, addWord
 			</Offcanvas.Header>
 			<Offcanvas.Body className="text-start">
 				<p>
-					<span className="fw-bold">{translation}</span><br/>
+					<span className="fw-bold">{loading ? "…" : translation ?? "Sin traducción"}</span><br/>
 					<code className="rounded-pill">{category}</code><br/>
-					<span className="">{synonyms}</span><br/><br/>
+					<span>{synonyms.join(", ")}</span><br/><br/>
 					<span className="fst-italic grey-400">"{context}"</span><br/><br/>
 					<span className="d-flex justify-content-between">
 						<span className="fw-light me-5">{source}</span>
@@ -40,7 +41,7 @@ export default function TranslationOffCanvas({show, setVisible, isSaved, addWord
 						}}>
 							Eliminar
 						</Button>
-						: <Button className="mw-5" variant="dark" onClick={()=>
+						: <Button className="mw-5" variant="dark" disabled={!result} onClick={()=>
 						{
 							addWord({
 								original:word,

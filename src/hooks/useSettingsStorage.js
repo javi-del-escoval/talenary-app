@@ -6,7 +6,7 @@ export default function useSettingsStorage() {
 			return JSON.parse(localStorage.getItem('talenary-settings')) || {
 				language: {
 					original: 'es',
-					target: 'en-US',
+					target: 'en',
 					level: 0
 				},
 				genres: [],
@@ -16,7 +16,7 @@ export default function useSettingsStorage() {
 			return {
 				language: {
 					original: 'es',
-					target: 'en-US',
+					target: 'en',
 					level: 0
 				},
 				genres: [],

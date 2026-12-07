@@ -1,0 +1,76 @@
+const dictCache = {};
+
+async function loadDict(origin, target) {
+  const key = `${target}-${origin}`;
+  if (!(key in dictCache)) {
+    try {
+      const res = await fetch(`/dict/${key}.json`);
+      dictCache[key] = res.ok ? await res.json() : null;
+    } catch {
+      dictCache[key] = null;
+    }
+  }
+  return dictCache[key];
+}
+
+const CACHE_KEY = "translationCache";
+const MAX_ENTRIES = 2000;
+
+function readCache() {
+  try { return JSON.parse(localStorage.getItem(CACHE_KEY)) || {}; }
+  catch { return {}; }
+}
+
+function writeCache(cache) {
+  try {
+    const keys = Object.keys(cache);
+    // drop the oldest entries when full (object keys keep insertion order)
+    for (const k of keys.slice(0, Math.max(0, keys.length - MAX_ENTRIES))) delete cache[k];
+    localStorage.setItem(CACHE_KEY, JSON.stringify(cache));
+  } catch { /* storage full or blocked: skip caching */ }
+}
+
+export default async function getTranslation(word, origin, target) {
+  // 1. Offline dictionary
+  const dict = await loadDict(origin, target);
+  const key = word.toLowerCase();
+  const entries = dict && Object.hasOwn(dict, key) ? dict[key] : null;
+  if (entries?.length) {
+    const [main, ...rest] = entries;
+    return {
+      translation: main.translation,
+      category: main.pos,
+      synonyms: main.synonyms,
+      alternatives: [...new Set([...(main.alternatives ?? []), ...rest.map(e => e.translation)])],
+      source: "Dictionary",
+    };
+  }
+
+  // 2. Free API fallback (MyMemory), with a local cache
+  const cacheId = `${origin}|${target}|${word.toLowerCase()}`;
+  const cache = readCache();
+  if (cache[cacheId]) return { ...cache[cacheId], source: "MyMemory (cached)" };
+
+  try {
+    const res = await fetch(
+      `https://api.mymemory.translated.net/get?q=${encodeURIComponent(word)}&langpair=${origin}|${target}`
+    );
+    const data = await res.json();
+    const text = data.responseData?.translatedText ?? "";
+
+    // don't cache errors or quota warnings
+    if (data.responseStatus === 200 && !text.includes("MYMEMORY WARNING")) {
+      const result = {
+        translation: text,
+        category: null,
+        synonyms: [],
+        alternatives: [],
+        source: "MyMemory",
+      };
+      cache[cacheId] = result;
+      writeCache(cache);
+      return result;
+    }
+  } catch { /* offline or quota exceeded */ }
+  return null;
+}

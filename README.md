@@ -1,40 +1,41 @@
 # 1. Introduction
 <!--What is the project? What inspired it? Who is it for?-->
 
-Talenary is a free, offline-capable reading application designed to help users learn foreign languages through digital books.
+Talenary is a free, offline-capable reading app that helps users learn foreign languages through digital books.
 
-The application will integrate book reading, vocabulary practice and dictionary lookup into a single environment, eliminating the need for paid subscriptions or mandatory external services.
+It brings book reading, vocabulary practice and dictionary lookup into a single environment, with no paid subscriptions or mandatory external services. The project follows a **$0 cost philosophy**.
 
-This is an independent project inspired by an existing concept (Eppika app), but cuts some features to keep it free. because I aim to make it free there is a **$0 cost philosophy**.
-
-Aimed at self-directed, casual language learners who want to improve through reading to complement a structured academic course.
+It is aimed at self-directed, casual language learners who want to improve through reading to complement a structured academic course.
 
 # 2. Features
 <!--What can users do? What are its main capabilities?-->
 
-<!-- https://shields.io/badges for making badges-->
-![Static Badge](https://img.shields.io/badge/Disclaimer-gold?style=for-the-badge)
-This are the planned features for the first version almost none of them are implemented yet.
+![Static Badge](https://img.shields.io/badge/Early%20Development-gold?style=for-the-badge)
 
-#### V0
+### **Available now**
+- **Read** a text in your target language and **click any word** to see its translation and the sentence it appears in
+- **Offline dictionary** lookups (English-Spanish and Spanish-English), with an online fallback when a word isn't found
+- **Save words** to the vocabulary list
+- **Install as a PWA** and use it offline
+- **Landing page**, **Vocabulary** list, and **Reader** UI
+
+### **Planned**
+-  book **Explorer** UI
 - **Browse books** by category and estimated level
-- **Read digital books** in your target language
-- **Lookup a words meaning** in the same reading interface, with dictionary datasets for offline capabilities, with connection 
-- **Save words** to review later
-- **Review vocabulary** with study cards
-- **Upload books** as `.txt` or `.epub` you can download from <a href="https://www.gutenberg.org" target="_blank" rel="noopener noreferrer">Project Gutenberg</a>
-- **Upload dictionary** dataset
+- Upload your own books (`.txt` / `.epub`, e.g. from <a href="https://www.gutenberg.org" target="_blank" rel="noopener noreferrer">Project Gutenberg</a>)
+- Upload your own dictionary dataset
+- Review vocabulary with study cards
+- Reading progress tracking
 
 # 3. Screenshots / Demo
 <!--What does the application look like? Can someone try it online?-->
 I will probably host this on CloudFlare Pages
 <!--
+Live demo: <a href="https://talenary-app.pages.dev/" target="_blank" rel="noopener noreferrer">talenary-app.pages.dev</a>
+
 ![screenshot 0]()
 ![screenshot 1]()
-![screenshot 2]()
-![screenshot 3]()
-
-currently hosted on CloudFlare Pages at https://talenary-app.pages.dev/-->
+-->
 
 # 4. Getting Started
 <!--How can someone install and run it locally? What prerequisites are needed?-->
@@ -47,39 +48,49 @@ currently hosted on CloudFlare Pages at https://talenary-app.pages.dev/-->
     npm run dev
 
 Open the local URL Vite prints (usually `http://localhost:5173`).
-Use `npm run build` for a production build.
+Use `npm run build` for a production build and `npm run preview` to serve it.
 
 # 5. Usage
 <!--How does someone use the application? Are there any important workflows or limitations?-->
-Open the **Reader**, then click any word to see its translation and the sentence it appears in. Save words to your **Vocabulary** list, and browse books in the **Explorer**. Books and vocabulary are stored locally in your browser. The app can be installed as a PWA for offline access.
+Open the **Reader** and click any word to see its translation and sentence context. Save words to your **Vocabulary** list. Settings and vocabulary are stored locally in your browser, so you don't need an account. Install the app from the browser to use it offline.
 
-### **Limitations:**
-Translations are placeholders for now. Explorer content is demo data, and the Reader loads a single bundled sample text.
+**Limitations**
+- English to Spanish only
+- The Reader loads a single bundled sample text; book upload is not available yet
+- Words missing from the offline dictionary use the free MyMemory API (needs internet, rate-limited)
+- The Explorer shows demo data
+- Data lives in your browser (`localStorage`) and is not synced between devices
 
 # 6. Tech Stack
 <!--What technologies, frameworks, and services does it use?-->
 - **Frontend:** ![Static Badge](https://img.shields.io/badge/React%2019-grey?logo=react),
 ![Static Badge](https://img.shields.io/badge/React%20Router-grey?logo=reactrouter),
-![Static Badge](https://img.shields.io/badge/React%20Bootstrap-grey?logo=reactbootstrap)
- / ![Static Badge](https://img.shields.io/badge/Bootstrap%205-grey?logo=bootstrap)
-
+![Static Badge](https://img.shields.io/badge/React%20Bootstrap-grey?logo=reactbootstrap),
+![Static Badge](https://img.shields.io/badge/Bootstrap%205-grey?logo=bootstrap)
 - **Tooling:** ![Static Badge](https://img.shields.io/badge/Vite-grey?logo=vite),
 ![Static Badge](https://img.shields.io/badge/ESLint-grey?logo=eslint)
-- **Storage:** Browser `localStorage`
+- **Data:** Offline dictionaries built from Wiktionary data (see `scripts/`), browser `localStorage`
+- **Services:** MyMemory translation API (fallback)<!--, Cloudflare Pages (hosting)-->
 - **PWA:** Web app manifest and service worker
+
 # 7. Project Status
 <!--What is currently implemented? What's planned? Is development active?-->
-**Implemented:** Word-click reader, translation panel, saved vocabulary, local book storage, PWA install support, and Explorer UI.
+**Implemented:** Word-click reader, offline dictionary with online fallback, saved vocabulary, language settings, PWA install support, landing page, and vocabulary and reader UI.
 
-**Planned:** Real dictionary and translation integration, `.txt` and `.epub` book upload, book discovery, and reading progress tracking.
+**Planned:** Book discovery, `.txt` / `.epub` upload, custom dictionaries, study cards, and progress tracking.
 
-**Status:** Early development.
+**Status:** Early development, actively maintained.
+
 # 8. License & Credits
 <!--What license applies? Are there external projects, datasets, or resources worth acknowledging?-->
-Licensed under the [GNU GPL v3.0](LICENSE).
+**Code:** licensed under the [GNU GPL v3.0](LICENSE).
 
-Built with <a href="https://react.dev/" target="_blank" rel="noopener noreferrer">React</a>, <a href="https://vite.dev/" target="_blank" rel="noopener noreferrer">Vite</a>, and <a href="https://getbootstrap.com/" target="_blank" rel="noopener noreferrer">Bootstrap</a>.
+**Dictionary data:** `public/dict/` is derived from <a href="https://en.wiktionary.org" target="_blank" rel="noopener noreferrer">Wiktionary</a> via <a href="https://kaikki.org" target="_blank" rel="noopener noreferrer">Kaikki.org</a> (<a href="https://github.com/tatuylonen/wiktextract" target="_blank" rel="noopener noreferrer">Wiktextract</a> by Tatu Ylonen), and is available under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Thanks to all Wiktionary contributors. Please cite: Ylonen, T. (2022). *Wiktextract: Wiktionary as Machine-Readable Structured Data*. LREC 2022, pp. 1317-1325.
 
-Sample text (*The Camping Trip*) from <a href="https://www.fabulang.com/es/en/historias/a1-camping-trip" target="_blank" rel="noopener noreferrer">Fabulang</a>
+**Sample text:** *The Camping Trip* from <a href="https://www.fabulang.com/es/en/historias/a1-camping-trip" target="_blank" rel="noopener noreferrer">Fabulang</a>. All rights belong to its authors; used for demonstration only.
 
-dictionary from <a href="https://kaikki.org" target="_blank" rel="noopener noreferrer">Kaikki</a>
+**Services & assets**
+- Translation fallback: <a href="https://mymemory.translated.net" target="_blank" rel="noopener noreferrer">MyMemory</a> by Translated
+- Flags: <a href="https://github.com/MohmmedAshraf/blade-flags" target="_blank" rel="noopener noreferrer">Blade Flags</a> (MIT)
+- Icons: <a href="https://www.svgrepo.com" target="_blank" rel="noopener noreferrer">SVG Repo</a> (each icon under its own license)
+- Libraries (MIT): <a href="https://react.dev/" target="_blank" rel="noopener noreferrer">React</a>, <a href="https://reactrouter.com/" target="_blank" rel="noopener noreferrer">React Router</a>, <a href="https://getbootstrap.com/" target="_blank" rel="noopener noreferrer">Bootstrap</a>, <a href="https://react-bootstrap.github.io/" target="_blank" rel="noopener noreferrer">React Bootstrap</a>, <a href="https://vite.dev/" target="_blank" rel="noopener noreferrer">Vite</a>, <a href="https://eslint.org/" target="_blank" rel="noopener noreferrer">ESLint</a>

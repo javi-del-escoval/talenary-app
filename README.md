@@ -93,4 +93,4 @@ Open the **Reader** and click any word to see its translation and sentence conte
 - Translation fallback: [MyMemory](https://mymemory.translated.net) by Translated
 - Flags: [Blade Flags](https://github.com/MohmmedAshraf/blade-flags) (MIT)
 - Icons: [SVG Repo](https://www.svgrepo.com) (each icon under its own license)
-- Libraries (MIT): Listed on [Tech Stack](#6-tech-stack)
+- Libraries (MIT): Listed on [Tech Stack](#6-tech-stack) as frontend and tooling

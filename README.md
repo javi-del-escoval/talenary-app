@@ -63,12 +63,12 @@ Open the **Reader** and click any word to see its translation and sentence conte
 
 # 6. Tech Stack
 <!--What technologies, frameworks, and services does it use?-->
-- **Frontend:** ![React Static Badge](https://img.shields.io/badge/React%2019-grey?logo=react)(https://react.dev/),
-![React Router Static Badge](https://img.shields.io/badge/React%20Router-grey?logo=reactrouter)(https://reactrouter.com/),
-![React Bootstrap Static Badge](https://img.shields.io/badge/React%20Bootstrap-grey?logo=reactbootstrap)(https://react-bootstrap.github.io/),
-![Bootstrap Static Badge](https://img.shields.io/badge/Bootstrap%205-grey?logo=bootstrap)(https://getbootstrap.com/)
-- **Tooling:** ![Vite Static Badge](https://img.shields.io/badge/Vite-grey?logo=vite)(https://vite.dev/),
-![ESLint Static Badge](https://img.shields.io/badge/ESLint-grey?logo=eslint)(https://eslint.org/)
+- **Frontend:** [![React Static Badge](https://img.shields.io/badge/React%2019-grey?logo=react)](https://react.dev/),
+[![React Router Static Badge](https://img.shields.io/badge/React%20Router-grey?logo=reactrouter)](https://reactrouter.com/),
+[![React Bootstrap Static Badge](https://img.shields.io/badge/React%20Bootstrap-grey?logo=reactbootstrap)](https://react-bootstrap.github.io/),
+[![Bootstrap Static Badge](https://img.shields.io/badge/Bootstrap%205-grey?logo=bootstrap)](https://getbootstrap.com/)
+- **Tooling:** [![Vite Static Badge](https://img.shields.io/badge/Vite-grey?logo=vite)](https://vite.dev/),
+[![ESLint Static Badge](https://img.shields.io/badge/ESLint-grey?logo=eslint)](https://eslint.org/)
 - **Data:** Offline dictionaries built from Wiktionary data (see `scripts/`), browser `localStorage`
 - **Services:** MyMemory translation API (fallback)<!--, Cloudflare Pages (hosting)-->
 - **PWA:** Web app manifest and service worker

@@ -9,8 +9,8 @@ It is aimed at self-directed, casual language learners who want to improve throu
 
 # 2. Features
 <!--What can users do? What are its main capabilities?-->
-
-![Static Badge](https://img.shields.io/badge/Early%20Development-gold?style=for-the-badge)
+<!-- https://shields.io/badges for making badges-->
+<img alt="Static Badge" src="https://img.shields.io/badge/Early%20Development-gold?style=for-the-badge&format=png">
 
 ### **Available now**
 - **Read** a text in your target language and **click any word** to see its translation and the sentence it appears in
@@ -22,7 +22,7 @@ It is aimed at self-directed, casual language learners who want to improve throu
 ### **Planned**
 -  book **Explorer** UI
 - **Browse books** by category and estimated level
-- Upload your own books (`.txt` / `.epub`, e.g. from <a href="https://www.gutenberg.org" target="_blank" rel="noopener noreferrer">Project Gutenberg</a>)
+- Upload your own books (`.txt` / `.epub`, e.g. from [Project Gutenberg](https://www.gutenberg.org))
 - Upload your own dictionary dataset
 - Review vocabulary with study cards
 - Reading progress tracking
@@ -31,7 +31,7 @@ It is aimed at self-directed, casual language learners who want to improve throu
 <!--What does the application look like? Can someone try it online?-->
 I will probably host this on CloudFlare Pages
 <!--
-Live demo: <a href="https://talenary-app.pages.dev/" target="_blank" rel="noopener noreferrer">talenary-app.pages.dev</a>
+Live demo: [talenary-app.pages.dev](https://talenary-app.pages.dev/)
 
 ![screenshot 0]()
 ![screenshot 1]()
@@ -40,7 +40,7 @@ Live demo: <a href="https://talenary-app.pages.dev/" target="_blank" rel="noopen
 # 4. Getting Started
 <!--How can someone install and run it locally? What prerequisites are needed?-->
 
-**Prerequisites:** <a href="https://nodejs.org/" target="_blank" rel="noopener noreferrer">Node.js</a> (LTS) and npm.
+**Prerequisites:** [Node.js](https://nodejs.org/) (LTS) and npm.
 
     git clone https://github.com/javi-del-escoval/talenary-app.git
     cd talenary-app
@@ -63,12 +63,12 @@ Open the **Reader** and click any word to see its translation and sentence conte
 
 # 6. Tech Stack
 <!--What technologies, frameworks, and services does it use?-->
-- **Frontend:** ![Static Badge](https://img.shields.io/badge/React%2019-grey?logo=react),
-![Static Badge](https://img.shields.io/badge/React%20Router-grey?logo=reactrouter),
-![Static Badge](https://img.shields.io/badge/React%20Bootstrap-grey?logo=reactbootstrap),
-![Static Badge](https://img.shields.io/badge/Bootstrap%205-grey?logo=bootstrap)
-- **Tooling:** ![Static Badge](https://img.shields.io/badge/Vite-grey?logo=vite),
-![Static Badge](https://img.shields.io/badge/ESLint-grey?logo=eslint)
+- **Frontend:** ![Static Badge](https://img.shields.io/badge/React%2019-grey?logo=react&format=png),
+![Static Badge](https://img.shields.io/badge/React%20Router-grey?logo=reactrouter&format=png),
+![Static Badge](https://img.shields.io/badge/React%20Bootstrap-grey?logo=reactbootstrap&format=png),
+![Static Badge](https://img.shields.io/badge/Bootstrap%205-grey?logo=bootstrap&format=png)
+- **Tooling:** ![Static Badge](https://img.shields.io/badge/Vite-grey?logo=vite&format=png),
+![Static Badge](https://img.shields.io/badge/ESLint-grey?logo=eslint&format=png)
 - **Data:** Offline dictionaries built from Wiktionary data (see `scripts/`), browser `localStorage`
 - **Services:** MyMemory translation API (fallback)<!--, Cloudflare Pages (hosting)-->
 - **PWA:** Web app manifest and service worker
@@ -85,12 +85,12 @@ Open the **Reader** and click any word to see its translation and sentence conte
 <!--What license applies? Are there external projects, datasets, or resources worth acknowledging?-->
 **Code:** licensed under the [GNU GPL v3.0](LICENSE).
 
-**Dictionary data:** `public/dict/` is derived from <a href="https://en.wiktionary.org" target="_blank" rel="noopener noreferrer">Wiktionary</a> via <a href="https://kaikki.org" target="_blank" rel="noopener noreferrer">Kaikki.org</a> (<a href="https://github.com/tatuylonen/wiktextract" target="_blank" rel="noopener noreferrer">Wiktextract</a> by Tatu Ylonen), and is available under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Thanks to all Wiktionary contributors. Please cite: Ylonen, T. (2022). *Wiktextract: Wiktionary as Machine-Readable Structured Data*. LREC 2022, pp. 1317-1325.
+**Dictionary data:** `public/dict/` is derived from [Wiktionary](https://en.wiktionary.org) via [Kaikki.org](https://kaikki.org)([Wiktextract](https://github.com/tatuylonen/wiktextract) by Tatu Ylonen), and is available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Thanks to all Wiktionary contributors. Please cite: Ylonen, T. (2022). *Wiktextract: Wiktionary as Machine-Readable Structured Data*. LREC 2022, pp. 1317-1325.
 
-**Sample text:** *The Camping Trip* from <a href="https://www.fabulang.com/es/en/historias/a1-camping-trip" target="_blank" rel="noopener noreferrer">Fabulang</a>. All rights belong to its authors; used for demonstration only.
+**Sample text:** *The Camping Trip* from [Fabulang](https://www.fabulang.com/es/en/historias/a1-camping-trip). All rights belong to its authors; used for demonstration only.
 
 **Services & assets**
-- Translation fallback: <a href="https://mymemory.translated.net" target="_blank" rel="noopener noreferrer">MyMemory</a> by Translated
-- Flags: <a href="https://github.com/MohmmedAshraf/blade-flags" target="_blank" rel="noopener noreferrer">Blade Flags</a> (MIT)
-- Icons: <a href="https://www.svgrepo.com" target="_blank" rel="noopener noreferrer">SVG Repo</a> (each icon under its own license)
-- Libraries (MIT): <a href="https://react.dev/" target="_blank" rel="noopener noreferrer">React</a>, <a href="https://reactrouter.com/" target="_blank" rel="noopener noreferrer">React Router</a>, <a href="https://getbootstrap.com/" target="_blank" rel="noopener noreferrer">Bootstrap</a>, <a href="https://react-bootstrap.github.io/" target="_blank" rel="noopener noreferrer">React Bootstrap</a>, <a href="https://vite.dev/" target="_blank" rel="noopener noreferrer">Vite</a>, <a href="https://eslint.org/" target="_blank" rel="noopener noreferrer">ESLint</a>
+- Translation fallback: [MyMemory](https://mymemory.translated.net) by Translated
+- Flags: [Blade Flags](https://github.com/MohmmedAshraf/blade-flags) (MIT)
+- Icons: [SVG Repo](https://www.svgrepo.com) (each icon under its own license)
+- Libraries (MIT): Listed on [Tech Stack](#6-tech-stack)

@@ -10,7 +10,7 @@ It is aimed at self-directed, casual language learners who want to improve throu
 # 2. Features
 <!--What can users do? What are its main capabilities?-->
 <!-- https://shields.io/badges for making badges-->
-<img alt="Static Badge" src="https://img.shields.io/badge/Early%20Development-gold?style=for-the-badge&format=png">
+<img alt="Early Development Static Badge" src="https://img.shields.io/badge/Early%20Development-gold?style=for-the-badge">
 
 ### **Available now**
 - **Read** a text in your target language and **click any word** to see its translation and the sentence it appears in
@@ -63,12 +63,12 @@ Open the **Reader** and click any word to see its translation and sentence conte
 
 # 6. Tech Stack
 <!--What technologies, frameworks, and services does it use?-->
-- **Frontend:** ![Static Badge](https://img.shields.io/badge/React%2019-grey?logo=react&format=png),
-![Static Badge](https://img.shields.io/badge/React%20Router-grey?logo=reactrouter&format=png),
-![Static Badge](https://img.shields.io/badge/React%20Bootstrap-grey?logo=reactbootstrap&format=png),
-![Static Badge](https://img.shields.io/badge/Bootstrap%205-grey?logo=bootstrap&format=png)
-- **Tooling:** ![Static Badge](https://img.shields.io/badge/Vite-grey?logo=vite&format=png),
-![Static Badge](https://img.shields.io/badge/ESLint-grey?logo=eslint&format=png)
+- **Frontend:** ![React Static Badge](https://img.shields.io/badge/React%2019-grey?logo=react)(https://react.dev/),
+![React Router Static Badge](https://img.shields.io/badge/React%20Router-grey?logo=reactrouter)(https://reactrouter.com/),
+![React Bootstrap Static Badge](https://img.shields.io/badge/React%20Bootstrap-grey?logo=reactbootstrap)(https://react-bootstrap.github.io/),
+![Bootstrap Static Badge](https://img.shields.io/badge/Bootstrap%205-grey?logo=bootstrap)(https://getbootstrap.com/)
+- **Tooling:** ![Vite Static Badge](https://img.shields.io/badge/Vite-grey?logo=vite)(https://vite.dev/),
+![ESLint Static Badge](https://img.shields.io/badge/ESLint-grey?logo=eslint)(https://eslint.org/)
 - **Data:** Offline dictionaries built from Wiktionary data (see `scripts/`), browser `localStorage`
 - **Services:** MyMemory translation API (fallback)<!--, Cloudflare Pages (hosting)-->
 - **PWA:** Web app manifest and service worker

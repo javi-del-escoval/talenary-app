@@ -7,6 +7,7 @@ import Explorer from "./pages/Explorer";
 import TextFileUploader from "./pages/TextFileUploader";
 import Vocabulary from "./pages/Vocabulary";
 import Reader from "./pages/Reader";
+import Settings from "./pages/Settings";
 import AppLayout from "./components/AppLayout";
 
 export default function App() {
@@ -20,6 +21,7 @@ export default function App() {
         <Route path="/import" element={<TextFileUploader />} />
         <Route path="/reader" element={<Reader />} />
         <Route path="/vocabulary" element={<Vocabulary />} />
+        <Route path="/settings" element={<Settings />} />
       </Route>
 
       <Route path="*" element={<NotFound />} />

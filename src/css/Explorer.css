@@ -19,7 +19,7 @@
 
 /* .card.book-cover: two classes, so it also wins over Bootstrap's .card (loaded after this file) */
 .card.book-cover{
-  --cover-bg: var(--border);
+  --cover-bg: var(--surface);
   flex: 0 0 var(--cover-w);               /* never shrink or grow: this was the bug, flex items were squeezed by their title width */
   width: var(--cover-w);
   aspect-ratio: 160 / 256;
@@ -39,6 +39,10 @@ a.card.book-cover{
     --cover-bg: var(--border-strong);
     transform: translateY(-2px);
   }
+}
+code.flag
+{
+  background-color: var(--border);
 }
 .card.book-cover:active{
   transform: scale(0.98);

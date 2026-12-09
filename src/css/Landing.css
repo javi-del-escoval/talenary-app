@@ -53,3 +53,28 @@
   left: -1.5%;
   top: 40%;
 }
+
+.btn.btn-landing{
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+  border: 1pt solid var(--bg);
+}
+
+.btn.btn-landing:hover, .btn.btn-landing:active, .btn.btn-landing:focus{
+  background-color: var(--text);
+  color: var(--bg);
+}
+
+/* Selected genre chip (Bootstrap's .active styles don't apply to this custom variant) */
+.btn.btn-landing.active,
+.btn.btn-landing.active:hover,
+.btn.btn-landing.active:focus,
+.btn.btn-landing.active:active{
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+.btn.btn-landing:focus-visible{
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

@@ -1,22 +1,36 @@
 :root {
-  --text: #1d3435;
+  /* Text */
+  --text: #1D3435;
   --muted: #275152;
-  --bg: #faf3e9;
-  --border: #E9DFD0;
+
+  /* Backgrounds */
+  --bg: #FAF3E9;
+  --surface: #F3EADD;
+  --surface-raised: #E9DFD0;
   --code-bg: #E9DFD0;
-  --accent: #f7b45f;
-  --shadow: rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
-  /* added: a step darker than --border (hover/edges) and readable text on --accent */
+  /* Borders */
+  --border: #E9DFD0;
   --border-strong: #DDD0BC;
-  --accent-contrast: #1d3435;
 
+  /* Accent */
+  --accent: #f2a544;
+  --accent-hover: #EAA34B;
+  --accent-contrast: #1D3435;
+
+  /* Shadows */
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px,
+    rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  /* Typography */
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
-  --bs-primary-rgb: var(--accent);
-  --bs-secondary-rgb: var(--muted);
+  /* Bootstrap */
+  --bs-primary-rgb: 247, 180, 95;
+  --bs-secondary-rgb: 39, 81, 82;
   --bs-primary-color: var(--accent);
   --bs-secondary-color: var(--muted);
   --bs-body-color: var(--text);
@@ -36,6 +50,46 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Text */
+    --text: #F5F0E6;
+    --muted: #B7C5BE;
+
+    /* Backgrounds */
+    --bg: #172B2C;
+    --surface: #203839;
+    --surface-raised: #294647;
+    --code-bg: #294647;
+
+    /* Borders */
+    --border: #354F50;
+    --border-strong: #3B5756;
+
+    /* Accent */
+    --accent: #F2B766;
+    --accent-hover: #FFC97F;
+    --accent-contrast: #263536;
+
+    /* Shadows */
+    --shadow:
+      rgba(0, 0, 0, 0.4) 0 10px 15px -3px,
+      rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+
+    /* Bootstrap */
+    --bs-primary-rgb: 242, 183, 102;
+    --bs-secondary-rgb: 53, 79, 80;
+    --bs-primary-color: var(--accent);
+    --bs-secondary-color: var(--muted);
+    --bs-body-color: var(--text);
+    --bs-body-bg: var(--bg);
+    --bs-border-color: var(--border);
+
+    color-scheme: dark;
+  }
+}
+
+
 body {
   color: var(--text);
   background: var(--bg);
@@ -45,31 +99,6 @@ body {
 @media (max-width: 1024px) {
   :root {
     font-size: 16px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #faf3e9;
-    --muted: #CCBFAD;
-    --bg: #1d3435;
-    --border: #275152;
-    --code-bg: #275152;
-    --accent: #f7b45f;
-    --shadow: rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-
-    --border-strong: #2f6061;
-    --accent-contrast: #1d3435;
-
-    --bs-primary-color: var(--accent);
-    --bs-secondary-color: var(--border);
-    --bs-primary-rgb: var(--accent);
-    --bs-secondary-rgb: var(--border);
-    --bs-body-color: var(--text);
-    --bs-body-bg: var(--bg);
-    --bs-border-color: var(--border);
-
-    color-scheme: dark;
   }
 }
 

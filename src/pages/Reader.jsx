@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import '../css/Reader.css'
 
 import ClickableText from '../components/ClickableText';
@@ -59,32 +60,47 @@ function Reader() {
 		return () => { ignore = true; };
 	}, [book, chapterIndex]);
 
+	// scroll up on chapter change
+	const readerRef = useRef(null);
+
+	useEffect(() => {
+		if (chapter) {
+			readerRef.current?.scrollTo({ top: 0, behavior: 'instant' });
+		}
+	}, [chapter]);
+	
 	const chapter_title = chapter?.title ?? '';
 	const page_content = chapter?.content ?? '';
 	const hasPrev = chapterIndex > 0;
 	const hasNext = chapterIndex < chapterList.length - 1;
 
-	const getSentenceFromTokenIndex = (tokenIndex, text=page_content, locale = 'en') => {
-		const tokens = text.split(/(\s+)/);
-		if (tokenIndex < 0 || tokenIndex >= tokens.length) return null;
+	
+const getSentenceFromTokenIndex = (tokenIndex, html = page_content, locale = 'en') => {
+	const doc = new DOMParser().parseFromString(html, 'text/html');
+	const text = doc.body.textContent || '';
 
-		// Sum the lengths of all preceding tokens (including whitespace) to get exact char offset
-		let charIndex = 0;
-		for (let i = 0; i < tokenIndex; i++) {
-			charIndex += tokens[i].length;
-		}
+	const tokens = text.split(/(\s+)/);
 
-		// Find the sentence containing that character offset
-		const segmenter = new Intl.Segmenter(locale, { granularity: 'sentence' });
-		for (const { segment, index } of segmenter.segment(text)) {
-			if (charIndex >= index && charIndex < index + segment.length) {
-			return segment.trim();
-			}
-		}
+	if (tokenIndex < 0 || tokenIndex >= tokens.length) return null;
 
-		return null;
+	let charIndex = 0;
+
+	for (let i = 0; i < tokenIndex; i++) {
+		charIndex += tokens[i].length;
 	}
 
+	const segmenter = new Intl.Segmenter(locale, {
+		granularity: 'sentence',
+	});
+
+	for (const { segment, index } of segmenter.segment(text)) {
+		if (charIndex >= index && charIndex < index + segment.length) {
+			return segment.trim();
+		}
+	}
+
+	return null;
+	};
 
 	const handleClick = (rawWord, wordIndex) => {
 		// Regex to remove punctuation from the start and end of the word
@@ -100,25 +116,38 @@ function Reader() {
 	};
   return (
 	<>
-		<div className={`overflow-y-auto no-scrollbar p-3 reader-container ${translationPanel ? 'translation-open' : ''}`}>
-			<h1>{chapter_title}</h1>
+		<div ref={readerRef} className={`overflow-y-auto no-scrollbar p-3 reader-container ${translationPanel ? 'translation-open' : ''}`}>
+			{/*<h1>{chapter_title}</h1>*/}
 			<ClickableText text={page_content} onWordClick={handleClick} isSaved={isSaved}/>
 			
 		</div>
-		<ButtonGroup className='chapter-navigation'>
-			<Button variant='chapter' disabled={!hasPrev} onClick={() => setChapterIndex(i => i - 1)}>{"<"}</Button>
-			<Dropdown>
-				<Dropdown.Toggle variant="chapter" id="dropdown-basic">{chapter_title}</Dropdown.Toggle>
+		{createPortal(
+		<div className="chapter-navigation-container">
+			<ButtonGroup className="chapter-navigation">
+			<Button variant="chapter" disabled={!hasPrev} onClick={() => setChapterIndex(i => i - 1)}>
+				{"<"}
+			</Button>
+
+			<Dropdown drop="up">
+				<Dropdown.Toggle variant="chapter" id="dropdown-basic">
+					{chapter_title}
+				</Dropdown.Toggle>
 				<Dropdown.Menu>
-					{chapterList.map(item => (
-						<Dropdown.Item key={item.id} active={item.index === chapterIndex} onClick={() => setChapterIndex(item.index)}>
+				{chapterList.map(item => (
+						<Dropdown.Item key={item.id} className="text-wrap" active={item.index === chapterIndex} onClick={() => setChapterIndex(item.index)}>
 							{item.title}
 						</Dropdown.Item>
 					))}
 				</Dropdown.Menu>
 			</Dropdown>
-			<Button variant='chapter' disabled={!hasNext} onClick={() => setChapterIndex(i => i + 1)}>{">"}</Button>
-		</ButtonGroup>
+
+			<Button variant="chapter" disabled={!hasNext} onClick={() => setChapterIndex(i => i + 1)}>
+				{">"}
+			</Button>
+			</ButtonGroup>
+		</div>,
+		document.body
+		)}
 		<TranslationOffCanvas
 			word={selectedWord}
 			context={selectedWordSentence}

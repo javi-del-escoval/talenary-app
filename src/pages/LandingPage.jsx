@@ -33,14 +33,14 @@ export default function LandingPage() {
 
 						{canInstall ? (
 							<Button
-								variant="warning"
+								variant="landing"
 								onClick={install}
 							>
 								Instala la App
 							</Button>
 						): (
 							<Button
-								variant="warning"
+								variant="landing"
 								href="/explore"
 							>
 								Explorar

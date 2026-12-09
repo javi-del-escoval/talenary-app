@@ -1,7 +1,7 @@
 /* Card */
 .language-card, .language-card.card{
   width: 75%;
-  background-color: var(--border);
+  background-color: var(--surface-raised);
   color: var(--text);
   border: 2px solid var(--bg);
 }

@@ -23,7 +23,7 @@ export default function TranslationOffCanvas({show, setVisible, isSaved, addWord
 		<Offcanvas className='translation-panel h-auto' show={show} onHide={handleClose} scroll={true} backdrop={false} placement={isMobile?'bottom':'end'}>
 			<Offcanvas.Header className="d-flex justify-content-between align-items-center" closeButton>
 				<div>
-					<Offcanvas.Title className="inline fw-bolder" style={{display: 'inline-block', color:'#fbbf24'}}>{word}</Offcanvas.Title>
+					<Offcanvas.Title className="inline fw-bolder">{word}</Offcanvas.Title>
 					<Button className='mx-2' variant="listen" onClick={listen}>🔊</Button>
 				</div>
 			</Offcanvas.Header>
@@ -35,13 +35,13 @@ export default function TranslationOffCanvas({show, setVisible, isSaved, addWord
 					<span className="fst-italic grey-400">"{context}"</span><br/><br/>
 					<span className="d-flex justify-content-between">
 						<span className="fw-light me-5">{source}</span>
-						{isSaved(word) ? <Button className="mw-5" variant="primary" onClick={()=>
+						{isSaved(word) ? <Button className="mw-5" variant="reader" onClick={()=>
 						{
 							removeWord(word.toLowerCase());
 						}}>
 							Eliminar
 						</Button>
-						: <Button className="mw-5" variant="dark" disabled={!result} onClick={()=>
+						: <Button className="mw-5" variant="reader" disabled={!result} onClick={()=>
 						{
 							addWord({
 								term:word,

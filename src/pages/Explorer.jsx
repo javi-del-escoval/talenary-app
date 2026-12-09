@@ -61,7 +61,7 @@ export default function Explorer() {
 	<>
 		<h4>Explora Libros</h4>
 		{/* Genre Selector */}
-		<div className='d-flex gap-2 overflow-auto p-2 m-auto'>
+		<div className='d-flex gap-2 overflow-auto no-scrollbar p-2 m-auto'>
 			{GENRES.map((genre) => (
 				<Button
 					key={genre.slug}

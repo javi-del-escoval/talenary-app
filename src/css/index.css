@@ -7,6 +7,10 @@
   --accent: #f7b45f;
   --shadow: rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
+  /* added: a step darker than --border (hover/edges) and readable text on --accent */
+  --border-strong: #DDD0BC;
+  --accent-contrast: #1d3435;
+
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
@@ -54,6 +58,9 @@ body {
     --accent: #f7b45f;
     --shadow: rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
 
+    --border-strong: #2f6061;
+    --accent-contrast: #1d3435;
+
     --bs-primary-color: var(--accent);
     --bs-secondary-color: var(--border);
     --bs-primary-rgb: var(--accent);
@@ -84,7 +91,7 @@ h1,
 h2 {
   font-family: var(--heading);
   font-weight: 500;
-  color: var(--text-h);
+  color: var(--text);
 }
 
 h1 {

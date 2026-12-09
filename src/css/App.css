@@ -5,6 +5,7 @@
 
 .view-container{
   height: 90vh;
+  height: 90svh; /* small viewport height: not taller than the visible area when the mobile browser bars show */
   margin: 0 auto;
   color: var(--text);
   background-color: var(--bg);
@@ -16,7 +17,7 @@
 /* Floating menu buttongroup and buttons */
 .floating-menu.btn-group
 {
-  bottom: 3;
+  bottom: 0.75rem;
   position: sticky;
   width: 75vw;
   max-width: 75vw;

@@ -23,7 +23,7 @@ const BookRow = ({ title, items, emptyMessage }) => {
 
   if (items.length === 0 && emptyMessage) {
     return (
-      <Container fluid className='book-row-container m-4 px-4'>
+      <Container fluid className='book-row-container my-4 mx-md-4 px-3 px-md-4'>
         <h5 className="text-start fw-bold">{title}</h5>
         <p className="text-start text-muted">{emptyMessage}</p>
       </Container>
@@ -31,7 +31,7 @@ const BookRow = ({ title, items, emptyMessage }) => {
   }
   
   return (
-    <Container fluid className='book-row-container position-relative m-4 px-4'>
+    <Container fluid className='book-row-container position-relative my-4 mx-md-4 px-3 px-md-4'>
       <h5 className="text-start fw-bold">{title}</h5>
 
       {/* Left Navigation Arrow */}
@@ -47,7 +47,7 @@ const BookRow = ({ title, items, emptyMessage }) => {
       {/* Horizontal Scroll Track */}
       <div
         ref={rowRef}
-        className="d-flex flex-nowrap overflow-x-auto overflow-y-hidden no-scrollbar gap-3 "
+        className="book-track d-flex flex-nowrap overflow-x-auto overflow-y-hidden no-scrollbar"
       >
         {items.map((item) => {
           return (

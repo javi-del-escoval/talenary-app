@@ -1,27 +1,73 @@
-/* Book Cover */
-.book-cover{
-  background-color: var(--border) !important;
-  max-height: 35vh;
-  min-height: 35vh;
-  width: auto;
-  aspect-ratio: 160/256;
+/* Book rows and covers
+   One size for every cover, in every row, on every screen: the width comes from the viewport WIDTH
+   (so it doesn't change with the phone's height or browser bars) and the height follows from the aspect ratio. */
+.book-row-container{
+  --cover-w: clamp(6.5rem, 30vw, 10rem);  /* ~108px on a 360px phone, 160px+ on desktop */
+  --cover-gap: 0.75rem;
 }
-.book-cover a,
-a.book-cover{
+@supports (height: 1svh) {
+  .book-row-container{
+    --cover-w: clamp(6.5rem, min(30vw, 30svh), 10rem);  /* also capped by height, for phones held sideways */
+  }
+}
+.book-track{
+  gap: var(--cover-gap);
+  padding-block: 0.25rem;                 /* room for the hover lift; the track clips vertically */
+  scroll-snap-type: x proximity;          /* covers settle on the left edge after a swipe */
+  overscroll-behavior-x: contain;         /* a swipe at the end of a row doesn't trigger browser back/forward */
+}
+
+/* .card.book-cover: two classes, so it also wins over Bootstrap's .card (loaded after this file) */
+.card.book-cover{
+  --cover-bg: var(--border);
+  flex: 0 0 var(--cover-w);               /* never shrink or grow: this was the bug, flex items were squeezed by their title width */
+  width: var(--cover-w);
+  aspect-ratio: 160 / 256;
+  overflow: hidden;                       /* long content can't stretch the card past its ratio */
+  scroll-snap-align: start;
+  background-color: var(--cover-bg);
+  box-shadow: inset 0 0 0 1px var(--border-strong);  /* inset: the track would clip an outer shadow */
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+a.card.book-cover{
   text-decoration: none;
   color: inherit;
 }
-.book-cover .card-text{
-  color: var(--text);
-  -webkit-text-stroke: 0.35em var(--border);
-  paint-order: stroke fill;
+@media (hover: hover) {
+  .card.book-cover:hover{
+    --cover-bg: var(--border-strong);
+    transform: translateY(-2px);
+  }
+}
+.card.book-cover:active{
+  transform: scale(0.98);
+}
+.card.book-cover:focus-visible{
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 .book-cover .card-header{
   margin: 0;
-  padding: 0 0 1rem 0;
+  padding: 0.35rem 0.35rem 0.5rem;
+}
+.book-cover .card-text{
+  color: var(--text);
+  -webkit-text-stroke: 0.35em var(--cover-bg);   /* halo follows the cover colour, also on hover */
+  paint-order: stroke fill;
+  padding-inline: 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+  display: -webkit-box;                          /* long titles end in "…" instead of being cut mid-line */
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  line-clamp: 6;
 }
 .book-cover .progress{
   background-color: var(--bg);
+  height: 0.4rem;
+  border-radius: 999px;
 }
 .book-cover .bg-book{
   background-color: var(--accent);
@@ -43,6 +89,15 @@ a.book-cover{
   opacity: 1;
   transition: opacity 0.75s ease;
 }
+.slider-arrow:focus-visible {
+  opacity: 1;
+}
+/* Touch screens have no hover: the arrows would stay invisible but still catch taps meant for the covers */
+@media (hover: none) {
+  .btn.slider-arrow {   /* .btn.: Bootstrap's .btn { display } is loaded later and would win */
+    display: none;
+  }
+}
 .left-arrow {
   left: 0;
 }
@@ -58,4 +113,18 @@ a.book-cover{
 
 .btn.btn-explorer:hover, .btn.btn-explorer:active, .btn.btn-explorer:focus{
   background-color: var(--bg);
+}
+
+/* Selected genre chip (Bootstrap's .active styles don't apply to this custom variant) */
+.btn.btn-explorer.active,
+.btn.btn-explorer.active:hover,
+.btn.btn-explorer.active:focus,
+.btn.btn-explorer.active:active{
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+.btn.btn-explorer:focus-visible{
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }

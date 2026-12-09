@@ -1,16 +1,23 @@
+import { useNavigate } from 'react-router';
+
 import ProgressBar from 'react-bootstrap/ProgressBar';
 import Card from 'react-bootstrap/Card';
 
-function BookCover({bookId, bookTitle, level, progress=0}) {
+import { writeOpenBook } from '../hooks/useBookStorage';
+
+function BookCover({bookId, bookTitle, level, progress=0, href}) {
+  const navigate = useNavigate();
 
   const openBook = () => {
-    //set open book
-
+    writeOpenBook(bookId);
+    navigate('/reader');
   };
   return (
 	<Card
     className='book-cover'
-    onClick={openBook}
+    {...(href
+      ? { as: 'a', href, target: '_blank', rel: 'noopener noreferrer' } // catalog book: Project Gutenberg page
+      : { onClick: openBook })}
   >
       <Card.Header>
         <div className="d-flex justify-content-between align-items-end">

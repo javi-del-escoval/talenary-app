@@ -95,6 +95,15 @@ export function updateProgress(id, progress) {
 	});
 }
 
+export function saveReadingPosition(id, chapterIndex) {
+	return run(['books'], 'readwrite', async (books) => {
+		const book = await wrap(books.get(id));
+		if (!book) throw new Error('Book not found');
+		const reached = ((chapterIndex + 1) / book.chapterCount) * 100;
+		await wrap(books.put({ ...book, lastChapter: chapterIndex, lastReadAt: Date.now(), progress: Math.min(100, Math.max(book.progress, reached)) }));
+	});
+}
+
 export function deleteBook(id) {
 	return run(['books', 'chapters'], 'readwrite', async (books, chapters) => {
 		const keys = await wrap(chapters.index('bookIndex').getAllKeys(chaptersOf(id)));

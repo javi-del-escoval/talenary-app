@@ -807,5 +807,36 @@
     },
     "description": "When a curious girl named Alice spots a White Rabbit with a pocket watch, she tumbles down a rabbit hole into an extraordinary fantasy world filled with peculiar anthropomorphic creatures.",
     "notes": ""
+  },
+  {
+    "id": "en-baum-the-wonderful-wizard-of-oz",
+    "title": "The Wonderful Wizard of Oz",
+    "author": "L. Frank Baum",
+    "translator": null,
+    "language": "en",
+    "genres": [
+      "adventure",
+      "fantasy",
+      "childrens-literature"
+    ],
+    "format": "novel",
+    "level": "B1",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "55",
+      "url": "https://www.gutenberg.org/ebooks/55"
+    },
+    "publicationYear": 1900,
+    "authorDeathYear": 1919,
+    "translatorDeathYear": null,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "When a cyclone sweeps young Dorothy and her dog Toto from Kansas to the magical Land of Oz, she discovers only one way home: she must destroy the Wicked Witch of the West. Joined by a Scarecrow seeking brains, a Tin Woodman wanting a heart, and a Cowardly Lion desiring courage, Dorothy follows the yellow brick road to seek help from the mysterious Wizard of Oz",
+    "notes": ""
   }
 ]

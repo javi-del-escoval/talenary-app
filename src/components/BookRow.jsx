@@ -3,7 +3,7 @@ import Button from 'react-bootstrap/Button';
 import Container from 'react-bootstrap/Container';
 import BookCover from './BookCover';
 
-const BookRow = ({ title, items }) => {
+const BookRow = ({ title, items, emptyMessage }) => {
   const rowRef = useRef(null);
 
   const handleScroll = (direction) => {
@@ -21,6 +21,15 @@ const BookRow = ({ title, items }) => {
     }
   };
 
+  if (items.length === 0 && emptyMessage) {
+    return (
+      <Container fluid className='book-row-container m-4 px-4'>
+        <h5 className="text-start fw-bold">{title}</h5>
+        <p className="text-start text-muted">{emptyMessage}</p>
+      </Container>
+    );
+  }
+  
   return (
     <Container fluid className='book-row-container position-relative m-4 px-4'>
       <h5 className="text-start fw-bold">{title}</h5>
@@ -48,6 +57,7 @@ const BookRow = ({ title, items }) => {
 				bookTitle={item.title}
 				level={item.level}
 				progress={item.progress}
+        href={item.href}
 			/>
           );
         })}

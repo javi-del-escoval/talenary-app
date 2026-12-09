@@ -1,13 +1,15 @@
 /* Book Cover */
 .book-cover{
-  background-color: var(--border) important!;
+  background-color: var(--border) !important;
   max-height: 35vh;
   min-height: 35vh;
   width: auto;
   aspect-ratio: 160/256;
 }
-.book-cover a{
+.book-cover a,
+a.book-cover{
   text-decoration: none;
+  color: inherit;
 }
 .book-cover .card-text{
   color: var(--text);

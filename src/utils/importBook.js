@@ -1,4 +1,4 @@
-import { listBooks, saveBook } from './bookDb';
+import { listBooks, saveBook } from './bookDB';
 import { normalizeTitle } from './catalogMatcher';
 
 export class ImportError extends Error {

@@ -5,14 +5,12 @@ export default function useSettingsStorage() {
 		try {
 			return JSON.parse(localStorage.getItem('talenary-settings')) || {
 				language: { native: 'es', learning: 'en', level: 0 },
-				genres: [],
-				user_name: ''
+				genres: []
 			};
 		} catch {
 			return {
 				language: { native: 'es', learning: 'en', level: 0 },
-				genres: [],
-				user_name: ''
+				genres: []
 			};
 		}
 	});

@@ -1,0 +1,19 @@
+.import-card, .import-card.card{
+  width: 95%;
+  max-width: 40rem;
+  background-color: var(--border);
+  color: var(--text);
+  border: 2px solid var(--bg);
+}
+.import-card .form-control, .import-card .form-select{
+  background-color: var(--bg);
+  color: var(--text);
+  border-color: var(--bg);
+}
+.chapter-summary{
+  max-height: 30vh;
+  overflow-y: auto;
+}
+.muted-text{
+  color: var(--muted);
+}

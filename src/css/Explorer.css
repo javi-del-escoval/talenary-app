@@ -1,12 +1,13 @@
 /* Book Cover */
 .book-cover{
-  background-color: rgba(8,8,8, 0.25);
+  background-color: var(--border) important!;
   max-height: 35vh;
-  height: 35vh;
+  min-height: 35vh;
+  width: auto;
   aspect-ratio: 160/256;
 }
-.book-cover.card-image-overlay{
-  width: 100%;
+.book-cover a{
+  text-decoration: none;
 }
 .book-cover .card-text{
   color: var(--text);
@@ -22,14 +23,6 @@
 }
 .book-cover .bg-book{
   background-color: var(--accent);
-}
-
-/* Card */
-.explorer-card, .explorer-card.card{
-  width: 75%;
-  background-color: var(--border);
-  color: var(--text);
-  border: 2px solid var(--bg);
 }
 
 /* Buttons */
@@ -63,20 +56,4 @@
 
 .btn.btn-explorer:hover, .btn.btn-explorer:active, .btn.btn-explorer:focus{
   background-color: var(--bg);
-}
-
-/* Small devices (portrait tablets and large phones, 600px and up) */
-@media only screen and (min-width: 600px) {
-  .explorer-card, .explorer-card.card
-  {
-    width: 75%;
-  }
-}
-
-/* Medium devices (landscape tablets, 768px and up) */
-@media only screen and (min-width: 768px) {
-  .explorer-card, .explorer-card.card
-  {
-    width: 50%;
-  }
 }

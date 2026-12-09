@@ -1,0 +1,811 @@
+[
+  {
+    "id": "en-verne-around-the-world-in-eighty-days",
+    "title": "Around the World in Eighty Days",
+    "author": "Jules Verne",
+    "translator": "George M. (George Makepeace) Towle",
+    "language": "en",
+    "genres": [
+      "adventure",
+      "general-fiction-classics"
+    ],
+    "format": "novel",
+    "level": "C1",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "103",
+      "url": "https://www.gutenberg.org/ebooks/103"
+    },
+    "publicationYear": 1872,
+    "authorDeathYear": 1905,
+    "translatorDeathYear": 1893,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "When London gentleman Phileas Fogg wagers half his fortune that he can circle the globe in eighty days, he embarks on a race against time with his French valet Passepartout. Their journey becomes complicated when a detective mistakes Fogg for a bank robber and pursues them across continents. Along the way, they rescue a young woman and face numerous obstacles that threaten their tight deadline.",
+    "notes": ""
+  },
+  {
+    "id": "en-doyle-a-study-in-scarlet",
+    "title": "A Study in Scarlet",
+    "author": "Arthur Conan Doyle",
+    "translator": null,
+    "language": "en",
+    "genres": [
+      "adventure",
+      "mystery-detective",
+      "general-fiction-classics"
+    ],
+    "format": "novel",
+    "level": "B2",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "244",
+      "url": "https://www.gutenberg.org/ebooks/244"
+    },
+    "publicationYear": 1887,
+    "authorDeathYear": 1930,
+    "translatorDeathYear": null,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "This groundbreaking work introduces Sherlock Holmes and Dr. Watson as they investigate a mysterious murder in London. When a man is found dead with the word \"RACHE\" written in blood, Holmes must unravel the scarlet thread of murder running through the case. The investigation leads to a dramatic tale of revenge spanning two continents, connecting a London crime scene to events in Utah's Salt Lake Valley decades earlier.",
+    "notes": ""
+  },
+  {
+    "id": "en-forster-a-room-with-a-view",
+    "title": "A Room with a View",
+    "author": "Edward Morgan Forster",
+    "translator": null,
+    "language": "en",
+    "genres": [
+      "romance",
+      "general-fiction-classics"
+    ],
+    "format": "novel",
+    "level": "B2",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "2641",
+      "url": "https://www.gutenberg.org/ebooks/2641"
+    },
+    "publicationYear": 1908,
+    "authorDeathYear": 1970,
+    "translatorDeathYear": null,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "Young Lucy Honeychurch travels to Italy with her uptight cousin as chaperone, where an unexpected encounter with the unconventional George Emerson stirs confusing emotions. Back in England, Lucy becomes engaged to the sophisticated but pompous Cecil Vyse. When the Emersons move nearby, Lucy must confront her true feelings and decide between societal expectations and genuine passion in Edwardian England's restrained culture.",
+    "notes": ""
+  },
+  {
+    "id": "en-tolstoy-anna-karenina",
+    "title": "Anna Karenina",
+    "author": "Leo Tolstoy",
+    "translator": "Constance Garnett",
+    "language": "en",
+    "genres": [
+      "romance",
+      "general-fiction-classics"
+    ],
+    "format": "short-story",
+    "level": "C1",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "1399",
+      "url": "https://www.gutenberg.org/ebooks/1399"
+    },
+    "publicationYear": 1878,
+    "authorDeathYear": 1910,
+    "translatorDeathYear": 1946,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "The story follows Anna, a married socialite in Imperial Russian society, whose extramarital affair with cavalry officer Count Vronsky scandalizes Saint Petersburg and forces them to flee to Italy. A parallel narrative traces landowner Konstantin Levin's pursuit of marriage and his struggles with faith and estate management. The novel explores themes of betrayal, family, marriage, desire, and the clash between rural and urban life against Russia's rapid social transformation.",
+    "notes": ""
+  },
+  {
+    "id": "en-verne-a-journey-to-the-centre-of-the-earth",
+    "title": "A Journey to the Centre of the Earth",
+    "author": "Jules Verne",
+    "translator": null,
+    "language": "en",
+    "genres": [
+      "science-fiction",
+      "general-fiction-classics"
+    ],
+    "format": "novel",
+    "level": "B2",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "18857",
+      "url": "https://www.gutenberg.org/ebooks/18857"
+    },
+    "publicationYear": 1864,
+    "authorDeathYear": 1905,
+    "translatorDeathYear": null,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "Professor Otto Lidenbrock, an eccentric German scientist, discovers a cryptic message suggesting a path to Earth's center through an Icelandic volcano. He embarks on an extraordinary expedition with his nephew Axel and guide Hans, descending into the depths below. The trio encounters underground oceans, prehistoric creatures, and countless perils as they journey through a hidden world beneath our feet, ultimately facing an explosive return to the surface.",
+    "notes": ""
+  },
+  {
+    "id": "en-h-c-andersens-fairy-tales",
+    "title": "Andersen's Fairy Tales",
+    "author": "H. C. Andersen",
+    "translator": "Charles Boner (1815-1870), Mary Howitt (1799-1888)",
+    "language": "en",
+    "genres": [
+      "mythology-folklore",
+      "general-fiction-classics",
+      "childrens-literature"
+    ],
+    "format": "novel",
+    "level": "B2",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "1597",
+      "url": "https://www.gutenberg.org/ebooks/1597"
+    },
+    "publicationYear": 1837,
+    "authorDeathYear": 1875,
+    "translatorDeathYear": 1888,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": " a collection of enchanting stories written in the early to mid-19th century.",
+    "notes": ""
+  },
+  {
+    "id": "en-twain-a-connecticut-yankee-in-king-arthurs-court",
+    "title": "A Connecticut Yankee in King Arthur's Court",
+    "author": "Mark Twain",
+    "translator": null,
+    "language": "en",
+    "genres": [
+      "science-fiction",
+      "comedy-humour",
+      "general-fiction-classics"
+    ],
+    "format": "novel",
+    "level": "C1",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "86",
+      "url": "https://www.gutenberg.org/ebooks/86"
+    },
+    "publicationYear": 1889,
+    "authorDeathYear": 1910,
+    "translatorDeathYear": null,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "When Hank Morgan, a Connecticut engineer, receives a blow to the head, he awakens in medieval England during King Arthur's reign. Using his modern knowledge, he poses as a powerful magician and becomes the king's chief adviser. Hank attempts to modernize the past and implement democratic reforms, but faces opposition from Merlin, the nobility, and the Church in this satirical tale about progress, power, and conflicting eras.",
+    "notes": ""
+  },
+  {
+    "id": "en-twain-adventures-of-huckleberry-finn",
+    "title": "Adventures of Huckleberry Finn",
+    "author": "Mark Twain",
+    "translator": null,
+    "language": "en",
+    "genres": [
+      "adventure",
+      "general-fiction-classics"
+    ],
+    "format": "novel",
+    "level": "C1",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "76",
+      "url": "https://www.gutenberg.org/ebooks/76"
+    },
+    "publicationYear": 1885,
+    "authorDeathYear": 1910,
+    "translatorDeathYear": null,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "A picaresque novel published in 1884-1885. Told in vernacular English, it follows young Huck Finn as he escapes his abusive father and flees down the Mississippi River with Jim, an enslaved man seeking freedom. Their journey brings encounters with feuding families, con artists, and moral dilemmas that challenge Huck's conscience. Set in the antebellum South, this sequel to \"Tom Sawyer\" is celebrated for its portrayal of boyhood and its satirical examination of racism and society. ",
+    "notes": ""
+  },
+  {
+    "id": "en-swift-a-modest-proposal",
+    "title": "A Modest Proposal",
+    "author": "Jonathan Swift",
+    "translator": null,
+    "language": "en",
+    "genres": [
+      "comedy-humour",
+      "general-fiction-classics",
+      "history"
+    ],
+    "format": "short-story",
+    "level": "C1",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "1080",
+      "url": "https://www.gutenberg.org/ebooks/1080"
+    },
+    "publicationYear": 1729,
+    "authorDeathYear": 1748,
+    "translatorDeathYear": null,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "The work shockingly suggests that Ireland's poor could solve their economic troubles by selling their children as food to the wealthy. Through sustained irony and deadpan humor, Swift uses this outrageous premise to mock hostile attitudes toward the poor and expose the dehumanizing policies of British colonial rule. The essay remains celebrated for its dark wit and biting social commentary.",
+    "notes": ""
+  },
+  {
+    "id": "en-dickens-a-christmas-carol",
+    "title": "A Christmas Carol",
+    "author": "Charles Dickens",
+    "translator": null,
+    "language": "en",
+    "genres": [
+      "general-fiction-classics",
+      "childrens-literature"
+    ],
+    "format": "novel",
+    "level": "A2",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "46",
+      "url": "https://www.gutenberg.org/ebooks/46"
+    },
+    "publicationYear": 1843,
+    "authorDeathYear": 1870,
+    "translatorDeathYear": null,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "the story of Ebenezer Scrooge, a greedy miser who despises Christmas. Through supernatural visits from four ghosts (Jacob Marley and the spirits of Christmas Past, Present, and Future) Scrooge undergoes a profound transformation",
+    "notes": ""
+  },
+  {
+    "id": "en-montgomery-anne-of-green-gables",
+    "title": "Anne of Green Gables",
+    "author": "L. M. (Lucy Maud) Montgomery",
+    "translator": null,
+    "language": "en",
+    "genres": [
+      "general-fiction-classics",
+      "childrens-literature"
+    ],
+    "format": "novel",
+    "level": "B2",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "45",
+      "url": "https://www.gutenberg.org/ebooks/45"
+    },
+    "publicationYear": 1908,
+    "authorDeathYear": 1942,
+    "translatorDeathYear": null,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "When eleven-year-old orphan Anne Shirley arrives at Green Gables farm by mistake, the Cuthbert siblings had requested a boy to help with farmwork. Imaginative, talkative, and eager to belong, Anne must prove herself worthy of staying. The story follows her adventures in the village of Avonlea—making friends, excelling at school, clashing with rival Gilbert Blythe, and transforming the lives of everyone around her.",
+    "notes": ""
+  },
+  {
+    "id": "en-stoker-dracula",
+    "title": "Dracula",
+    "author": "Bram Stoker",
+    "translator": null,
+    "language": "en",
+    "genres": [
+      "mystery-detective",
+      "fantasy",
+      "general-fiction-classics"
+    ],
+    "format": "novel",
+    "level": "B2",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "345",
+      "url": "https://www.gutenberg.org/ebooks/345"
+    },
+    "publicationYear": 1897,
+    "authorDeathYear": 1912,
+    "translatorDeathYear": null,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "Told through letters, diary entries, and newspaper articles, the story follows solicitor Jonathan Harker's terrifying encounter with Count Dracula in Transylvania. When the vampire Count travels to England and begins preying on victims in Whitby, a small group led by Professor Abraham Van Helsing must hunt him down.",
+    "notes": ""
+  },
+  {
+    "id": "en-wells-a-short-history-of-the-world",
+    "title": "A Short History of the World",
+    "author": "H.G. Wells",
+    "translator": null,
+    "language": "en",
+    "genres": [
+      "history"
+    ],
+    "format": "other",
+    "level": "C1",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "35461",
+      "url": "https://www.gutenberg.org/ebooks/35461"
+    },
+    "publicationYear": 1922,
+    "authorDeathYear": 1946,
+    "translatorDeathYear": null,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "Wells condenses humanity's grand adventure for busy readers. The book traces Earth's origins through the development of life, early civilizations, and human thought, concluding with World War I and the League of Nations. Albert Einstein later recommended it as essential reading for understanding civilization's progress.",
+    "notes": ""
+  },
+  {
+    "id": "en-allen-as-a-man-thinketh",
+    "title": "As a Man Thinketh",
+    "author": "James Allen",
+    "translator": null,
+    "language": "en",
+    "genres": [
+      "philosophy"
+    ],
+    "format": "other",
+    "level": "B1",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "4507",
+      "url": "https://www.gutenberg.org/ebooks/4507"
+    },
+    "publicationYear": 1903,
+    "authorDeathYear": 1912,
+    "translatorDeathYear": null,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "Drawing inspiration from a biblical proverb, Allen explores the power of thought and how it shapes our lives and circumstances. He argues that each person holds the key to their conditions through their own thinking, and by working patiently on their thoughts, they can remake their life and transform their circumstances. The book aims to be simple and practical, offering methods readers can easily apply.",
+    "notes": ""
+  },
+  {
+    "id": "en-plato-apology",
+    "title": "Apology",
+    "author": "Plato",
+    "translator": "Benjamin Jowett",
+    "language": "en",
+    "genres": [
+      "philosophy"
+    ],
+    "format": "other",
+    "level": "B2",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "1656",
+      "url": "https://www.gutenberg.org/ebooks/1656"
+    },
+    "publicationYear": 1871,
+    "authorDeathYear": -348,
+    "translatorDeathYear": 1893,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "only wisdom comes from knowing that he knows nothing.",
+    "notes": ""
+  },
+  {
+    "id": "en-twain-a-tramp-abroad",
+    "title": "A Tramp Abroad",
+    "author": "Mark Twain",
+    "translator": null,
+    "language": "en",
+    "genres": [
+      "comedy-humour",
+      "general-fiction-classics",
+      "travel"
+    ],
+    "format": "other",
+    "level": "C1",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "119",
+      "url": "https://www.gutenberg.org/ebooks/119"
+    },
+    "publicationYear": 1880,
+    "authorDeathYear": 1910,
+    "translatorDeathYear": null,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "The book follows Twain and his companion Harris through Germany, the Alps, and Italy, ostensibly on foot—though they frequently find other means of transport. Twain plays the classic American tourist, confidently misunderstanding everything he encounters. Blending autobiography with fiction, humorous observations with invented German legends, and narratives with satirical essays on topics like \"The Awful German Language,\" this fourth travel book offers a comedic journey through nineteenth-century Europe's landscapes and customs.",
+    "notes": ""
+  },
+  {
+    "id": "en-stevenson-a-child-garden-of-verses",
+    "title": "A Child's Garden of Verses",
+    "author": "Robert Louis Stevenson",
+    "translator": null,
+    "language": "en",
+    "genres": [
+      "poetry",
+      "childrens-literature"
+    ],
+    "format": "novel",
+    "level": "A2",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "136",
+      "url": "https://www.gutenberg.org/ebooks/136"
+    },
+    "publicationYear": 1885,
+    "authorDeathYear": 1894,
+    "translatorDeathYear": null,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "children's literary works of the 19th century.",
+    "notes": ""
+  },
+  {
+    "id": "en-ibsen-a-doll-s-house",
+    "title": "A Doll's House",
+    "author": "Henrik Ibsen",
+    "translator": "R. Farquharson (Robert Farquharson) Sharp",
+    "language": "en",
+    "genres": [
+      "drama-plays"
+    ],
+    "format": "play",
+    "level": "B2",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "2542",
+      "url": "https://www.gutenberg.org/ebooks/2542"
+    },
+    "publicationYear": 1879,
+    "authorDeathYear": 1906,
+    "translatorDeathYear": 1945,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "Set in a Norwegian town, it follows Nora Helmer, a married woman navigating life in a male-dominated society where opportunities for self-fulfillment are scarce. When a figure from her past threatens to expose a secret financial transgression, Nora faces a crisis that challenges everything she knows about her marriage and identity.",
+    "notes": ""
+  },
+  {
+    "id": "en-shakespeare-a-midsummer-nights-dream",
+    "title": "A Midsummer Night's Dream",
+    "author": "William Shakespeare",
+    "translator": null,
+    "language": "en",
+    "genres": [
+      "fantasy",
+      "drama-plays"
+    ],
+    "format": "play",
+    "level": "C1",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "1514",
+      "url": "https://www.gutenberg.org/ebooks/1514"
+    },
+    "publicationYear": 1596,
+    "authorDeathYear": 1616,
+    "translatorDeathYear": null,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "Set in ancient Athens, the story weaves together multiple plots surrounding the wedding of Duke Theseus and Amazon Queen Hippolyta. Four young Athenian lovers become entangled in romantic confusion, while amateur actors rehearse a play for the wedding celebration. When both groups wander into an enchanted forest, mischievous fairies manipulate their affairs with magical potions, creating chaos under the moonlight as the fairy king and queen pursue their own domestic quarrel.",
+    "notes": ""
+  },
+  {
+    "id": "en-potter-the-tale-of-peter-rabbit",
+    "title": "The Tale of Peter Rabbit",
+    "author": "Beatrix Potter",
+    "translator": null,
+    "language": "en",
+    "genres": [
+      "childrens-literature"
+    ],
+    "format": "short-story",
+    "level": "A2",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "14838",
+      "url": "https://www.gutenberg.org/ebooks/14838"
+    },
+    "publicationYear": 1902,
+    "authorDeathYear": 1943,
+    "translatorDeathYear": null,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "The story follows mischievous young Peter Rabbit, who disobeys his mother's warning and sneaks into Mr. McGregor's vegetable garden. What begins as a quest for fresh vegetables quickly becomes a dangerous chase, as Peter must outwit the garden's owner to escape alive. His father wasn't so lucky—Mrs. McGregor baked him into a pie. Will Peter make it home safely, or will he share his father's fate?",
+    "notes": ""
+  },
+  {
+    "id": "en-potter-the-tale-of-benjamin-bunny",
+    "title": "The Tale of Benjamin Bunny",
+    "author": "Beatrix Potter",
+    "translator": null,
+    "language": "en",
+    "genres": [
+      "childrens-literature"
+    ],
+    "format": "short-story",
+    "level": "A2",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "14407",
+      "url": "https://www.gutenberg.org/ebooks/14407"
+    },
+    "publicationYear": 1904,
+    "authorDeathYear": 1943,
+    "translatorDeathYear": null,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "This sequel to \"The Tale of Peter Rabbit\" follows Peter and his cousin Benjamin as they venture back into the dangerous territory of Mr. McGregor's garden. Their mission: retrieve Peter's lost clothing from a scarecrow. But what begins as a simple rescue becomes a nerve-wracking adventure when an unexpected obstacle traps the young rabbits, forcing them to wait helplessly for rescue—and face the consequences of their risky expedition.",
+    "notes": ""
+  },
+  {
+    "id": "en-potter-the-tale-of-jemima-puddle-duck",
+    "title": "The Tale of Jemima Puddle-Duck",
+    "author": "Beatrix Potter",
+    "translator": null,
+    "language": "en",
+    "genres": [
+      "childrens-literature"
+    ],
+    "format": "short-story",
+    "level": "B1",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "14814",
+      "url": "https://www.gutenberg.org/ebooks/14814"
+    },
+    "publicationYear": 1908,
+    "authorDeathYear": 1943,
+    "translatorDeathYear": null,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "When Jemima is forbidden from keeping her own eggs at the farm, she ventures into the forest seeking a safe nesting place. There she encounters a charming fox who offers his help—but his true intentions may be far more sinister than the naive duck realizes. Set on Potter's Lake District farm, this cautionary tale explores themes of innocence, deception, and the dangers of trusting strangers.",
+    "notes": ""
+  },
+  {
+    "id": "en-potter-the-tale-of-squirrel-nutkin",
+    "title": "The Tale of Squirrel Nutkin",
+    "author": "Beatrix Potter",
+    "translator": null,
+    "language": "en",
+    "genres": [
+      "childrens-literature"
+    ],
+    "format": "short-story",
+    "level": "B1",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "14872",
+      "url": "https://www.gutenberg.org/ebooks/14872"
+    },
+    "publicationYear": 1903,
+    "authorDeathYear": 1943,
+    "translatorDeathYear": null,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "The story follows an impertinent red squirrel named Nutkin who, along with his family, visits Owl Island each autumn to gather nuts. While the other squirrels politely bring gifts to the island's owner, the formidable owl Old Brown, Nutkin dances about singing riddles and refusing to work. Day after day, Nutkin's reckless behavior grows bolder, testing the owl's patience. His impudence leads to a dangerous confrontation that will change him forever.",
+    "notes": ""
+  },
+  {
+    "id": "en-potter-the-tale-of-tom-kitten",
+    "title": "The Tale of Tom Kitten",
+    "author": "Beatrix Potter",
+    "translator": null,
+    "language": "en",
+    "genres": [
+      "childrens-literature"
+    ],
+    "format": "short-story",
+    "level": "B1",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "14837",
+      "url": "https://www.gutenberg.org/ebooks/14837"
+    },
+    "publicationYear": 1907,
+    "authorDeathYear": 1943,
+    "translatorDeathYear": null,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "When Mrs. Tabitha Twitchit prepares to host a tea party, she carefully washes and dresses her three kittens—Mittens, Tom Kitten, and Moppet—warning them to stay clean. But moments later, the mischievous trio has soiled and lost their clothes while romping through the garden. Their affronted mother must devise a quick cover story for her guests, yet the kittens' antics threaten to disrupt the party's dignity from above.",
+    "notes": ""
+  },
+  {
+    "id": "en-sewell-black-beauty",
+    "title": "Black Beauty",
+    "author": "Anna Sewell",
+    "translator": null,
+    "language": "en",
+    "genres": [
+      "general-fiction-classics",
+      "childrens-literature"
+    ],
+    "format": "novel",
+    "level": "B1",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "271",
+      "url": "https://www.gutenberg.org/ebooks/271"
+    },
+    "publicationYear": 1877,
+    "authorDeathYear": 1878,
+    "translatorDeathYear": null,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "Told as an autobiography narrated by a horse, it follows Black Beauty from his carefree days as a foal through hardships as a working horse in London to eventual retirement. Through the horse's perspective, the story reveals both cruelty and kindness in Victorian England's treatment of animals. Each chapter presents moral lessons about compassion and respect, not only toward horses but toward all beings.",
+    "notes": ""
+  },
+  {
+    "id": "en-burnett-a-little-princess",
+    "title": "A Little Princess",
+    "author": "Frances Hodgson Burnett",
+    "translator": null,
+    "language": "en",
+    "genres": [
+      "general-fiction-classics",
+      "childrens-literature"
+    ],
+    "format": "novel",
+    "level": "B1",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "146",
+      "url": "https://www.gutenberg.org/ebooks/146"
+    },
+    "publicationYear": 1905,
+    "authorDeathYear": 1924,
+    "translatorDeathYear": null,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "When young Sara Crewe arrives at a London boarding school as a privileged pupil, she wins hearts with her imagination and kindness. But a sudden tragedy strips away her fortune, transforming her from pampered princess to starving servant. As the cruel headmistress exploits her and hardship tests her spirit, Sara clings to one belief: true nobility comes from character, not wealth. A mysterious benefactor watches from next door, harboring secrets that could change everything.",
+    "notes": ""
+  },
+  {
+    "id": "en-carroll-alices-adventures-in-wonderland",
+    "title": "Alice's Adventures in Wonderland",
+    "author": "Lewis Carroll",
+    "translator": null,
+    "language": "en",
+    "genres": [
+      "fantasy",
+      "comedy-humour",
+      "general-fiction-classics",
+      "childrens-literature"
+    ],
+    "format": "novel",
+    "level": "B2",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "11",
+      "url": "https://www.gutenberg.org/ebooks/11"
+    },
+    "publicationYear": 1865,
+    "authorDeathYear": 1898,
+    "translatorDeathYear": null,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "When a curious girl named Alice spots a White Rabbit with a pocket watch, she tumbles down a rabbit hole into an extraordinary fantasy world filled with peculiar anthropomorphic creatures.",
+    "notes": ""
+  }
+]

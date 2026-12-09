@@ -44,7 +44,7 @@ const BookRow = ({ title, items }) => {
           return (
 			<BookCover
 				key={item.id}
-				coverImage={item.image}
+        bookId={item.id}
 				bookTitle={item.title}
 				level={item.level}
 				progress={item.progress}

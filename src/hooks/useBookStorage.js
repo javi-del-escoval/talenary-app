@@ -1,41 +1,50 @@
-import { useState, useEffect } from 'react';
-
+import { useState, useEffect, useCallback } from 'react';
+import { listBooks, deleteBook, updateProgress } from '../utils/bookDb';
+ 
 /*
+Library of imported books, stored in IndexedDB (see utils/bookDb.js).
+
 Book
 	+id
 	+title
-	+source
-	+progress
-	+level
+	+progress     0.0-100.0
+	+chapterCount
+	+metadata     catalog entry, or null
+	+source       info extracted from the EPUB
 */
 
 export default function useBookStorage() {
-  const [books, setBooks] = useState(() => {
-	try {
-	  return JSON.parse(localStorage.getItem('talenary-books')) || [];
-	} catch {
-	  return [];
-	}
-  });
+	const [books, setBooks] = useState([]);
+	const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-	localStorage.setItem('talenary-books', JSON.stringify(books));
-  }, [books]);
+	const refresh = useCallback(async () => {
+		try {
+			setBooks(await listBooks());
+		} catch (error) {
+			console.error('Could not load the library', error);
+		} finally {
+			setLoading(false);
+		}
+	}, []);
 
-  const addBook = (book) => {
-	setBooks(prev => {
-	  const exists = prev.some(item => item.id === book.id);
-	  return exists ? prev : [...prev, book];
-	});
-  };
+	useEffect(() => {
+		let ignore = false;
+		listBooks()
+			.then(list => { if (!ignore) setBooks(list); })
+			.catch(error => console.error('Could not load the library', error))
+			.finally(() => { if (!ignore) setLoading(false); });
+		return () => { ignore = true; };
+	}, []);
 
-  const removeBook = (id) => {
-	setBooks(prev => prev.filter(book => book.id !== id));
-  };
+	const removeBook = async (id) => {
+		await deleteBook(id);
+		await refresh();
+	};
 
-  const isSaved = (book) => {
-	return books.some(item => item.id === id);
-  };
+	const setProgress = async (id, progress) => {
+		await updateProgress(id, progress);
+		await refresh();
+	};
 
-  return { books, addBook, removeBook, isSaved };
+	return { books, loading, removeBook, setProgress, refresh };
 }

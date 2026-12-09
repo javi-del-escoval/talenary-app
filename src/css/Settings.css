@@ -1,0 +1,33 @@
+/* Card */
+.language-card, .language-card.card{
+  width: 75%;
+  background-color: var(--border);
+  color: var(--text);
+  border: 2px solid var(--bg);
+}
+
+.btn.btn-settings{
+  background-color: var(--border);
+  color: var(--text);
+  border: 1pt solid var(--bg);
+}
+
+.btn.btn-settings:hover, .btn.btn-settings:active, .btn.btn-settings:focus{
+  background-color: var(--bg);
+}
+
+/* Small devices (portrait tablets and large phones, 600px and up) */
+@media only screen and (min-width: 600px) {
+  .language-card, .language-card.card
+  {
+    width: 75%;
+  }
+}
+
+/* Medium devices (landscape tablets, 768px and up) */
+@media only screen and (min-width: 768px) {
+  .language-card, .language-card.card
+  {
+    width: 50%;
+  }
+}

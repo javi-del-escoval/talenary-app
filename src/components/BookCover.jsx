@@ -1,20 +1,27 @@
 import ProgressBar from 'react-bootstrap/ProgressBar';
 import Card from 'react-bootstrap/Card';
 
-function BookCover({coverImage, bookTitle, level, progress=0}) {
+function BookCover({bookId, bookTitle, level, progress=0}) {
+
+  const openBook = () => {
+    //set open book
+
+  };
   return (
-	<Card className='book-cover flex-shrink-0'>
-    <Card.Img src={coverImage} alt={bookTitle} />
-    <Card.ImgOverlay className='book-cover d-flex flex-column overflow-hidden p-2'>
-      <Card.Header className="d-flex justify-content-between align-items-end">
-        <span></span>
-        <code className='flag'>{level}</code>
+	<Card
+    className='book-cover'
+    onClick={openBook}
+  >
+      <Card.Header>
+        <div className="d-flex justify-content-between align-items-end">
+          <span></span>
+          {level&&<code className='flag'>{level}</code>}
+        </div>
       </Card.Header>
       <Card.Text className='overflow-y-hidden flex-grow-1'>
         {bookTitle}
       </Card.Text>
       <Card.Footer className='m-0 p-1'>{(progress>0)&&<ProgressBar variant="book" now={progress}/>}</Card.Footer>
-    </Card.ImgOverlay>
   </Card>
   )
 }

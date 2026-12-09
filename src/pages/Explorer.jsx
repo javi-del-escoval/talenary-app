@@ -1,25 +1,27 @@
 import { useState } from 'react';
+import { Link } from 'react-router';
 import "../css/Explorer.css";
 import BookRow from '../components/BookRow';
 
 import ToggleButton from 'react-bootstrap/ToggleButton';
+import Button from 'react-bootstrap/Button';
 
 import useSettingsStorage from '../hooks/useSettingsStorage'
-
+import useBookStorage from '../hooks/useBookStorage'
 
 /* TEST DATA */
 const SAMPLE_ITEMS = [
-  { id: 1, title: 'Stranger Things', language:'en', level: 'A1', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToDwb4jtLdYX4RQqi-WVv149NFMdyCMBcWAZ82XILCLA&s=10' , progress:15},
-  { id: 2, title: 'Dark', level: 'A2', language:'en', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToDwb4jtLdYX4RQqi-WVv149NFMdyCMBcWAZ82XILCLA&s=10' , progress:15},
-  { id: 3, title: 'The Witcher', level: 'Int', language:'en', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToDwb4jtLdYX4RQqi-WVv149NFMdyCMBcWAZ82XILCLA&s=10' , progress:15},
+  { id: 1, title: 'Stranger Things', language:'en', level: 'A1', progress:15},
+  { id: 2, title: 'Dark', level: 'A2', language:'en', progress:15},
+  { id: 3, title: 'The Witcher', level: 'Int', language:'en', progress:15},
 ];
+
 const GENRES = [ "Adventure", "Mystery & Detective", "Romance", "Science Fiction", "Fantasy", "Mythology & Folklore", "Comedy & Humour", "General Fiction & Classics", "History", "Philosophy", "Travel", "Poetry", "Drama & Plays", "Children's Literature"]
-const LEVELS = [ 'Beginner', 'Intermediate', 'Upper Intermediate', 'Advanced']
-/* END OF TEST DATA */
 
 export default function Explorer() {
 	const [selectedGenre, selectGenre] = useState(false);
 	const {settings} = useSettingsStorage();	
+	const {books} = useBookStorage();
 
   	return (
 	<>
@@ -33,6 +35,13 @@ export default function Explorer() {
 			})}
 		</div>
 		*/}
+		<Button as={Link} to='/import' size='sm' variant='explorer' className='rounded-pill my-3'>Importa un libro <code className='rounded-pill'>EPUB</code></Button>
+		{books.length > 0 && (
+			<BookRow
+			title="Mi Biblioteca"
+			items={books.map(book => ({ id: book.id, title: book.title, progress: book.progress }))}
+			/>
+		)}
 		{/* Keep Reading */}
 		<BookRow
 		title="Continua Leyendo"

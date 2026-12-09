@@ -4,7 +4,7 @@ import "./css/App.css";
 import NotFound from "./pages/NotFound";
 import LandingPage from "./pages/LandingPage";
 import Explorer from "./pages/Explorer";
-import TextFileUploader from "./pages/TextFileUploader";
+import ImportEpub from "./pages/ImportEpub";
 import Vocabulary from "./pages/Vocabulary";
 import Reader from "./pages/Reader";
 import Settings from "./pages/Settings";
@@ -18,7 +18,7 @@ export default function App() {
 
       <Route element={<AppLayout />}>
         <Route path="/explore" element={<Explorer />} />
-        <Route path="/import" element={<TextFileUploader />} />
+        <Route path="/import" element={<ImportEpub />} />
         <Route path="/reader" element={<Reader />} />
         <Route path="/vocabulary" element={<Vocabulary />} />
         <Route path="/settings" element={<Settings />} />

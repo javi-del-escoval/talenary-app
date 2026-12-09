@@ -13,6 +13,7 @@
     "@blade-flags/core": "^0.3.0",
     "@blade-flags/react": "^0.3.0",
     "bootstrap": "^5.3.8",
+    "fflate": "^0.8.4",
     "react": "^19.3.1",
     "react-bootstrap": "^2.10.10",
     "react-dom": "^19.3.1",

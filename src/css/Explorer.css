@@ -4,6 +4,7 @@
 .book-row-container{
   --cover-w: clamp(6.5rem, 30vw, 10rem);  /* ~108px on a 360px phone, 160px+ on desktop */
   --cover-gap: 0.75rem;
+  max-width: 97vw;
 }
 @supports (height: 1svh) {
   .book-row-container{
@@ -15,6 +16,7 @@
   padding-block: 0.25rem;                 /* room for the hover lift; the track clips vertically */
   scroll-snap-type: x proximity;          /* covers settle on the left edge after a swipe */
   overscroll-behavior-x: contain;         /* a swipe at the end of a row doesn't trigger browser back/forward */
+  overflow-x: hidden;
 }
 
 /* .card.book-cover: two classes, so it also wins over Bootstrap's .card (loaded after this file) */

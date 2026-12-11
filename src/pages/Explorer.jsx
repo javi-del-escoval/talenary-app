@@ -1,32 +1,34 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
+
 import "../css/Explorer.css";
+
 import BookRow from '../components/BookRow';
 
-import ToggleButton from 'react-bootstrap/ToggleButton';
 import Button from 'react-bootstrap/Button';
 
 import useSettingsStorage from '../hooks/useSettingsStorage'
 import useBookStorage, { writeOpenBook } from '../hooks/useBookStorage'
+
 import { exportBookAsSample } from '../utils/exportBook';
 import { listBooks } from '../utils/bookDB';
 import { findImportedBook } from '../utils/importBook';
 
 const GENRES = [
-	{ label: 'Adventure', slug: 'adventure' },
-	{ label: 'Mystery & Detective', slug: 'mystery-detective' },
+	{ label: 'Aventura', slug: 'adventure' },
+	{ label: 'Misterio & Detectives', slug: 'mystery-detective' },
 	{ label: 'Romance', slug: 'romance' },
-	{ label: 'Science Fiction', slug: 'science-fiction' },
-	{ label: 'Fantasy', slug: 'fantasy' },
-	{ label: 'Mythology & Folklore', slug: 'mythology-folklore' },
-	{ label: 'Comedy & Humour', slug: 'comedy-humour' },
-	{ label: 'General Fiction & Classics', slug: 'general-fiction-classics' },
-	{ label: 'History', slug: 'history' },
-	{ label: 'Philosophy', slug: 'philosophy' },
-	{ label: 'Travel', slug: 'travel' },
-	{ label: 'Poetry', slug: 'poetry' },
-	{ label: 'Drama & Plays', slug: 'drama-plays' },
-	{ label: "Children's Literature", slug: 'childrens-literature' },
+	{ label: 'Ciencia Ficción', slug: 'science-fiction' },
+	{ label: 'Fantasia', slug: 'fantasy' },
+	{ label: 'Mitologia & Folklore', slug: 'mythology-folklore' },
+	{ label: 'Comedia & Humor', slug: 'comedy-humour' },
+	{ label: 'Ficción General & Clasicos', slug: 'general-fiction-classics' },
+	{ label: 'Historia', slug: 'history' },
+	{ label: 'Filosofía', slug: 'philosophy' },
+	{ label: 'Viajes', slug: 'travel' },
+	{ label: 'Poesía', slug: 'poetry' },
+	{ label: 'Drama & Teatro', slug: 'drama-plays' },
+	{ label: "Literatura Infantil", slug: 'childrens-literature' },
 ];
 
 // One catalog per learning language: src/data/<lang>_catalog.json

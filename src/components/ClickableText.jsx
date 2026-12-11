@@ -15,7 +15,7 @@ const VOID_TAGS = new Set(['br', 'hr']);
 const cleanWord = word =>
   word.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
 
-export default function ClickableText({ text = '', onWordClick, isSaved }) {
+export default function ClickableText({ text = '', onWordClick, isSaved, selectedIndex = null }) {
   const doc = useMemo(
     () => new DOMParser().parseFromString(text, 'text/html'),
     [text]
@@ -50,8 +50,8 @@ export default function ClickableText({ text = '', onWordClick, isSaved }) {
             }}
             role="button"
             tabIndex={0}
-            className={`clickable-word px-1 ${
-              isSaved?.(word) ? 'saved-word' : ''
+            className={`clickable-word${isSaved?.(word) ? ' saved-word' : ''}${
+              currentIndex === selectedIndex ? ' selected-word' : ''
             }`}
           >
             {part}

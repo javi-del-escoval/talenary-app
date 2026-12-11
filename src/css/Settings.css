@@ -1,19 +1,57 @@
 /* Card */
 .language-card, .language-card.card{
-  width: 75%;
-  background-color: var(--surface-raised);
+  width: calc(100% - 2rem);
+  background-color: var(--surface);
   color: var(--text);
-  border: 2px solid var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
 }
-
-.btn.btn-settings{
-  background-color: var(--border);
-  color: var(--text);
-  border: 1pt solid var(--bg);
+.language-card .card-body{
+  padding: 1.25rem;
 }
-
-.btn.btn-settings:hover, .btn.btn-settings:active, .btn.btn-settings:focus{
-  background-color: var(--bg);
+.language-card hr{
+  margin: 1.25rem 0;
+  border-color: var(--border);
+  opacity: 1;
+}
+.language-card fieldset{
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.eyebrow{
+  margin: 0;
+  padding: 0;
+  float: none;
+  width: auto;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--muted);
+}
+legend.eyebrow{
+  margin-bottom: 0.625rem;
+}
+.language-name{
+  margin-top: 0.125rem;
+  font-family: var(--font-serif);
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.language-pair{
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.language-pair svg{
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--muted);
 }
 
 /* Small devices (portrait tablets and large phones, 600px and up) */

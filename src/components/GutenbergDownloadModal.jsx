@@ -58,8 +58,8 @@ export default function GutenbergDownloadModal({ entry, onClose }) {
 				)}
 			</Modal.Body>
 			<Modal.Footer>
-				<Button variant="explorer" onClick={onClose}>Cerrar</Button>
-				<Button variant="explorer" onClick={openPage}>{status === 'opened' ? 'Abrir de nuevo' : 'Abrir ahora'}</Button>
+				<Button variant="brand-outline" onClick={onClose}>Cerrar</Button>
+				<Button variant="brand" onClick={openPage}>{status === 'opened' ? 'Abrir de nuevo' : 'Abrir ahora'}</Button>
 			</Modal.Footer>
 		</Modal>
 	);

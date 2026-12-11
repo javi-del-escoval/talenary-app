@@ -14,10 +14,12 @@ function BookCover({bookId, bookTitle, level, progress=0, onOpen}) {
     navigate('/reader');
   };
   const handleOpen = onOpen ?? openBook;
+  // One tint per level family (A, B, C), see Explorer.css
+  const tone = /^[ABC]/i.test(level ?? '') ? ` lv-${level[0].toLowerCase()}` : '';
 
   return (
 	<Card
-    className='book-cover'
+    className={`book-cover${tone}`}
     role='button'
     tabIndex={0}
     onClick={handleOpen}

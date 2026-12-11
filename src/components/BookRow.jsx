@@ -24,7 +24,7 @@ const BookRow = ({ title, items, emptyMessage }) => {
   if (items.length === 0 && emptyMessage) {
     return (
       <Container fluid className='book-row-container my-4 mx-md-4 px-3 px-md-4'>
-        <h5 className="text-start fw-bold">{title}</h5>
+        <h5 className="text-start book-row-title">{title}</h5>
         <p className="text-start text-muted">{emptyMessage}</p>
       </Container>
     );
@@ -32,7 +32,7 @@ const BookRow = ({ title, items, emptyMessage }) => {
   
   return (
     <Container fluid className='book-row-container position-relative my-4 mx-md-4 px-3 px-md-4'>
-      <h5 className="text-start fw-bold">{title}</h5>
+      <h5 className="text-start book-row-title">{title}</h5>
 
       {/* Left Navigation Arrow */}
       <Button

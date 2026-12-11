@@ -99,15 +99,15 @@ export default function ImportEpub() {
 	const candidateIds = new Set((match?.candidates || []).map(c => c.entry.id));
 
 	return (
-		<div className="import-page p-3">
-			<h4>Importa un libro EPUB</h4>
+		<div className="import-page px-3 pt-4">
+			<h1 className="page-title mb-1">Importar EPUB</h1>
 
 			{downloadEntry && (
 				<GutenbergDownloadModal entry={downloadEntry} onClose={() => setRequestedId(null)} />
 			)}
 
 			{file && phase !== 'idle' && (
-				<p className="muted-text small mb-2">{file.name} · {formatSize(file.size)}</p>
+				<p className="muted-text small mb-3">{file.name} · {formatSize(file.size)}</p>
 			)}
 
 			{phase === 'idle' && (
@@ -132,7 +132,7 @@ export default function ImportEpub() {
 			{phase === 'error' && (
 				<Card className="import-card p-3 m-auto">
 					<Alert variant="danger" className="text-start">{error}</Alert>
-					<Button variant="explorer" onClick={reset}>Elegir otro archivo</Button>
+					<Button variant="brand" onClick={reset}>Elegir otro archivo</Button>
 				</Card>
 			)}
 
@@ -140,8 +140,8 @@ export default function ImportEpub() {
 				<Card className="import-card p-3 m-auto">
 					<Alert variant="success" className="text-start">«{savedTitle}» se añadió a tu biblioteca.</Alert>
 					<div className="d-flex gap-2 justify-content-center">
-						<Button as={Link} to="/explore" variant="explorer">Ver mi biblioteca</Button>
-						<Button variant="explorer" onClick={reset}>Importar otro</Button>
+						<Button as={Link} to="/explore" variant="brand">Ver mi biblioteca</Button>
+						<Button variant="brand-outline" onClick={reset}>Importar otro</Button>
 					</div>
 				</Card>
 			)}
@@ -165,13 +165,27 @@ export default function ImportEpub() {
 					{match.status === 'confirm' && (
 						<p className="small">Hay posibles coincidencias en el catálogo. Elige la correcta o importa el libro como nuevo.</p>
 					)}
-					{match.candidates.map(({ entry, level }) => (
-						<Form.Check
-							key={entry.id} type="radio" name="catalog-choice" id={`choice-${entry.id}`}
-							label={`${describe(entry)} (${LEVEL_LABEL[level]})`}
-							checked={choice === entry.id} onChange={() => setChoice(entry.id)}
-						/>
-					))}
+					<div className="choice-list">
+						{match.candidates.map(({ entry, level }) => (
+							<Form.Check
+								key={entry.id} type="radio" name="catalog-choice" id={`choice-${entry.id}`}
+								label={
+									<span className="d-flex flex-column align-items-start gap-1">
+										<span className="fw-semibold">{describe(entry)}</span>
+										<span className="badge-soft">{LEVEL_LABEL[level]}</span>
+									</span>
+								}
+								checked={choice === entry.id} onChange={() => setChoice(entry.id)}
+							/>
+						))}
+						{match.candidates.length > 0 && (
+							<Form.Check
+								type="radio" name="catalog-choice" id="choice-none"
+								label="Ninguno: importar como libro nuevo"
+								checked={choice === NO_MATCH} onChange={() => setChoice(NO_MATCH)}
+							/>
+						)}
+					</div>
 					{catalog.length > 0 && (
 						<Form.Select
 							size="sm" className="my-2" aria-label="Elegir otro libro del catálogo"
@@ -184,13 +198,6 @@ export default function ImportEpub() {
 							))}
 						</Form.Select>
 					)}
-					{match.candidates.length > 0 && (
-						<Form.Check
-							type="radio" name="catalog-choice" id="choice-none"
-							label="Ninguno: importar como libro nuevo"
-							checked={choice === NO_MATCH} onChange={() => setChoice(NO_MATCH)}
-						/>
-					)}
 
 					<h6 className="mt-3">Capítulos</h6>
 					<p className="small mb-1">{parsed.chapters.length} capítulos · {totalWords.toLocaleString()} palabras</p>
@@ -202,8 +209,8 @@ export default function ImportEpub() {
 					{parsed.notes.map(note => <p key={note} className="muted-text small mb-1">{note}</p>)}
 
 					<div className="d-flex gap-2 justify-content-end mt-3">
-						<Button variant="explorer" onClick={reset}>Cancelar</Button>
-						<Button variant="explorer" onClick={handleImport}>Importar libro</Button>
+						<Button variant="brand-outline" onClick={reset}>Cancelar</Button>
+						<Button variant="brand" onClick={handleImport}>Importar libro</Button>
 					</div>
 				</Card>
 			)}

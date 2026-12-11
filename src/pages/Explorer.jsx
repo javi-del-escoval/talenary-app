@@ -79,9 +79,21 @@ export default function Explorer() {
 
 	return (
 	<>
-		<h4>Explora Libros</h4>
+		<div className='page-head'>
+			<h1 className='page-title'>Explorar</h1>
+			<Button as={Link} to='/import' variant='brand-outline'>
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 5v14" /><path d="M5 12h14" /></svg>
+				Importar EPUB
+			</Button>
+		</div>
 		{/* Genre Selector */}
-		<div className='d-flex gap-2 overflow-auto no-scrollbar p-2 m-auto'>
+		<div className='d-flex gap-2 overflow-auto no-scrollbar px-3 pt-3 pb-1'>
+			<Button
+				variant='explorer'
+				className='rounded-pill text-nowrap'
+				active={selectedGenre === null}
+				onClick={() => selectGenre(null)}
+			>Todos</Button>
 			{GENRES.map((genre) => (
 				<Button
 					key={genre.slug}
@@ -92,19 +104,18 @@ export default function Explorer() {
 				>{genre.label}</Button>
 			))}
 		</div>
-		<Button as={Link} to='/import' size='sm' variant='explorer' className='rounded-pill my-3'>Importa un libro <code className='rounded-pill'>EPUB</code></Button>
+		{/* Keep Reading */}
+		{inProgress.length > 0 && (
+			<BookRow title="Continuar leyendo" items={inProgress.map(toItem)} />
+		)}
 		{books.length > 0 && (
-			<BookRow title="Mi Biblioteca" items={books.map(toItem)} />
+			<BookRow title="Mi biblioteca" items={books.map(toItem)} />
 		)}
 		{import.meta.env.DEV && books.map(book => (
 			<Button key={book.id} size='sm' variant='outline-secondary' className='m-1' onClick={() => exportBookAsSample(book.id)}>
 				Export “{book.title}” as sample
 			</Button>
 		))}
-		{/* Keep Reading */}
-		{inProgress.length > 0 && (
-			<BookRow title="Continua Leyendo" items={inProgress.map(toItem)} />
-		)}
 		{/* Catalog genres */}
 		{visibleGenres.map((genre) => (
 			<BookRow

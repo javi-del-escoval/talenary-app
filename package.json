@@ -12,6 +12,8 @@
   "dependencies": {
     "@blade-flags/core": "^0.3.0",
     "@blade-flags/react": "^0.3.0",
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/literata": "^5.3.1",
     "bootstrap": "^5.3.8",
     "fflate": "^0.8.4",
     "react": "^19.3.1",

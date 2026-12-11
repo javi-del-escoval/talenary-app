@@ -3,60 +3,324 @@
   background: var(--text);
 }
 
+/* App screens (not the landing page) use the interface font and read left to right */
+.view-container,
+.floating-menu,
+.translation-panel,
+.gutenberg-modal,
+.not-found{
+  font-family: var(--font-app);
+}
+
 .view-container{
   height: 90vh;
   height: 90svh;
   margin: 0 auto;
   color: var(--text);
   background-color: var(--bg);
+  text-align: left;
 }
 .view-container.container-fluid{
   padding: 0;
 }
+/* Room for the floating menu, except in the reader (which handles it itself) */
+.view-container.container-fluid.with-menu-space{
+  padding-bottom: 7rem;
+}
 
-/* Floating menu buttongroup and buttons */
-.floating-menu.btn-group {
+.muted-text{
+  color: var(--muted);
+}
+
+/* Page titles */
+.page-title{
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.875rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.page-head{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1.5rem 1rem 0;
+}
+.page-intro{
+  padding: 1.5rem 1rem 0;
+}
+
+/* ---------- Buttons ---------- */
+/* Variants set Bootstrap's own button variables, so hover, active and disabled states follow
+   whatever order the stylesheets load in. Selectors use two classes to beat Bootstrap's .btn. */
+.btn.btn-brand,
+.btn.btn-brand-outline,
+.btn.btn-quiet,
+.btn.btn-explorer{
+  --bs-btn-padding-x: 1.25rem;
+  --bs-btn-padding-y: 0;
+  --bs-btn-border-width: 1.5px;
+  --bs-btn-border-radius: 0.75rem;
+  --bs-btn-font-weight: 600;
+  --bs-btn-font-size: 0.9375rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+.btn.btn-brand svg,
+.btn.btn-brand-outline svg{
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+}
+
+/* Primary action: off-white on dark teal; dark on amber in the dark theme */
+.btn.btn-brand{
+  --bs-btn-color: var(--on-primary);
+  --bs-btn-bg: var(--primary);
+  --bs-btn-border-color: var(--primary);
+  --bs-btn-hover-color: var(--on-primary);
+  --bs-btn-hover-bg: var(--primary-hover);
+  --bs-btn-hover-border-color: var(--primary-hover);
+  --bs-btn-active-color: var(--on-primary);
+  --bs-btn-active-bg: var(--primary-hover);
+  --bs-btn-active-border-color: var(--primary-hover);
+  --bs-btn-disabled-color: var(--on-primary);
+  --bs-btn-disabled-bg: var(--primary);
+  --bs-btn-disabled-border-color: var(--primary);
+  --bs-btn-focus-shadow-rgb: var(--primary-rgb);
+}
+.btn.btn-brand-outline{
+  --bs-btn-color: var(--primary);
+  --bs-btn-bg: var(--surface);
+  --bs-btn-border-color: var(--primary);
+  --bs-btn-hover-color: var(--on-soft);
+  --bs-btn-hover-bg: var(--soft);
+  --bs-btn-hover-border-color: var(--primary);
+  --bs-btn-active-color: var(--on-soft);
+  --bs-btn-active-bg: var(--soft);
+  --bs-btn-active-border-color: var(--primary);
+  --bs-btn-disabled-color: var(--primary);
+  --bs-btn-disabled-bg: var(--surface);
+  --bs-btn-disabled-border-color: var(--primary);
+  --bs-btn-focus-shadow-rgb: var(--primary-rgb);
+}
+.btn.btn-quiet{
+  --bs-btn-padding-x: 0.75rem;
+  --bs-btn-color: var(--muted);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: var(--text);
+  --bs-btn-hover-bg: var(--surface-raised);
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-color: var(--text);
+  --bs-btn-active-bg: var(--surface-raised);
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-focus-shadow-rgb: var(--primary-rgb);
+}
+/* Genre chips */
+.btn.btn-explorer{
+  --bs-btn-padding-x: 1.125rem;
+  --bs-btn-font-size: 0.875rem;
+  --bs-btn-font-weight: 500;
+  --bs-btn-color: var(--text);
+  --bs-btn-bg: var(--surface);
+  --bs-btn-border-color: var(--border);
+  --bs-btn-hover-color: var(--text);
+  --bs-btn-hover-bg: var(--surface);
+  --bs-btn-hover-border-color: var(--primary);
+  --bs-btn-active-color: var(--on-primary);
+  --bs-btn-active-bg: var(--primary);
+  --bs-btn-active-border-color: var(--primary);
+  --bs-btn-focus-shadow-rgb: var(--primary-rgb);
+}
+.btn.btn-explorer.active{
+  font-weight: 600;
+}
+/* Icon buttons */
+.btn.btn-icon,
+.btn.btn-icon-soft{
+  --bs-btn-padding-x: 0;
+  --bs-btn-padding-y: 0;
+  --bs-btn-border-width: 0;
+  --bs-btn-border-radius: 0.75rem;
+  --bs-btn-focus-shadow-rgb: var(--primary-rgb);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.btn.btn-icon svg,
+.btn.btn-icon-soft svg{
+  width: 1.375rem;
+  height: 1.375rem;
+}
+.btn.btn-icon{
+  --bs-btn-color: var(--text);
+  --bs-btn-bg: transparent;
+  --bs-btn-hover-color: var(--text);
+  --bs-btn-hover-bg: var(--surface-raised);
+  --bs-btn-active-color: var(--text);
+  --bs-btn-active-bg: var(--surface-raised);
+  --bs-btn-disabled-color: var(--text);
+  --bs-btn-disabled-bg: transparent;
+}
+.btn.btn-icon-soft{
+  --bs-btn-border-radius: 999px;
+  --bs-btn-color: var(--on-soft);
+  --bs-btn-bg: var(--soft);
+  --bs-btn-hover-color: var(--on-soft);
+  --bs-btn-hover-bg: var(--soft);
+  --bs-btn-active-color: var(--on-soft);
+  --bs-btn-active-bg: var(--soft);
+}
+
+.badge-soft{
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 0.125rem 0.5rem;
+  border-radius: 6px;
+  background: var(--soft);
+  color: var(--on-soft);
+}
+
+/* ---------- Radio lists (language level, catalog match) ---------- */
+.choice-list{
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.choice-list .form-check{
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: 0.5rem 0.875rem;
+  border: 1.5px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+.choice-list .form-check:has(.form-check-input:checked){
+  border-color: var(--primary);
+  background: var(--soft);
+  color: var(--on-soft);
+}
+.choice-list .form-check-input{
+  float: none;
+  flex: none;
+  margin: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  background-color: transparent;
+  border: 2px solid var(--muted);
+}
+.choice-list .form-check-input:checked{
+  background-color: var(--primary);
+  border-color: var(--primary);
+  background-image: radial-gradient(circle, var(--on-primary) 0 30%, transparent 34%);
+}
+.choice-list .form-check-input:focus{
+  box-shadow: 0 0 0 0.2rem rgba(var(--primary-rgb), 0.3);
+}
+.choice-list .form-check-label{
+  flex: 1;
+  cursor: pointer;
+}
+
+/* ---------- Floating menu ---------- */
+.menu-fade{
   position: fixed;
-  bottom: 0.2rem;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 7.25rem;
+  z-index: 1035;
+  pointer-events: none;
+  background: linear-gradient(to top, var(--bg) 52%, transparent);
+}
+.floating-menu{
+  position: fixed;
+  bottom: 1rem;
   left: 50%;
   transform: translateX(-50%);
   z-index: 1040;
-  width: 75vw;
-  max-width: 75vw;
-  margin: 0;
-  border: 3pt solid var(--border);
-  border-radius: 15pt;
+  display: flex;
+  gap: 0.25rem;
+  width: min(calc(100vw - 2rem), 26rem);
+  height: 4.25rem;
+  padding: 0.375rem;
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
 }
-.btn.btn-menu
-{
-  background-color: var(--bg);
+.floating-menu .menu-item{
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  border-radius: 1.125rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--muted);
+  text-decoration: none;
+}
+.floating-menu .menu-item svg{
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.floating-menu .menu-item:hover{
   color: var(--text);
-  border: 0;
-  --bs-btn-active-color: var(--accent);
-  border-radius: 15pt;
 }
-.btn.btn-menu:hover, .btn.btn-menu:active, .btn.btn-menu:focus
-{
-  color: var(--accent);
+.floating-menu .menu-item.active{
+  background: var(--soft);
+  color: var(--on-soft);
+  font-weight: 600;
 }
-
-
-/* Small devices (portrait tablets and large phones, 600px and up) */
-@media only screen and (min-width: 600px) {
-
-  .floating-menu.btn-group
-  {
-    width: 25vw;
-    max-width: 25vw;
-  }
+.floating-menu .menu-item:focus-visible{
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
 }
 
-/* Medium devices (landscape tablets, 768px and up) */
-@media only screen and (min-width: 768px) {
-
-  .floating-menu.btn-group
-  {
-    width: 25vw;
-    max-width: 25vw;
-  }
+/* ---------- 404 ---------- */
+.not-found{
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 2rem;
+  text-align: center;
+}
+.not-found-logo{
+  width: 6rem;
+  height: 6rem;
+  object-fit: contain;
+}
+.not-found-code{
+  font-family: var(--font-serif);
+  font-size: 4.5rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--primary);
+  margin-top: 0.5rem;
+}
+.not-found .btn{
+  margin-top: 1.25rem;
 }

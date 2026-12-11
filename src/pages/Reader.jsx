@@ -1,11 +1,9 @@
 import { useState, useEffect, useRef } from 'react';
-import { createPortal } from 'react-dom';
 import '../css/Reader.css'
 
 import ClickableText from '../components/ClickableText';
 import TranslationOffCanvas from '../components/TranslationOffCanvas';
 
-import ButtonGroup from 'react-bootstrap/ButtonGroup';
 import Button from 'react-bootstrap/Button';
 import Dropdown from 'react-bootstrap/Dropdown';
 
@@ -20,6 +18,7 @@ function Reader() {
 
 	const [selectedWord, setSelectedWord] = useState("");
 	const [selectedWordSentence, setSelectedWordSentence] = useState("");
+	const [selectedIndex, setSelectedIndex] = useState(null); // token index of the clicked word, to highlight it
 
 	const { vocabulary, addWord, removeWord, isSaved } = useVocabulary();
 
@@ -109,45 +108,44 @@ const getSentenceFromTokenIndex = (tokenIndex, html = page_content, locale = 'en
 		if (cleanedWord) {
 			// open translation panel
 			setSelectedWord(cleanedWord);
+			setSelectedIndex(wordIndex);
 			setTranslationPanelVisible(true);
 			//find sentence context
 			setSelectedWordSentence(getSentenceFromTokenIndex(wordIndex, page_content, learning));
 		}
 	};
   return (
-	<>
-		<div ref={readerRef} className={`overflow-y-auto no-scrollbar p-3 reader-container ${translationPanel ? 'translation-open' : ''}`}>
-			{/*<h1>{chapter_title}</h1>*/}
-			<ClickableText text={page_content} onWordClick={handleClick} isSaved={isSaved}/>
-			
-		</div>
-		{createPortal(
-		<div className="chapter-navigation-container">
-			<ButtonGroup className="chapter-navigation">
-			<Button variant="chapter" disabled={!hasPrev} onClick={() => setChapterIndex(i => i - 1)}>
-				{"<"}
-			</Button>
+		<>
+			<header className="reader-header">
+				<Button variant="icon" aria-label="Capítulo anterior" disabled={!hasPrev} onClick={() => setChapterIndex(i => i - 1)}>
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+				</Button>
 
-			<Dropdown drop="up">
-				<Dropdown.Toggle variant="chapter" id="dropdown-basic">
-					{chapter_title}
-				</Dropdown.Toggle>
-				<Dropdown.Menu>
-				{chapterList.map(item => (
-						<Dropdown.Item key={item.id} className="text-wrap" active={item.index === chapterIndex} onClick={() => setChapterIndex(item.index)}>
-							{item.title}
-						</Dropdown.Item>
-					))}
-				</Dropdown.Menu>
-			</Dropdown>
+				<Dropdown>
+					<Dropdown.Toggle variant="chapter" id="chapter-select">
+						<span className="chapter-name">
+							{chapter_title}
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+						</span>
+						<span className="book-name">{book?.title}</span>
+					</Dropdown.Toggle>
+					<Dropdown.Menu>
+						{chapterList.map(item => (
+							<Dropdown.Item key={item.id} className="text-wrap" active={item.index === chapterIndex} onClick={() => setChapterIndex(item.index)}>
+								{item.title}
+							</Dropdown.Item>
+						))}
+					</Dropdown.Menu>
+				</Dropdown>
 
-			<Button variant="chapter" disabled={!hasNext} onClick={() => setChapterIndex(i => i + 1)}>
-				{">"}
-			</Button>
-			</ButtonGroup>
-		</div>,
-		document.body
-		)}
+				<Button variant="icon" aria-label="Capítulo siguiente" disabled={!hasNext} onClick={() => setChapterIndex(i => i + 1)}>
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+				</Button>
+			</header>
+			<div ref={readerRef} className={`overflow-y-auto no-scrollbar p-3 reader-container ${translationPanel ? 'translation-open' : ''}`}>
+				{/*<h1>{chapter_title}</h1>*/}
+				<ClickableText text={page_content} onWordClick={handleClick} isSaved={isSaved} selectedIndex={translationPanel ? selectedIndex : null}/>
+			</div>
 		<TranslationOffCanvas
 			word={selectedWord}
 			context={selectedWordSentence}

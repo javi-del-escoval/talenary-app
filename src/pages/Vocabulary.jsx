@@ -1,5 +1,4 @@
 import React from 'react'
-import { useState, useEffect } from 'react';
 import '../css/Vocabulary.css'
 
 import Button from 'react-bootstrap/Button';
@@ -10,33 +9,37 @@ import useVocabulary from '../hooks/useVocabulary';
 
 export default function Vocabulary() {
   const { vocabulary, removeWord } = useVocabulary();
-  
+
   return (
-	<div>
-    <h4 className='my-5'>Vocabulary</h4>
-    <Container className='vocabulary'>
-      {vocabulary.map((word, index) => {
+	<Container className='vocabulary'>
+    <h1 className='page-title page-intro px-0'>Vocabulario</h1>
+    {vocabulary.length === 0 && (
+      <p className='muted-text mt-3'>Aún no has guardado palabras. Pulsa una palabra mientras lees para guardarla.</p>
+    )}
+    <div className='vocabulary-list'>
+      {vocabulary.map((word) => {
         return (
-          <Card key={index} className='vocabulary-card text-start'>
+          <Card key={word.term} className='vocabulary-card'>
             <Card.Body>
-              <span className="d-flex justify-content-between align-items-center">
-                <span><b>{word.original}</b><span>{word.type}</span></span>
+              <div className="d-flex justify-content-between align-items-center gap-2">
+                <div className="d-flex align-items-center gap-2 flex-wrap">
+                  <span className="vocab-term">{word.term}</span>
+                  {word.type && <span className="badge-soft">{word.type}</span>}
+                </div>
                 <Button
-                  variant='chapter'
-                  onClick={() => removeWord(word.original)}
-                  className='mx-2'
+                  variant='quiet'
+                  onClick={() => removeWord(word.term)}
+                  className='vocab-remove'
                 >Eliminar</Button>
-              </span>
-              <h6>{word.translation}</h6>
-              <span className='fst-italic'>"{word.sentence}"</span>
+              </div>
+              <p className='vocab-translation'>{word.translation}</p>
+              <p className='vocab-sentence'>“{word.sentence}”</p>
+              <p className='vocab-source muted-text'>{[word.book, word.dictionary].filter(Boolean).join(' · ')}</p>
             </Card.Body>
-            <Card.Footer>
-              <span className='fw-light muted-text'>{word.book} - {word.dictionary}</span>
-            </Card.Footer>
           </Card>
         );
       })}
-    </Container>
-  </div>
+    </div>
+  </Container>
   )
 }

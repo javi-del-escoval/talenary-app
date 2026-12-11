@@ -5,7 +5,7 @@ import LanguageCard from '../components/LanguageCard'
 export default function Settings() {
   return (
 	<>
-		<h3>Settings</h3>
+		<h1 className='page-title page-intro'>Ajustes</h1>
 		<LanguageCard />
 	</>
   )

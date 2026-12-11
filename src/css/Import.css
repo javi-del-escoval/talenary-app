@@ -1,31 +1,51 @@
 .import-card, .import-card.card{
-  width: 95%;
+  width: 100%;
   max-width: 40rem;
-  background-color: var(--border);
+  background-color: var(--surface);
   color: var(--text);
-  border: 2px solid var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
 }
 .import-card .form-control, .import-card .form-select{
   background-color: var(--bg);
   color: var(--text);
-  border-color: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 0.75rem;
+}
+.import-card h5{
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+.import-card h6{
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted);
 }
 .chapter-summary{
   max-height: 30vh;
   overflow-y: auto;
 }
-.muted-text{
-  color: var(--muted);
-}
 /* Modals are rendered outside #root, so they need the app colours explicitly (Bootstrap's defaults are white) */
 .modal-content.gutenberg-modal{
-  background-color: var(--bg);
+  background-color: var(--surface);
   color: var(--text);
-  border: 2px solid var(--border);
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow);
+}
+.gutenberg-modal .modal-title{
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.375rem;
+  line-height: 1.25;
 }
 .gutenberg-modal .modal-header,
 .gutenberg-modal .modal-footer{
   border-color: var(--border);
+}
+.gutenberg-modal .modal-footer > *{
+  flex: 1;
 }
 .gutenberg-modal .btn-close{
   filter: none;

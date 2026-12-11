@@ -1,32 +1,53 @@
 :root {
   /* Text */
   --text: #1D3435;
-  --muted: #275152;
+  --muted: #566F6E;
 
   /* Backgrounds */
   --bg: #FAF3E9;
-  --surface: #F3EADD;
-  --surface-raised: #E9DFD0;
-  --code-bg: #E9DFD0;
+  --surface: #FFFCF6;
+  --surface-raised: #F0E6D4;
+  --code-bg: #F0E6D4;
 
   /* Borders */
-  --border: #E9DFD0;
-  --border-strong: #DDD0BC;
+  --border: #D4C7AE;
+  --border-strong: #C4B596;
 
-  /* Accent */
-  --accent: #f2a544;
-  --accent-hover: #EAA34B;
+  /* Accent (amber): highlights and fills behind dark text, never text on the page background */
+  --accent: #F7B45F;
+  --accent-hover: #EFA544;
   --accent-contrast: #1D3435;
+
+  /* Primary (actions): off-white on dark teal here, dark on amber in the dark theme */
+  --primary: #2A5455;
+  --primary-rgb: 42, 84, 85;
+  --primary-hover: #1F4041;
+  --on-primary: #FAF3E9;
+
+  /* Soft teal: active menu item, badges, hovered words */
+  --soft: #DCEAE5;
+  --on-soft: #173F41;
+
+  /* Saved words: a quiet tint plus a dotted underline, so they are not marked by color alone */
+  --saved: rgba(42, 84, 85, 0.07);
+  --saved-line: #566F6E;
+
+  /* Book covers, one tint per CEFR level family */
+  --a-bg: #D5EBE3; --a-fg: #173F41;
+  --b-bg: #FBE0B0; --b-fg: #5A3A06;
+  --c-bg: #EBD9E4; --c-fg: #4E2A44;
 
   /* Shadows */
   --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px,
-    rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+    rgba(29, 52, 53, 0.14) 0 10px 28px;
 
   /* Typography */
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
+  /* The app screens (not the landing page) use Inter for the interface and Literata for headings and reading */
+  --font-app: 'Inter Variable', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Literata Variable', Georgia, 'Times New Roman', serif;
 
   /* Bootstrap */
   --bs-primary-rgb: 247, 180, 95;
@@ -54,30 +75,45 @@
   :root {
     /* Text */
     --text: #F5F0E6;
-    --muted: #B7C5BE;
+    --muted: #A9BFB8;
 
     /* Backgrounds */
-    --bg: #172B2C;
-    --surface: #203839;
-    --surface-raised: #294647;
-    --code-bg: #294647;
+    --bg: #112324;
+    --surface: #1A3234;
+    --surface-raised: #234042;
+    --code-bg: #234042;
 
     /* Borders */
-    --border: #354F50;
-    --border-strong: #3B5756;
+    --border: #3C5958;
+    --border-strong: #4B6968;
 
     /* Accent */
-    --accent: #F2B766;
+    --accent: #F7B45F;
     --accent-hover: #FFC97F;
-    --accent-contrast: #263536;
+    --accent-contrast: #12282A;
+
+    /* Primary: dark text on amber */
+    --primary: #F7B45F;
+    --primary-rgb: 247, 180, 95;
+    --primary-hover: #FFC97F;
+    --on-primary: #12282A;
+
+    --soft: #264745;
+    --on-soft: #CBEDE6;
+
+    --saved: #4B3B1D;
+    --saved-line: #F7B45F;
+
+    --a-bg: #264745; --a-fg: #CBEDE6;
+    --b-bg: #4B3B1D; --b-fg: #F6D9A4;
+    --c-bg: #3F2C3B; --c-fg: #E9CFE2;
 
     /* Shadows */
     --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px,
-      rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+      rgba(0, 0, 0, 0.5) 0 10px 28px;
 
     /* Bootstrap */
-    --bs-primary-rgb: 242, 183, 102;
+    --bs-primary-rgb: 247, 180, 95;
     --bs-secondary-rgb: 53, 79, 80;
     --bs-primary-color: var(--accent);
     --bs-secondary-color: var(--muted);

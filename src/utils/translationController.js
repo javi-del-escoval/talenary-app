@@ -1,3 +1,5 @@
+import { findDictionaryMatch } from "./englishMorphology";
+
 const dictCache = {};
 
 async function loadDict(from, to) {
@@ -31,10 +33,10 @@ function writeCache(cache) {
 }
 
 export default async function getTranslation(word, from, to) {
-  // 1. Offline dictionary
+  // 1. Offline dictionary: exact word first, then possible English lemmas.
   const dict = await loadDict(from, to);
-  const key = word.toLowerCase();
-  const entries = dict && Object.hasOwn(dict, key) ? dict[key] : null;
+  const match = findDictionaryMatch(dict, word, from);
+  const entries = match?.entries;
   if (entries?.length) {
     const [main, ...rest] = entries;
     return {
@@ -42,7 +44,7 @@ export default async function getTranslation(word, from, to) {
       category: main.pos,
       synonyms: main.synonyms,
       alternatives: [...new Set([...(main.alternatives ?? []), ...rest.map(e => e.translation)])],
-      source: "Dictionary",
+      source: match.exact ? "Dictionary" : `Dictionary (${match.matchedWord})`,
     };
   }
 

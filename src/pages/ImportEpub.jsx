@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link } from 'react-router';
+import { useEffect, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router';
 import '../css/Import.css';
 
 import Alert from 'react-bootstrap/Alert';
@@ -9,6 +9,7 @@ import Form from 'react-bootstrap/Form';
 import ProgressBar from 'react-bootstrap/ProgressBar';
 
 import useSettingsStorage from '../hooks/useSettingsStorage';
+import GutenbergDownloadModal from '../components/GutenbergDownloadModal';
 
 const catalogs = import.meta.glob('../data/*_catalog.json', { eager: true, import: 'default' });
 
@@ -30,6 +31,18 @@ const messageOf = (error) => (error?.name === 'EpubError' || error?.name === 'Im
 export default function ImportEpub() {
   const { settings } = useSettingsStorage();
   const catalog = catalogs[`../data/${settings.language.learning}_catalog.json`] ?? [];
+
+	// Arriving from a catalog book that isn't in the library: show how to download it (see Explorer.openCatalogBook).
+	const location = useLocation();
+	const navigate = useNavigate();
+	const [requestedId, setRequestedId] = useState(() => location.state?.catalogId ?? null);
+	const requested = catalog.find(entry => entry.id === requestedId);
+	const downloadEntry = requested?.source?.url?.startsWith('https://www.gutenberg.org/') ? requested : null;
+
+	// Forget the history state, so reloading this page doesn't show the modal (and open a tab) again.
+	useEffect(() => {
+		if (location.state?.catalogId) navigate(location.pathname, { replace: true, state: null });
+	}, [location, navigate]);
 	
   const [phase, setPhase] = useState('idle'); // idle | processing | preview | saving | done | error
 	const [file, setFile] = useState(null);
@@ -88,6 +101,10 @@ export default function ImportEpub() {
 	return (
 		<div className="import-page p-3">
 			<h4>Importa un libro EPUB</h4>
+
+			{downloadEntry && (
+				<GutenbergDownloadModal entry={downloadEntry} onClose={() => setRequestedId(null)} />
+			)}
 
 			{file && phase !== 'idle' && (
 				<p className="muted-text small mb-2">{file.name} · {formatSize(file.size)}</p>

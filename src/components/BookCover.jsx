@@ -5,19 +5,28 @@ import Card from 'react-bootstrap/Card';
 
 import { writeOpenBook } from '../hooks/useBookStorage';
 
-function BookCover({bookId, bookTitle, level, progress=0, href}) {
+// onOpen: what a click does. Default: open this book in the reader.
+function BookCover({bookId, bookTitle, level, progress=0, onOpen}) {
   const navigate = useNavigate();
 
   const openBook = () => {
     writeOpenBook(bookId);
     navigate('/reader');
   };
+  const handleOpen = onOpen ?? openBook;
+
   return (
 	<Card
     className='book-cover'
-    {...(href
-      ? { as: 'a', href, target: '_blank', rel: 'noopener noreferrer' } // catalog book: Project Gutenberg page
-      : { onClick: openBook })}
+    role='button'
+    tabIndex={0}
+    onClick={handleOpen}
+    onKeyDown={(event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        handleOpen();
+      }
+    }}
   >
       <Card.Header>
         <div className="d-flex justify-content-between align-items-end">

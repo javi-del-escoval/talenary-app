@@ -17,3 +17,22 @@
 .muted-text{
   color: var(--muted);
 }
+/* Modals are rendered outside #root, so they need the app colours explicitly (Bootstrap's defaults are white) */
+.modal-content.gutenberg-modal{
+  background-color: var(--bg);
+  color: var(--text);
+  border: 2px solid var(--border);
+}
+.gutenberg-modal .modal-header,
+.gutenberg-modal .modal-footer{
+  border-color: var(--border);
+}
+.gutenberg-modal .btn-close{
+  filter: none;
+  opacity: 0.7;
+}
+@media (prefers-color-scheme: dark) {
+  .gutenberg-modal .btn-close{
+    filter: invert(1) grayscale(100%) brightness(200%);
+  }
+}

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import "../css/Explorer.css";
 import BookRow from '../components/BookRow';
 
@@ -7,8 +7,10 @@ import ToggleButton from 'react-bootstrap/ToggleButton';
 import Button from 'react-bootstrap/Button';
 
 import useSettingsStorage from '../hooks/useSettingsStorage'
-import useBookStorage from '../hooks/useBookStorage'
+import useBookStorage, { writeOpenBook } from '../hooks/useBookStorage'
 import { exportBookAsSample } from '../utils/exportBook';
+import { listBooks } from '../utils/bookDB';
+import { findImportedBook } from '../utils/importBook';
 
 const GENRES = [
 	{ label: 'Adventure', slug: 'adventure' },
@@ -32,25 +34,43 @@ const catalogs = import.meta.glob('../data/*_catalog.json', { eager: true, impor
 const LEVEL_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const levelRank = (level) => { const i = LEVEL_ORDER.indexOf(level); return i < 0 ? LEVEL_ORDER.length : i; };
 
-// Catalog books are not in the library: the cover links to the book's Project Gutenberg page.
-const catalogItem = (entry) => ({
+// Catalog books may not be in the library yet: clicking one is handled by openCatalogBook (see Explorer below).
+const catalogItem = (entry, onOpen) => ({
 	id: entry.id,
 	title: entry.title,
 	level: entry.level,
-	href: entry.source?.url?.startsWith('https://www.gutenberg.org/') ? entry.source.url : undefined,
+	onOpen: () => onOpen(entry),
 });
 
 export default function Explorer() {
 	const [selectedGenre, selectGenre] = useState(null); // genre slug, or null = all genres
 	const {settings} = useSettingsStorage();
 	const {books} = useBookStorage();
+	const navigate = useNavigate();
+
+	// Already imported: read it. Otherwise: the import page, which explains how to get the EPUB.
+	// The library is read at click time, so the answer is current even before useBookStorage has loaded.
+	const openCatalogBook = async (entry) => {
+		let imported = null;
+		try {
+			imported = findImportedBook(entry, await listBooks());
+		} catch (error) {
+			console.error('Could not read the library', error);
+		}
+		if (imported) {
+			writeOpenBook(imported.id);
+			navigate('/reader');
+		} else {
+			navigate('/import', { state: { catalogId: entry.id } });
+		}
+	};
 
 	const catalog = catalogs[`../data/${settings.language.learning}_catalog.json`] ?? [];
 	const visibleGenres = selectedGenre ? GENRES.filter(genre => genre.slug === selectedGenre) : GENRES;
 	const booksOf = (slug) => catalog
 		.filter(entry => entry.genres?.includes(slug))
 		.sort((a, b) => levelRank(a.level) - levelRank(b.level))
-		.map(catalogItem);
+		.map(entry => catalogItem(entry, openCatalogBook));
 
 	const toItem = (book) => ({ id: book.id, title: book.title, level: book.metadata?.level, progress: book.progress });
 	const inProgress = books

@@ -56,6 +56,15 @@ export function validateRecords({ book, chapters }) {
 const nameWords = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).sort().join(' ');
 const sameAuthor = (a, b) => Boolean(a && b && nameWords(a) && nameWords(a) === nameWords(b));
 
+// The library book that corresponds to a catalog entry: imported with that entry (same id),
+// or imported without matching it but with the same title and author.
+export function findImportedBook(entry, books) {
+	return books.find(book =>
+		book.id === entry.id
+		|| (normalizeTitle(book.title) === normalizeTitle(entry.title) && sameAuthor(book.source?.author, entry.author)),
+	) || null;
+}
+
 // An existing book with the same id (same catalog entry), the same file, or the same title and author.
 export async function findDuplicate(book) {
 	const existing = await listBooks();

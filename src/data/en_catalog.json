@@ -838,5 +838,351 @@
     },
     "description": "When a cyclone sweeps young Dorothy and her dog Toto from Kansas to the magical Land of Oz, she discovers only one way home: she must destroy the Wicked Witch of the West. Joined by a Scarecrow seeking brains, a Tin Woodman wanting a heart, and a Cowardly Lion desiring courage, Dorothy follows the yellow brick road to seek help from the mysterious Wizard of Oz",
     "notes": ""
+  },
+  {
+    "id": "en-twain-the-adventures-of-tom-sawyer",
+    "title": "The Adventures of Tom Sawyer",
+    "author": "Mark Twain",
+    "translator": null,
+    "language": "en",
+    "genres": [
+      "adventure",
+      "comedy-humour",
+      "general-fiction-classics",
+      "childrens-literature"
+    ],
+    "format": "novel",
+    "level": "B2",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "74",
+      "url": "https://www.gutenberg.org/ebooks/74"
+    },
+    "publicationYear": 1876,
+    "authorDeathYear": 1910,
+    "translatorDeathYear": null,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": " a novel published in 1876 about a mischievous boy growing up along the Mississippi River in the 1830s-1840s. Tom Sawyer and his friend Huckleberry Finn navigate childhood adventures that take increasingly dangerous turns when they witness a murder in a graveyard. Sworn to secrecy and living in fear, the boys must decide whether to speak the truth as an innocent man faces trial, while a vengeful killer remains free.",
+    "notes": ""
+  },
+  {
+    "id": "en-twain-the-prince-and-the-pauper",
+    "title": "The Prince and the Pauper",
+    "author": "Mark Twain",
+    "translator": null,
+    "language": "en",
+    "genres": [
+      "adventure",
+      "general-fiction-classics",
+      "history",
+      "childrens-literature"
+    ],
+    "format": "novel",
+    "level": "B1",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "1837",
+      "url": "https://www.gutenberg.org/ebooks/1837"
+    },
+    "publicationYear": 1881,
+    "authorDeathYear": 1910,
+    "translatorDeathYear": null,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "Two identical boys—Prince Edward Tudor and pauper Tom Canty—meet by chance and swap clothes, only to find themselves trapped in each other's lives. As Edward experiences the brutal reality of poverty and injustice firsthand, Tom struggles to maintain the royal charade. This tale of mistaken identity explores class inequality and the harsh English judicial system, while both boys discover what it truly means to walk in another's shoes.",
+    "notes": ""
+  },
+  {
+    "id": "en-doyle-the-return-of-sherlock-holmes",
+    "title": "The Return of Sherlock Holmes",
+    "author": "Arthur Conan Doyle",
+    "translator": null,
+    "language": "en",
+    "genres": [
+      "adventure",
+      "mystery-detective",
+      "general-fiction-classics"
+    ],
+    "format": "short-story",
+    "level": "B1",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "108",
+      "url": "https://www.gutenberg.org/ebooks/108"
+    },
+    "publicationYear": 1905,
+    "authorDeathYear": 1930,
+    "translatorDeathYear": null,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "a collection of 13 stories published in 1905. After Holmes's apparent death in 1893's \"The Final Problem,\" Doyle faced intense pressure to revive his famous detective. This collection marks Holmes's dramatic return to London, explaining his mysterious absence from 1891 to 1894. The stories follow Holmes and Watson through new cases involving cryptic codes, missing persons, and dangerous criminals across Victorian England",
+    "notes": ""
+  },
+  {
+    "id": "en-wells-the-time-machine",
+    "title": "The Time Machine",
+    "author": "H. G. Wells",
+    "translator": null,
+    "language": "en",
+    "genres": [
+      "adventure",
+      "science-fiction",
+      "general-fiction-classics",
+      "philosophy"
+    ],
+    "format": "novel",
+    "level": "B1",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "35",
+      "url": "https://www.gutenberg.org/ebooks/35"
+    },
+    "publicationYear": 1895,
+    "authorDeathYear": 1946,
+    "translatorDeathYear": null,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "A Victorian scientist known as the Time Traveller journeys to the year 802,701, where he discovers humanity has evolved into two distinct species: the childlike Eloi and the savage Morlocks. This groundbreaking work popularized the concept of time travel and coined the term \"time machine.\" Wells crafts a haunting vision of the future that explores class divisions and social inequality, taking readers on an unforgettable adventure through time's darkest possibilities.",
+    "notes": ""
+  },
+  {
+    "id": "en-barrie-peter-pan",
+    "title": "Peter Pan",
+    "author": "J. M. (James Matthew) Barrie",
+    "translator": null,
+    "language": "en",
+    "genres": [
+      "adventure",
+      "fantasy",
+      "general-fiction-classics",
+      "childrens-literature"
+    ],
+    "format": "novel",
+    "level": "B1",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "16",
+      "url": "https://www.gutenberg.org/ebooks/16"
+    },
+    "publicationYear": 1904,
+    "authorDeathYear": 1937,
+    "translatorDeathYear": null,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "The story of Peter Pan, a mischievous boy who can fly and never grows up. He whisks Wendy Darling and her brothers away to Neverland, a magical island inhabited by mermaids, fairies, and pirates. There, they encounter the Lost Boys and face off against the villainous Captain Hook, all while navigating adventures that blur the line between childhood wonder and danger.",
+    "notes": ""
+  },
+  {
+    "id": "en-lofting-the-story-of-doctor-dolittle",
+    "title": "The Story of Doctor Dolittle",
+    "author": "Hugh Lofting",
+    "translator": null,
+    "language": "en",
+    "genres": [
+      "adventure",
+      "fantasy",
+      "childrens-literature"
+    ],
+    "format": "novel",
+    "level": "B1",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "501",
+      "url": "https://www.gutenberg.org/ebooks/501"
+    },
+    "publicationYear": 1920,
+    "authorDeathYear": 1947,
+    "translatorDeathYear": null,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "When a kindly physician learns to speak with animals, he abandons his failing medical practice to become a veterinarian. His new calling leads him on an extraordinary voyage to Africa to cure a monkey epidemic. Along the way, he faces shipwrecks, imprisonment, pirates, and exotic creatures—including the rare pushmi-pullyu.",
+    "notes": ""
+  },
+  {
+    "id": "en-grimm-fairy-tales",
+    "title": "Grimm's Fairy Tales",
+    "author": "Jacob and Wilhelm Grimm",
+    "translator": "Edgar Taylor and Marian Edwardes",
+    "language": "en",
+    "genres": [
+      "fantasy",
+      "mythology-folklore",
+      "general-fiction-classics",
+      "childrens-literature"
+    ],
+    "format": "short-story",
+    "level": "B1",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "2591",
+      "url": "https://www.gutenberg.org/ebooks/2591"
+    },
+    "publicationYear": 1812,
+    "authorDeathYear": 1863,
+    "translatorDeathYear": 1839,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "a German collection of fairy tales, this seminal work transformed oral folklore into written literature.\nThe brothers collected stories from friends, acquaintances, and old books to preserve German cultural history. What started as a scholarly project evolved through decades of revisions, with tales added and removed, content adjusted for young readers, and illustrations incorporated to become a cornerstone of Western children's literature.",
+    "notes": ""
+  },
+  {
+    "id": "en-irving-rip-van-winkle",
+    "title": "Rip Van Winkle",
+    "author": "Washington Irving",
+    "translator": null,
+    "language": "en",
+    "genres": [
+      "fantasy",
+      "mythology-folklore",
+      "comedy-humour",
+      "general-fiction-classics"
+    ],
+    "format": "short-story",
+    "level": "B2",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "60976",
+      "url": "https://www.gutenberg.org/ebooks/60976"
+    },
+    "publicationYear": 1819,
+    "authorDeathYear": 1859,
+    "translatorDeathYear": null,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "It follows a Dutch-American villager who encounters mysterious strangers in the Catskill Mountains, drinks their liquor, and falls into a deep sleep. When he awakens, twenty years have passed and everything has changed—his village is transformed, his friends are gone, and he has slept through the American Revolution. Now an elderly stranger in his own home, Rip must navigate a world he no longer recognizes and reconcile with the life that continued without him. ",
+    "notes": ""
+  },
+  {
+    "id": "en-anonymus-beowulf-an-anglo-saxon-epic-poem",
+    "title": "Beowulf: An Anglo-Saxon Epic Poem",
+    "author": "Anonymus",
+    "translator": "J. Lesslie (John Lesslie) Hall",
+    "language": "en",
+    "genres": [
+      "adventure",
+      "mythology-folklore",
+      "general-fiction-classics",
+      "poetry"
+    ],
+    "format": "poetry",
+    "level": "A2",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "16328",
+      "url": "https://www.gutenberg.org/ebooks/16328"
+    },
+    "publicationYear": 1892,
+    "authorDeathYear": null,
+    "translatorDeathYear": 1928,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "The narrative focuses on the heroic figure Beowulf, a warrior from Geatland, who seeks to help Hrothgar, the Danish king, rid his land of the monstrous creature Grendel that has been terrorizing his mead-hall. This tale weaves themes of heroism, loyalty, and the struggle between good and evil, set against the backdrop of the early medieval period. The opening of the poem introduces the legacy of Scyld, the founding king of the Danes, and his great lineage, leading up to Hrothgar's reign. After building Heorot, a grand mead-hall, Hrothgar faces despair as Grendel attacks nightly, slaughtering his warriors. Word of Hrothgar's plight reaches Beowulf, who decides to journey to the Danes with a band of fourteen warriors to confront Grendel.",
+    "notes": ""
+  },
+  {
+    "id": "en-dostoyevsky-crime-and-punishment",
+    "title": "Crime and Punishment",
+    "author": "Fyodor Dostoyevsky",
+    "translator": "Constance Garnett",
+    "language": "en",
+    "genres": [
+      "mystery-detective",
+      "general-fiction-classics",
+      "philosophy"
+    ],
+    "format": "novel",
+    "level": "C1",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "2554",
+      "url": "https://www.gutenberg.org/ebooks/2554"
+    },
+    "publicationYear": 1866,
+    "authorDeathYear": 1881,
+    "translatorDeathYear": 1946,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "It follows Rodion Raskolnikov, an impoverished former law student in Saint Petersburg who plans to murder an unscrupulous pawnbroker. He convinces himself that certain crimes are justifiable if committed by \"extraordinary\" men pursuing higher goals. Once the deed is done, however, he is consumed by confusion, paranoia, and guilt as his theoretical justifications crumble and he faces the internal and external consequences of his actions.",
+    "notes": ""
+  },
+  {
+    "id": "en-nietzsche-beyond-good-and-evil",
+    "title": "Beyond Good and Evil",
+    "author": "Friedrich Wilhelm Nietzsche",
+    "translator": "Helen Zimmern",
+    "language": "en",
+    "genres": [
+      "philosophy"
+    ],
+    "format": "other",
+    "level": "C1",
+    "levelSource": "editorial-estimate",
+    "source": {
+      "name": "Project Gutenberg",
+      "ebookId": "4363",
+      "url": "https://www.gutenberg.org/ebooks/4363"
+    },
+    "publicationYear": 1886,
+    "authorDeathYear": 1900,
+    "translatorDeathYear": 1934,
+    "availability": "external-download",
+    "rights": {
+      "reviewStatus": "chile_verified",
+      "jurisdiction": "CL",
+      "notes": ""
+    },
+    "description": "of existence and create new values for the future.",
+    "notes": ""
   }
 ]

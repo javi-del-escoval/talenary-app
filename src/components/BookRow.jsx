@@ -57,7 +57,7 @@ const BookRow = ({ title, items, emptyMessage }) => {
 				bookTitle={item.title}
 				level={item.level}
 				progress={item.progress}
-        href={item.href}
+        onOpen={item.onOpen}
 			/>
           );
         })}

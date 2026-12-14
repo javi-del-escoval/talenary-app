@@ -8,6 +8,8 @@ import ImportEpub from "./pages/ImportEpub";
 import Vocabulary from "./pages/Vocabulary";
 import Reader from "./pages/Reader";
 import Settings from "./pages/Settings";
+import CatalogDocs from "./pages/CatalogDocs";
+
 import AppLayout from "./components/AppLayout";
 
 export default function App() {
@@ -24,6 +26,7 @@ export default function App() {
         <Route path="/settings" element={<Settings />} />
       </Route>
 
+      <Route path="/docs/catalog" element={<CatalogDocs />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );

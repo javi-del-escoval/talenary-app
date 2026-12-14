@@ -6,8 +6,8 @@ function NotFound() {
   return (
 	<main className="not-found">
 		<picture>
-			<source srcSet="/images/logo_transparent_dark_notext.png" media="(prefers-color-scheme: dark)" />
-			<img className="not-found-logo" src="/images/logo_transparent_notext.png" alt="" />
+			<source srcSet="/images/logo_dark_notext.png" media="(prefers-color-scheme: dark)" />
+			<img className="not-found-logo" src="/images/logo_notext.png" alt="" />
 		</picture>
 		<p className="not-found-code" aria-hidden="true">404</p>
 		<h1 className="page-title">Página no encontrada</h1>

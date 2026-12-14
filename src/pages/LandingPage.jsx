@@ -1,4 +1,5 @@
 import { useInstallPWA } from "../hooks/useInstallPWA";
+import { Link } from "react-router";
 import '../css/Landing.css'
 import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
@@ -31,21 +32,20 @@ export default function LandingPage() {
 
 					<p className="lead mb-4">Descubre libros, busca palabras que no conozcas y amplía tu vocabulario mientras lees.</p>
 
-						{canInstall ? (
-							<Button
-								variant="landing"
-								onClick={install}
-							>
-								Instala la App
-							</Button>
-						): (
-							<Button
-								variant="landing"
-								href="/explore"
-							>
-								Explorar
-							</Button>
-						)}
+                    <div className="landing-actions">
+                      {canInstall ? (
+                        <Button variant="landing" size="lg" onClick={install}>
+                          Instala la App
+                        </Button>
+                      ) : (
+                        <Button variant="landing" size="lg" href="/explore">
+                          Explorar
+                        </Button>
+                      )}
+                      <Link className="landing-terms-link" to="/terms">
+                        Términos y condiciones
+                      </Link>
+                    </div>
 
 					<p className="small muted-text mt-3">
 					Gratis · Tus libros permanecen en tu dispositivo

@@ -9,6 +9,7 @@ import Vocabulary from "./pages/Vocabulary";
 import Reader from "./pages/Reader";
 import Settings from "./pages/Settings";
 import CatalogDocs from "./pages/CatalogDocs";
+import Terms from "./pages/Terms";
 
 import AppLayout from "./components/AppLayout";
 
@@ -27,6 +28,7 @@ export default function App() {
       </Route>
 
       <Route path="/docs/catalog" element={<CatalogDocs />} />
+      <Route path="/terms" element={<Terms />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );

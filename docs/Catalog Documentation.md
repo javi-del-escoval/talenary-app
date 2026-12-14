@@ -1,10 +1,13 @@
 # Formato de catálogos de Talenary
 Este documento describe el formato JSON utilizado para crear, distribuir e importar catálogos personalizados en Talenary.
+
 Un catálogo es una colección de metadatos de libros y enlaces a sus fuentes. No contiene los libros propiamente dichos.
 
 ## 1. Estructura del archivo
 Los catálogos deben ser archivos JSON codificados en UTF-8 (`.json`).
+
 El elemento raíz debe ser un array de entradas de libros.
+
 Cada catálogo debe contener libros de **un solo idioma de aprendizaje**.
 
 ```json
@@ -74,6 +77,7 @@ Se utiliza el Marco Común Europeo de Referencia para las Lenguas (MCER).
 | `C2`  | Dominio         |
 
 El nivel debe representar la dificultad lingüística estimada de la obra original, considerando vocabulario (con apoyo), gramática, estructura de las oraciones, expresiones idiomáticas y lenguaje histórico.
+
 No debe asignarse únicamente en función del género, público objetivo o fecha de publicación.
 
 ### 3.2. Formatos
@@ -131,7 +135,9 @@ El formato reducido destinado a la distribución comunitaria excluye deliberadam
 - Fechas de fallecimiento de autores y traductores.
 
 Las notas internas (`notes`) pueden conservarse en los catálogos de trabajo utilizados para administrar y revisar entradas, pero no deben incluirse en los catálogos reducidos destinados a compartir.
+
 Los catálogos deben contener únicamente metadatos bibliográficos y enlaces a las fuentes.
+
 No incluyas archivos de libros, capítulos, escaneos, imágenes de páginas ni fragmentos extensos de obras.
 Las descripciones deben ser originales, no copiadas de editoriales u otros sitios web.
 
@@ -151,5 +157,7 @@ Importar un catálogo no descarga ni importa los libros automáticamente. Los us
 
 ## 7. Compatibilidad y evolución
 Este documento define el formato público de intercambio de catálogos de Talenary.
+
 Los catálogos deben respetar los campos obligatorios y los identificadores admitidos para garantizar su compatibilidad.
+
 Las futuras versiones podrán incorporar campos opcionales adicionales. Siempre que sea posible, se mantendrá la compatibilidad con los catálogos existentes.

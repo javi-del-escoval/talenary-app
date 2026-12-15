@@ -135,8 +135,6 @@ El formato reducido destinado a la distribución comunitaria excluye deliberadam
 - Metadatos administrativos internos.
 - Fechas de fallecimiento de autores y traductores.
 
-Las notas internas (`notes`) pueden conservarse en los catálogos de trabajo utilizados para administrar y revisar entradas, pero no deben incluirse en los catálogos reducidos destinados a compartir.
-
 Los catálogos deben contener únicamente metadatos bibliográficos y enlaces a las fuentes.
 
 No incluyas archivos de libros, capítulos, escaneos, imágenes de páginas ni fragmentos extensos de obras.

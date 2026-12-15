@@ -2,27 +2,52 @@
 IndexedDB storage for imported books (offline, no backend).
 
 Stores:
-	books    - { id, title, progress, chapterCount, metadata, source, addedAt }   key: id
+	books    - { id, title, progress, chapterCount, metadata, source, catalogRef?, addedAt }   key: id
+	           source.format is 'epub' or 'pdf' (records from before PDF support have none: they are EPUBs)
 	chapters - { id, bookId, index, title, content }                              key: id
 	           index 'bookIndex' on [bookId, index] -> chapters of a book, in reading order
+	catalogs - { id, name, language, entries, entryCount, importedAt, source }                key: id
+	           imported catalogs only (version 2); index 'language'. Removing one never touches the books.
 
 Each function opens the database, does its work in a single transaction and closes it again.
 */
 
 const DB_NAME = 'talenary';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
+
+// Every upgrade step checks whether its store exists, so a version-1 database keeps all its records
+// and a new one gets everything.
+function upgrade(request) {
+	const db = request.result;
+	if (!db.objectStoreNames.contains('books')) {
+		const books = db.createObjectStore('books', { keyPath: 'id' });
+		books.createIndex('fingerprint', 'source.fingerprint');
+	}
+	if (!db.objectStoreNames.contains('chapters')) {
+		const chapters = db.createObjectStore('chapters', { keyPath: 'id' });
+		chapters.createIndex('bookIndex', ['bookId', 'index'], { unique: true });
+	}
+	if (!db.objectStoreNames.contains('catalogs')) { // version 2
+		const catalogs = db.createObjectStore('catalogs', { keyPath: 'id' });
+		catalogs.createIndex('language', 'language');
+	}
+}
 
 function openDb() {
 	return new Promise((resolve, reject) => {
 		const request = indexedDB.open(DB_NAME, DB_VERSION);
-		request.onupgradeneeded = () => {
-			const db = request.result;
-			const books = db.createObjectStore('books', { keyPath: 'id' });
-			books.createIndex('fingerprint', 'source.fingerprint');
-			const chapters = db.createObjectStore('chapters', { keyPath: 'id' });
-			chapters.createIndex('bookIndex', ['bookId', 'index'], { unique: true });
+		let failed = false;
+		request.onupgradeneeded = () => upgrade(request);
+		request.onblocked = () => { // another tab still has an older connection open
+			failed = true;
+			reject(new Error('The database upgrade is blocked by another open tab of Talenary. Close the other tabs and reload.'));
 		};
-		request.onsuccess = () => resolve(request.result);
+		request.onsuccess = () => {
+			const db = request.result;
+			db.onversionchange = () => db.close(); // never block another tab's upgrade
+			if (failed) db.close(); // the upgrade finished after we gave up: don't leave the connection open
+			else resolve(db);
+		};
 		request.onerror = () => reject(request.error);
 	});
 }
@@ -111,3 +136,18 @@ export function deleteBook(id) {
 		books.delete(id);
 	});
 }
+
+/* ---------- imported catalogs ---------- */
+
+export const listCatalogs = () => run(['catalogs'], 'readonly', (catalogs) => wrap(catalogs.getAll()));
+
+export const listCatalogsByLanguage = (language) =>
+	run(['catalogs'], 'readonly', (catalogs) => wrap(catalogs.index('language').getAll(language)));
+
+export const getCatalog = (id) => run(['catalogs'], 'readonly', (catalogs) => wrap(catalogs.get(id)));
+
+// Fails (ConstraintError) if a catalog with this id is already saved.
+export const saveCatalog = (catalog) => run(['catalogs'], 'readwrite', (catalogs) => wrap(catalogs.add(catalog)));
+
+// Only the catalog record: books imported from it, their metadata and their progress stay as they are.
+export const deleteCatalog = (id) => run(['catalogs'], 'readwrite', (catalogs) => wrap(catalogs.delete(id)));

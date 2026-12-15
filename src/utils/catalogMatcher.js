@@ -65,6 +65,10 @@ function compareAuthors(epubAuthors, entry) {
 	return same ? 'match' : 'mismatch';
 }
 
+// "Austen, Jane" and "Jane Austen" are the same author: compare the sorted name words.
+export const nameWords = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).sort().join(' ');
+export const sameAuthor = (a, b) => Boolean(a && b && nameWords(a) && nameWords(a) === nameWords(b));
+
 export function primaryLanguage(code) {
 	const c = (code || '').toLowerCase().split(/[-_]/)[0];
 	return LANG_ALIASES[c] || c;

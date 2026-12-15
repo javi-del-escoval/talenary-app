@@ -69,3 +69,31 @@ legend.eyebrow{
     width: 50%;
   }
 }
+
+/* Catalog management */
+.catalog-list{
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.catalog-list li{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--border);
+}
+.catalog-list .catalog-name{
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.catalog-message{
+  white-space: pre-line;
+}
+.language-card input[type=file], .language-card .form-control{
+  background-color: var(--bg);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: 0.75rem;
+}

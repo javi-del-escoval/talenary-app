@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import { useRef } from 'react';
 import Button from 'react-bootstrap/Button';
 import Container from 'react-bootstrap/Container';
 import BookCover from './BookCover';
@@ -58,6 +58,7 @@ const BookRow = ({ title, items, emptyMessage }) => {
 				level={item.level}
 				progress={item.progress}
         onOpen={item.onOpen}
+        onDetails={item.onDetails}
 			/>
           );
         })}

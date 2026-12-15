@@ -1,47 +1,32 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 
 import "../css/Explorer.css";
 
 import BookRow from '../components/BookRow';
+import ImportedBookDetails from '../components/ImportedBookDetails';
 
 import Button from 'react-bootstrap/Button';
 
 import useSettingsStorage from '../hooks/useSettingsStorage'
 import useBookStorage, { writeOpenBook } from '../hooks/useBookStorage'
+import useCatalogs from '../hooks/useCatalogs';
 
 import { exportBookAsSample } from '../utils/exportBook';
 import { listBooks } from '../utils/bookDB';
 import { findImportedBook } from '../utils/importBook';
+import { aggregateCatalogs } from '../utils/catalogIndex';
+import { GENRES, LEVELS as LEVEL_ORDER } from '../utils/catalogMeta';
 
-const GENRES = [
-	{ label: 'Aventura', slug: 'adventure' },
-	{ label: 'Misterio & Detectives', slug: 'mystery-detective' },
-	{ label: 'Romance', slug: 'romance' },
-	{ label: 'Ciencia Ficción', slug: 'science-fiction' },
-	{ label: 'Fantasia', slug: 'fantasy' },
-	{ label: 'Mitologia & Folklore', slug: 'mythology-folklore' },
-	{ label: 'Comedia & Humor', slug: 'comedy-humour' },
-	{ label: 'Ficción General & Clasicos', slug: 'general-fiction-classics' },
-	{ label: 'Historia', slug: 'history' },
-	{ label: 'Filosofía', slug: 'philosophy' },
-	{ label: 'Viajes', slug: 'travel' },
-	{ label: 'Poesía', slug: 'poetry' },
-	{ label: 'Drama & Teatro', slug: 'drama-plays' },
-	{ label: "Literatura Infantil", slug: 'childrens-literature' },
-];
-
-// One catalog per learning language: src/data/<lang>_catalog.json
-const catalogs = import.meta.glob('../data/*_catalog.json', { eager: true, import: 'default' });
-const LEVEL_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const levelRank = (level) => { const i = LEVEL_ORDER.indexOf(level); return i < 0 ? LEVEL_ORDER.length : i; };
 
 // Catalog books may not be in the library yet: clicking one is handled by openCatalogBook (see Explorer below).
-const catalogItem = (entry, onOpen) => ({
-	id: entry.id,
+// The id includes the catalog: entry ids are only unique inside their own catalog.
+const catalogItem = ({ catalog, entry }, onOpen) => ({
+	id: `${catalog.id}/${entry.id}`,
 	title: entry.title,
 	level: entry.level,
-	onOpen: () => onOpen(entry),
+	onOpen: () => onOpen(catalog, entry),
 });
 
 export default function Explorer() {
@@ -50,12 +35,15 @@ export default function Explorer() {
 	const {books} = useBookStorage();
 	const navigate = useNavigate();
 
-	// Already imported: read it. Otherwise: the import page, which explains how to get the EPUB.
+	const { catalogs } = useCatalogs(settings.language.learning);
+	const [detailsBook, setDetailsBook] = useState(null); // library book whose details are open
+
+	// Already imported: read it. Otherwise: its details page, from where the book can be imported.
 	// The library is read at click time, so the answer is current even before useBookStorage has loaded.
-	const openCatalogBook = async (entry) => {
+	const openCatalogBook = async (catalog, entry) => {
 		let imported = null;
 		try {
-			imported = findImportedBook(entry, await listBooks());
+			imported = findImportedBook(entry, await listBooks(), catalog.id);
 		} catch (error) {
 			console.error('Could not read the library', error);
 		}
@@ -63,18 +51,19 @@ export default function Explorer() {
 			writeOpenBook(imported.id);
 			navigate('/reader');
 		} else {
-			navigate('/import', { state: { catalogId: entry.id } });
+			navigate(`/book/${encodeURIComponent(catalog.id)}/${encodeURIComponent(entry.id)}`);
 		}
 	};
 
-	const catalog = catalogs[`../data/${settings.language.learning}_catalog.json`] ?? [];
+	// Built-in catalog plus the imported ones of this language; the same book in two catalogs is shown once.
+	const catalogEntries = useMemo(() => aggregateCatalogs(catalogs), [catalogs]);
 	const visibleGenres = selectedGenre ? GENRES.filter(genre => genre.slug === selectedGenre) : GENRES;
-	const booksOf = (slug) => catalog
-		.filter(entry => entry.genres?.includes(slug))
-		.sort((a, b) => levelRank(a.level) - levelRank(b.level))
-		.map(entry => catalogItem(entry, openCatalogBook));
+	const booksOf = (slug) => catalogEntries
+		.filter(({ entry }) => entry.genres?.includes(slug))
+		.sort((a, b) => levelRank(a.entry.level) - levelRank(b.entry.level))
+		.map(item => catalogItem(item, openCatalogBook));
 
-	const toItem = (book) => ({ id: book.id, title: book.title, level: book.metadata?.level, progress: book.progress });
+	const toItem = (book) => ({ id: book.id, title: book.title, level: book.metadata?.level, progress: book.progress, onDetails: () => setDetailsBook(book) });
 	const inProgress = books
 		.filter(book => book.progress > 0 && book.progress < 100)
 		.sort((a, b) => (b.lastReadAt ?? 0) - (a.lastReadAt ?? 0));
@@ -85,7 +74,7 @@ export default function Explorer() {
 			<h1 className='page-title'>Explorar</h1>
 			<Button as={Link} to='/import' variant='brand-outline'>
 				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 5v14" /><path d="M5 12h14" /></svg>
-				Importar EPUB
+				Importar libro
 			</Button>
 		</div>
 		{/* Genre Selector */}
@@ -127,6 +116,13 @@ export default function Explorer() {
 				emptyMessage="El catálogo aún no tiene libros en esta categoría."
 			/>
 		))}
+		{detailsBook && (
+			<ImportedBookDetails
+				book={detailsBook}
+				onClose={() => setDetailsBook(null)}
+				onRead={() => { writeOpenBook(detailsBook.id); navigate('/reader'); }}
+			/>
+		)}
 	</>
 	)
 }

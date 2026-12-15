@@ -34,6 +34,8 @@
   border-radius: 0.875rem;
   cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
+  -webkit-touch-callout: none;            /* a long press opens the book details, not the browser's menu */
+  user-select: none;
 }
 .card.book-cover.lv-a{ --cv: var(--a-bg); --cf: var(--a-fg); }
 .card.book-cover.lv-b{ --cv: var(--b-bg); --cf: var(--b-fg); }
@@ -144,4 +146,38 @@ a.card.book-cover{
 }
 .right-arrow {
   right: 0;
+}
+
+/* Library covers have a details button next to the card (not inside it: a button can't sit inside a role=button) */
+.book-cover-wrap{
+  position: relative;
+  flex: 0 0 var(--cover-w);
+  width: var(--cover-w);
+  scroll-snap-align: start;
+}
+.book-cover-wrap > .card.book-cover{
+  width: 100%;
+}
+.book-details-btn{
+  position: absolute;
+  top: 0.4rem;
+  left: 0.4rem;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.book-details-btn svg{
+  width: 0.875rem;
+  height: 0.875rem;
+}
+.book-details-btn:focus-visible{
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }

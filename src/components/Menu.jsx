@@ -15,7 +15,7 @@ const ITEMS = [
 		to: '/explore',
 		label: 'Explorar',
 		// the import page belongs to this section
-		matches: ['/explore', '/import'],
+		matches: ['/explore', '/import', '/book'],
 		icon: (
 			<svg {...ICON_PROPS}>
 				<circle cx="9.14" cy="9.14" r="7.64" />
@@ -54,7 +54,7 @@ function Menu() {
 			<div className="menu-fade" aria-hidden="true" />
 			<nav className="floating-menu" aria-label="Principal">
 				{ITEMS.map(({ to, label, icon, matches }) => {
-					const active = matches.includes(pathname);
+					const active = matches.some(path => pathname === path || pathname.startsWith(`${path}/`));
 					return (
 						<Link
 							key={to}

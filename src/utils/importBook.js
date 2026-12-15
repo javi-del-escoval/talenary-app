@@ -1,5 +1,6 @@
 import { listBooks, saveBook } from './bookDB';
-import { normalizeTitle } from './catalogMatcher';
+import { normalizeTitle, sameAuthor } from './catalogMatcher';
+import { bookIdFor } from './catalogIndex';
 
 export class ImportError extends Error {
 	constructor(code, message) {
@@ -9,17 +10,20 @@ export class ImportError extends Error {
 	}
 }
 
-// parsed: result of parseEpub(); entry: the chosen catalog entry, or null
-export function buildRecords(parsed, entry) {
+// parsed: result of parseEpub() or parsePdf()
+// selection: { entry, catalog } the user chose (catalog: { id, name }), or null for a book outside every catalog
+export function buildRecords(parsed, selection) {
 	const { info, chapters } = parsed;
-	const id = entry ? entry.id : crypto.randomUUID();
+	const entry = selection?.entry ?? null;
+	const id = entry ? bookIdFor(selection.catalog.id, entry.id) : crypto.randomUUID();
 	const book = {
 		id,
 		title: info.title,
 		progress: 0,
 		chapterCount: chapters.length,
-		metadata: entry ? { ...entry } : null, // catalog metadata only; never EPUB-derived
-		source: { // what was extracted from the EPUB itself
+		metadata: entry ? { ...entry } : null, // catalog metadata only; never file-derived
+		source: { // what was extracted from the file itself
+			format: parsed.format ?? 'epub',
 			fileName: parsed.fileName,
 			fingerprint: parsed.fingerprint,
 			author: info.authors.join('; '),
@@ -27,6 +31,8 @@ export function buildRecords(parsed, entry) {
 			identifiers: info.identifiers,
 			isGutenberg: info.isGutenberg,
 		},
+		// Where the metadata came from. The metadata above stays on the book even if this catalog is removed later.
+		catalogRef: entry ? { id: selection.catalog.id, name: selection.catalog.name, entryId: entry.id } : null,
 		addedAt: Date.now(),
 	};
 	const chapterRecords = chapters.map((chapter, index) => ({
@@ -52,15 +58,12 @@ export function validateRecords({ book, chapters }) {
 	});
 }
 
-// "Austen, Jane" and "Jane Austen" are the same author: compare the sorted name words.
-const nameWords = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).sort().join(' ');
-const sameAuthor = (a, b) => Boolean(a && b && nameWords(a) && nameWords(a) === nameWords(b));
-
-// The library book that corresponds to a catalog entry: imported with that entry (same id),
+// The library book that corresponds to a catalog entry: imported with that entry (same book id),
 // or imported without matching it but with the same title and author.
-export function findImportedBook(entry, books) {
+export function findImportedBook(entry, books, catalogId) {
+	const id = bookIdFor(catalogId, entry.id);
 	return books.find(book =>
-		book.id === entry.id
+		book.id === id
 		|| (normalizeTitle(book.title) === normalizeTitle(entry.title) && sameAuthor(book.source?.author, entry.author)),
 	) || null;
 }
@@ -75,8 +78,8 @@ export async function findDuplicate(book) {
 	) || null;
 }
 
-export async function importBook(parsed, entry = null) {
-	const records = buildRecords(parsed, entry);
+export async function importBook(parsed, selection = null) {
+	const records = buildRecords(parsed, selection);
 	validateRecords(records);
 
 	const duplicate = await findDuplicate(records.book);

@@ -1,4 +1,5 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
+import { flushSync } from 'react-dom';
 import '../css/Reader.css'
 
 import ClickableText from '../components/ClickableText';
@@ -10,6 +11,7 @@ import Dropdown from 'react-bootstrap/Dropdown';
 import useVocabulary from '../hooks/useVocabulary';
 import useBookStorage from '../hooks/useBookStorage';
 import useSettingsStorage from '../hooks/useSettingsStorage';
+import useChapterSwipe from '../hooks/useChapterSwipe';
 
 import { getBook, getChapterList, getChapter, saveReadingPosition } from '../utils/bookDB';
 
@@ -20,7 +22,7 @@ function Reader() {
 	const [selectedWordSentence, setSelectedWordSentence] = useState("");
 	const [selectedIndex, setSelectedIndex] = useState(null); // token index of the clicked word, to highlight it
 
-	const { vocabulary, addWord, removeWord, isSaved } = useVocabulary();
+	const { addWord, removeWord, isSaved } = useVocabulary();
 
 	const { settings } = useSettingsStorage();
 	const { native, learning } = settings.language;
@@ -72,6 +74,39 @@ function Reader() {
 	const page_content = chapter?.content ?? '';
 	const hasPrev = chapterIndex > 0;
 	const hasNext = chapterIndex < chapterList.length - 1;
+
+	// Swipe between chapters: while dragging, the adjacent chapter is previewed next to the current one.
+	const pageRef = useRef(null);
+	const previewRef = useRef(null);
+	const [preview, setPreview] = useState(null); // { dir: 'next' | 'prev', chapter }
+	const previewToken = useRef(0); // ignores a preview that arrives after the gesture moved on
+
+	const loadPreview = useCallback((dir) => {
+		const token = ++previewToken.current;
+		if (!dir || !book) { setPreview(null); return; }
+		getChapter(book.id, chapterIndex + (dir === 'next' ? 1 : -1))
+			.then(loaded => { if (token === previewToken.current) setPreview(loaded ? { dir, chapter: loaded } : null); })
+			.catch(error => console.error('Could not load the chapter preview', error));
+	}, [book, chapterIndex]);
+
+	const commitSwipe = (dir) => {
+		previewToken.current++;
+		const shown = preview?.dir === dir ? preview.chapter : null;
+		// flushSync: the new chapter must be on screen in the same frame in which the slide ends
+		flushSync(() => {
+			setChapter(shown);
+			setPreview(null);
+			setChapterIndex(i => i + (dir === 'next' ? 1 : -1));
+		});
+		readerRef.current?.scrollTo({ top: 0, behavior: 'instant' });
+	};
+
+	useChapterSwipe({
+		pageRef, previewRef, hasPrev, hasNext,
+		previewDir: preview?.dir ?? null,
+		onPreview: loadPreview,
+		onCommit: commitSwipe,
+	});
 
 	
 const getSentenceFromTokenIndex = (tokenIndex, html = page_content, locale = 'en') => {
@@ -142,9 +177,20 @@ const getSentenceFromTokenIndex = (tokenIndex, html = page_content, locale = 'en
 					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
 				</Button>
 			</header>
-			<div ref={readerRef} className={`overflow-y-auto no-scrollbar p-3 reader-container ${translationPanel ? 'translation-open' : ''}`}>
-				{/*<h1>{chapter_title}</h1>*/}
-				<ClickableText text={page_content} onWordClick={handleClick} isSaved={isSaved} selectedIndex={translationPanel ? selectedIndex : null}/>
+			<div className="reader-pages">
+				<div ref={pageRef} className="reader-page">
+					<div ref={readerRef} className={`overflow-y-auto no-scrollbar p-3 reader-container ${translationPanel ? 'translation-open' : ''}`}>
+						{/*<h1>{chapter_title}</h1>*/}
+						<ClickableText text={page_content} onWordClick={handleClick} isSaved={isSaved} selectedIndex={translationPanel ? selectedIndex : null}/>
+					</div>
+				</div>
+				{preview && (
+					<div key={preview.dir} ref={previewRef} className="reader-page reader-preview" aria-hidden="true" inert>
+						<div className={`overflow-y-auto no-scrollbar p-3 reader-container ${translationPanel ? 'translation-open' : ''}`}>
+							<ClickableText text={preview.chapter.content} />
+						</div>
+					</div>
+				)}
 			</div>
 		<TranslationOffCanvas
 			word={selectedWord}

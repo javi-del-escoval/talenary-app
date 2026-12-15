@@ -1,4 +1,3 @@
-import React from 'react'
 import '../css/Vocabulary.css'
 
 import Button from 'react-bootstrap/Button';

@@ -18,14 +18,16 @@ It is aimed at self-directed, casual language learners who want to improve throu
 - **Save words** to the vocabulary list
 - **Install as a PWA** and use it offline
 - **Landing page**, **Vocabulary** list, and **Reader** UI
+- **Explorer**: browse books by category and estimated level, with a details page for each catalog book
+- **Import your own books** from `.epub` files or text-based `.pdf` files (e.g. from [Project Gutenberg](https://www.gutenberg.org)); everything is processed on your device
+- **Custom catalogs**: import extra catalog files, or a `.zip` package with a catalog and its books (see [`docs/Catalog Documentation.md`](docs/Catalog%20Documentation.md))
+- **Reading progress** tracking, and **swipe left/right** to change chapter
+- **Book details** for your library (right-click, long press, or the details button)
 
 ### **Planned**
--  book **Explorer** UI
-- **Browse books** by category and estimated level
-- Upload your own books (`.txt` / `.epub`, e.g. from [Project Gutenberg](https://www.gutenberg.org))
+- Import `.txt` books
 - Upload your own dictionary dataset
 - Review vocabulary with study cards
-- Reading progress tracking
 
 # 3. Screenshots / Demo
 <!--What does the application look like? Can someone try it online?-->
@@ -52,14 +54,17 @@ Use `npm run build` for a production build and `npm run preview` to serve it.
 
 # 5. Usage
 <!--How does someone use the application? Are there any important workflows or limitations?-->
-Open the **Reader** and click any word to see its translation and sentence context. Save words to your **Vocabulary** list. Settings and vocabulary are stored locally in your browser, so you don't need an account. Install the app from the browser to use it offline.
+Open the **Reader** and click any word to see its translation and sentence context. Save words to your **Vocabulary** list. Settings, vocabulary, books and catalogs are stored locally in your browser, so you don't need an account. Install the app from the browser to use it offline.
+
+To add books, pick one in the **Explorer** (its details page explains how to get the file) or use **Import book** to choose an `.epub` or a text-based `.pdf`. Extra catalogs and book packages are managed in **Settings**. In the Reader, swipe horizontally to change chapter.
 
 **Limitations**
 - English to Spanish only
-- The Reader loads a single bundled sample text; book upload is not available yet
+- Books are not included: you import your own `.epub` or `.pdf` files and are responsible for having the right to use them
+- PDFs need selectable text (there is no OCR, so scanned PDFs are rejected); each PDF page becomes a chapter, and multi-column layouts can come out in the wrong order
+- The PDF reader is downloaded the first time a PDF is imported, so open that once online to import PDFs offline
 - Words missing from the offline dictionary use the free MyMemory API (needs internet, rate-limited)
-- The Explorer shows demo data
-- Data lives in your browser (`localStorage`) and is not synced between devices
+- Data lives in your browser (IndexedDB and `localStorage`) and is not synced between devices
 
 # 6. Tech Stack
 <!--What technologies, frameworks, and services does it use?-->
@@ -69,15 +74,16 @@ Open the **Reader** and click any word to see its translation and sentence conte
 [![Bootstrap Static Badge](https://img.shields.io/badge/Bootstrap%205-grey?logo=bootstrap)](https://getbootstrap.com/)
 - **Tooling:** [![Vite Static Badge](https://img.shields.io/badge/Vite-grey?logo=vite)](https://vite.dev/),
 [![ESLint Static Badge](https://img.shields.io/badge/ESLint-grey?logo=eslint)](https://eslint.org/)
-- **Data:** Offline dictionaries built from Wiktionary data (see `scripts/`), browser `localStorage`
+- **Data:** Offline dictionaries built from Wiktionary data (see `scripts/`), browser IndexedDB and `localStorage`
+- **Book import:** [fflate](https://github.com/101arrowz/fflate) (EPUB and ZIP packages), [PDF.js](https://mozilla.github.io/pdf.js/) (PDF text)
 - **Services:** MyMemory translation API (fallback)<!--, Cloudflare Pages (hosting)-->
 - **PWA:** Web app manifest and service worker
 
 # 7. Project Status
 <!--What is currently implemented? What's planned? Is development active?-->
-**Implemented:** Word-click reader, offline dictionary with online fallback, saved vocabulary, language settings, PWA install support, landing page, and vocabulary and reader UI.
+**Implemented:** Word-click reader, offline dictionary with online fallback, saved vocabulary, language settings, PWA install support, landing page, vocabulary and reader UI, book Explorer, `.epub` / `.pdf` import, custom catalogs and book packages, and progress tracking.
 
-**Planned:** Book discovery, `.txt` / `.epub` upload, custom dictionaries, study cards, and progress tracking.
+**Planned:** `.txt` upload, custom dictionaries, and study cards.
 
 **Status:** Early development, actively maintained.
 
@@ -91,6 +97,7 @@ Open the **Reader** and click any word to see its translation and sentence conte
 
 **Services & assets**
 - Translation fallback: [MyMemory](https://mymemory.translated.net) by Translated
+- PDF text extraction: [PDF.js](https://mozilla.github.io/pdf.js/) by Mozilla (Apache-2.0)
 - Flags: [Blade Flags](https://github.com/MohmmedAshraf/blade-flags) (MIT)
 - Icons: [SVG Repo](https://www.svgrepo.com) (each icon under its own license)
-- Libraries (MIT): Listed on [Tech Stack](#6-tech-stack) as frontend and tooling
+- Libraries (MIT, except where noted): Listed on [Tech Stack](#6-tech-stack) as frontend and tooling

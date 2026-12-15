@@ -267,3 +267,33 @@
     width: 40%;
   }
 }
+
+/* ---------- Chapter swipe ---------- */
+/* The browser keeps vertical scrolling and pinch zoom; horizontal movement is left to the swipe (useChapterSwipe).
+   Set on every scroll container the touch can start in: the reader, the page around it and the body. */
+body:has(.reader-pages),
+.view-container:has(.reader-pages),
+.reader-header,
+.reader-container{
+  touch-action: pan-y pinch-zoom;
+}
+.reader-pages{
+  position: relative;
+  overflow-x: clip;   /* the neighbouring chapter waits off screen while it is dragged in */
+}
+.reader-page{
+  will-change: transform;
+}
+.reader-preview{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  visibility: hidden; /* made visible by the swipe once it is placed next to the current chapter */
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reader-container{
+    transition: none;
+  }
+}

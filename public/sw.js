@@ -22,6 +22,7 @@ self.addEventListener("fetch", (e) => {
 
   const url = new URL(request.url);
   if (url.origin !== location.origin) return; // MyMemory etc. go straight to the network
+  if (url.searchParams.has("check")) return; // update checks always hit the network
 
   // Dictionaries: cache-first, only store real JSON
   if (url.pathname.startsWith("/dict/")) {

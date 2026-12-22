@@ -57,6 +57,7 @@ const BookRow = ({ title, items, emptyMessage }) => {
 				bookTitle={item.title}
 				level={item.level}
 				progress={item.progress}
+        notDownloaded={item.notDownloaded}
         onOpen={item.onOpen}
         onDetails={item.onDetails}
 			/>

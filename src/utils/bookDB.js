@@ -79,9 +79,12 @@ async function run(storeNames, mode, fn) {
 
 const chaptersOf = (bookId) => IDBKeyRange.bound([bookId, 0], [bookId, Infinity]);
 
-export const listBooks = () => run(['books'], 'readonly', (books) => wrap(books.getAll()));
+// Also fixes books saved with their file's title before catalog titles were kept.
+const withCatalogTitle = (book) => book && { ...book, title: book.metadata?.title ?? book.title };
 
-export const getBook = (id) => run(['books'], 'readonly', (books) => wrap(books.get(id)));
+export const listBooks = () => run(['books'], 'readonly', async (books) => (await wrap(books.getAll())).map(withCatalogTitle));
+
+export const getBook = (id) => run(['books'], 'readonly', async (books) => withCatalogTitle(await wrap(books.get(id))));
 
 // Chapter titles only; contents are not kept in memory.
 export function getChapterList(bookId) {
@@ -120,12 +123,13 @@ export function updateProgress(id, progress) {
 	});
 }
 
-export function saveReadingPosition(id, chapterIndex) {
+// scroll: how far down the chapter the reader is, 0..1
+export function saveReadingPosition(id, chapterIndex, scroll = 0) {
 	return run(['books'], 'readwrite', async (books) => {
 		const book = await wrap(books.get(id));
 		if (!book) throw new Error('Book not found');
-		const reached = ((chapterIndex + 1) / book.chapterCount) * 100;
-		await wrap(books.put({ ...book, lastChapter: chapterIndex, lastReadAt: Date.now(), progress: Math.min(100, Math.max(book.progress, reached)) }));
+		const reached = ((chapterIndex + scroll) / book.chapterCount) * 100;
+		await wrap(books.put({ ...book, lastChapter: chapterIndex, lastScroll: scroll, lastReadAt: Date.now(), progress: Math.min(100, Math.max(book.progress, reached)) }));
 	});
 }
 

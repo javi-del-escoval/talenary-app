@@ -18,7 +18,7 @@ export function buildRecords(parsed, selection) {
 	const id = entry ? bookIdFor(selection.catalog.id, entry.id) : crypto.randomUUID();
 	const book = {
 		id,
-		title: info.title,
+		title: entry?.title ?? info.title, // a book from a catalog keeps the catalog's title, not the file's
 		progress: 0,
 		chapterCount: chapters.length,
 		metadata: entry ? { ...entry } : null, // catalog metadata only; never file-derived

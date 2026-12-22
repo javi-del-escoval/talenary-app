@@ -11,7 +11,7 @@ const MOVE_TOLERANCE_PX = 10;
 
 // onOpen: what a click does. Default: open this book in the reader.
 // onDetails (library books): right click, long press (touch/pen) or the details button show the book's details.
-function BookCover({bookId, bookTitle, level, progress=0, onOpen, onDetails}) {
+function BookCover({bookId, bookTitle, level, progress=0, notDownloaded, onOpen, onDetails}) {
   const navigate = useNavigate();
   const press = useRef({ timer: null, x: 0, y: 0, fired: false });
 
@@ -75,7 +75,13 @@ function BookCover({bookId, bookTitle, level, progress=0, onOpen, onDetails}) {
   >
       <Card.Header>
         <div className="d-flex justify-content-between align-items-end">
-          <span></span>
+          <span>
+            {notDownloaded && (
+              <span role='img' aria-label='Sin descargar' title='Sin descargar'>
+                <svg className='download-flag' viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v11" /><path d="M7 11l5 5 5-5" /><path d="M5 20h14" /></svg>
+              </span>
+            )}
+          </span>
           {level&&<code className='flag'>{level}</code>}
         </div>
       </Card.Header>

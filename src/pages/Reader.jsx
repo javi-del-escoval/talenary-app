@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import { flushSync } from 'react-dom';
 import '../css/Reader.css'
 
@@ -14,6 +14,16 @@ import useSettingsStorage from '../hooks/useSettingsStorage';
 import useChapterSwipe from '../hooks/useChapterSwipe';
 
 import { getBook, getChapterList, getChapter, saveReadingPosition } from '../utils/bookDB';
+
+const SAVE_DELAY_MS = 300;
+
+// 0..1. A chapter that fits on screen, or is scrolled to the end, counts as read.
+const scrollFraction = ({ scrollTop, scrollHeight, clientHeight }) => {
+	const max = scrollHeight - clientHeight;
+	return max - scrollTop <= 2 ? 1 : scrollTop / max;
+};
+const savePosition = ({ bookId, index, scroll }) =>
+	saveReadingPosition(bookId, index, scroll).catch(error => console.error('Could not save progress', error));
 
 function Reader() {
 	const [translationPanel, setTranslationPanelVisible] = useState(false);
@@ -33,6 +43,9 @@ function Reader() {
 	const [chapterList, setChapterList] = useState([]);
 	const [chapterIndex, setChapterIndex] = useState(0);
 	const [chapter, setChapter] = useState(null);
+	const resume = useRef(null); // position to restore once the chapter of a just opened book is on screen
+	const unsaved = useRef(null); // latest scroll position not written yet
+	const saveTimer = useRef(null);
 
 	// 1. open book -> book record + chapter titles, resuming at the last chapter read
 	useEffect(() => {
@@ -43,32 +56,53 @@ function Reader() {
 				if (ignore || !loadedBook) return;
 				setBook(loadedBook);
 				setChapterList(list);
-				setChapterIndex(Math.min(loadedBook.lastChapter ?? 0, list.length - 1));
+				const index = Math.min(loadedBook.lastChapter ?? 0, list.length - 1);
+				resume.current = { bookId: loadedBook.id, index, scroll: loadedBook.lastScroll ?? 0 };
+				setChapterIndex(index);
 			})
 			.catch(error => console.error('Could not open the book', error));
 		return () => { ignore = true; };
 	}, [openBook]);
 
-	// 2. chapter index -> chapter content, and save the reading position
+	// 2. chapter index -> chapter content
 	useEffect(() => {
 		if (!book) return;
 		let ignore = false;
 		getChapter(book.id, chapterIndex)
 			.then(loaded => { if (!ignore) setChapter(loaded ?? null); })
 			.catch(error => console.error('Could not load the chapter', error));
-		saveReadingPosition(book.id, chapterIndex)
-			.catch(error => console.error('Could not save progress', error));
 		return () => { ignore = true; };
 	}, [book, chapterIndex]);
 
-	// scroll up on chapter change
 	const readerRef = useRef(null);
 
-	useEffect(() => {
-		if (chapter) {
-			readerRef.current?.scrollTo({ top: 0, behavior: 'instant' });
-		}
+	const flushPosition = useCallback(() => {
+		clearTimeout(saveTimer.current);
+		saveTimer.current = null;
+		if (unsaved.current) savePosition(unsaved.current);
+		unsaved.current = null;
+	}, []);
+	useEffect(() => flushPosition, [flushPosition]); // leaving the reader
+
+	// New chapter on screen: scroll to the top, or to where the book was left, and save the position
+	useLayoutEffect(() => {
+		const element = readerRef.current;
+		if (!chapter || !element) return;
+		const saved = resume.current;
+		const scroll = saved?.bookId === chapter.bookId && saved.index === chapter.index ? saved.scroll : 0;
+		resume.current = null;
+		element.scrollTo({ top: scroll * (element.scrollHeight - element.clientHeight), behavior: 'instant' });
+		clearTimeout(saveTimer.current);
+		saveTimer.current = null;
+		unsaved.current = null;
+		savePosition({ bookId: chapter.bookId, index: chapter.index, scroll: scrollFraction(element) });
 	}, [chapter]);
+
+	const handleScroll = (event) => {
+		if (!chapter) return;
+		unsaved.current = { bookId: chapter.bookId, index: chapter.index, scroll: scrollFraction(event.currentTarget) };
+		saveTimer.current ??= setTimeout(flushPosition, SAVE_DELAY_MS);
+	};
 	
 	const chapter_title = chapter?.title ?? '';
 	const page_content = chapter?.content ?? '';
@@ -179,7 +213,7 @@ const getSentenceFromTokenIndex = (tokenIndex, html = page_content, locale = 'en
 			</header>
 			<div className="reader-pages">
 				<div ref={pageRef} className="reader-page">
-					<div ref={readerRef} className={`overflow-y-auto no-scrollbar p-3 reader-container ${translationPanel ? 'translation-open' : ''}`}>
+					<div ref={readerRef} onScroll={handleScroll} className={`overflow-y-auto no-scrollbar p-3 reader-container ${translationPanel ? 'translation-open' : ''}`}>
 						{/*<h1>{chapter_title}</h1>*/}
 						<ClickableText text={page_content} onWordClick={handleClick} isSaved={isSaved} selectedIndex={translationPanel ? selectedIndex : null}/>
 					</div>

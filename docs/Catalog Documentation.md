@@ -157,6 +157,8 @@ Importar un catálogo no descarga ni importa los libros automáticamente. Los us
 
 Límites: archivos de hasta 2 MB y 2000 libros por catálogo. Los archivos deben estar codificados en UTF-8.
 
+**Título de los libros.** Todo libro asociado a una entrada de un catálogo (el incluido en Talenary o uno importado) usa el `title` de esa entrada, no el que figure en los metadatos del EPUB o PDF. Esto vale tanto para los libros importados uno a uno como para los de un paquete. Los libros importados sin asociarlos a ningún catálogo conservan el título del archivo.
+
 ### 6.2. Gestión de catálogos
 - Los catálogos importados **se suman** al catálogo incluido en Talenary y entre sí. El explorador muestra los catálogos del idioma que estás aprendiendo; los de otros idiomas se conservan y aparecen si cambias de idioma.
 - Los catálogos se guardan en tu dispositivo (IndexedDB) y persisten entre sesiones.
@@ -206,7 +208,7 @@ Reglas (si no se cumplen, el paquete se rechaza antes de importar nada):
 Cómo se importa:
 - Los libros se procesan uno a uno con el mismo proceso que la importación individual y, al final, se guarda el catálogo. Si algo falla (un archivo dañado, falta de espacio…), **se deshace todo**: se borran los libros guardados en ese intento y el catálogo no se guarda. El navegador no permite una única transacción para tantos libros sin tenerlos todos en memoria, por eso se usa este deshacer explícito.
 - Los libros que ya estén en tu biblioteca (mismo identificador, mismo archivo o mismo título y autor) **no se sobrescriben**: se omiten, se indican en el resumen final y conservan su progreso.
-- En los PDF, el título y el autor del libro son los de la entrada del catálogo.
+- El título de cada libro es el `title` de su entrada del catálogo (ver «Título de los libros», en 6.1). En los PDF, también el autor es el de la entrada.
 - Un catálogo que ya está importado no se puede volver a importar: quítalo primero en Ajustes.
 
 Los paquetes se procesan solo en tu dispositivo. Los paquetes con libros no deben compartirse si no tienes derecho a redistribuir esas obras; para compartir, usa catálogos JSON (sección 5).

@@ -172,7 +172,7 @@ const getSentenceFromTokenIndex = (tokenIndex, html = page_content, locale = 'en
 
 	const handleClick = (rawWord, wordIndex) => {
 		// Regex to remove punctuation from the start and end of the word
-		const cleanedWord = rawWord.replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$/g, '');
+		const cleanedWord = rawWord.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
 
 		if (cleanedWord) {
 			// open translation panel

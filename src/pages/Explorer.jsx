@@ -11,6 +11,7 @@ import Button from 'react-bootstrap/Button';
 import useSettingsStorage from '../hooks/useSettingsStorage'
 import useBookStorage, { writeOpenBook } from '../hooks/useBookStorage'
 import useCatalogs from '../hooks/useCatalogs';
+import { isBookIn } from '../utils/languages';
 
 import { exportBookAsSample } from '../utils/exportBook';
 import { listBooks } from '../utils/bookDB';
@@ -52,6 +53,8 @@ export default function Explorer() {
 
 	// Built-in catalog plus the imported ones of this language; the same book in two catalogs is shown once.
 	const catalogEntries = useMemo(() => aggregateCatalogs(catalogs), [catalogs]);
+	const shelf = books.filter(book => isBookIn(book, settings.language.learning));
+
 	// Books matching no catalog have no genres or level, so an active filter hides them.
 	const matches = (meta) =>
 		(!selectedGenres.length || meta?.genres?.some(genre => selectedGenres.includes(genre)))
@@ -84,14 +87,14 @@ export default function Explorer() {
 	// of the library; once the catalog is removed, they show up there again.
 	const importedCatalogs = catalogs.filter(catalog => !catalog.builtin);
 	const importedIds = new Set(importedCatalogs.map(catalog => catalog.id));
-	const libraryBooks = loadingCatalogs ? [] : books.filter(book => !importedIds.has(book.catalogRef?.id) && matches(book.metadata));
+	const libraryBooks = loadingCatalogs ? [] : shelf.filter(book => !importedIds.has(book.catalogRef?.id) && matches(book.metadata));
 	const rowOf = (catalog) => catalog.entries
 		.map(entry => ({ catalog, entry }))
 		.filter(({ entry }) => matches(entry))
 		.sort(byLevel)
 		.map(catalogItem);
 
-	const inProgress = books
+	const inProgress = shelf
 		.filter(book => book.progress > 0 && book.progress < 100)
 		.sort((a, b) => (b.lastReadAt ?? 0) - (a.lastReadAt ?? 0));
 

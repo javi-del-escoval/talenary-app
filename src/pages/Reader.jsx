@@ -147,7 +147,7 @@ const getSentenceFromTokenIndex = (tokenIndex, html = page_content, locale = 'en
 	const doc = new DOMParser().parseFromString(html, 'text/html');
 	const text = doc.body.textContent || '';
 
-	const tokens = text.split(/(\s+)/);
+	const tokens = text.split(/(\s+|[–—]+|-{2,})/);
 
 	if (tokenIndex < 0 || tokenIndex >= tokens.length) return null;
 

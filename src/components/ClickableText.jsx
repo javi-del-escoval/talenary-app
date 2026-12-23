@@ -25,7 +25,7 @@ export default function ClickableText({ text = '', onWordClick, isSaved, selecte
 
   const renderNode = (node, key) => {
     if (node.nodeType === Node.TEXT_NODE) {
-      return node.textContent.split(/(\s+)/).map((part, index) => {
+      return node.textContent.split(/(\s+|[–—]+|-{2,})/).map((part, index) => {
         const currentIndex = tokenIndex++;
 
         if (/^\s+$/.test(part)) {
